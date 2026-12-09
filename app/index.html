@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMSC 主題冊溫習</title>
+<script>try{var t=localStorage.getItem('hmsc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* index.html — 主題冊 → 概念（重點卡）＋ 歷屆試題分題清單.
+   ≥1100px: app layout like the practice page (sidebar | card | 歷屆試題), each pane scrolls on its own.
+   <1100px: normal page scroll, card first then list.  <900px: sidebar becomes a drawer (☰). */
+.top{position:sticky;top:0;z-index:6}
+.crumbs{flex:1;display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;font-size:14px;color:var(--mute)}
+.crumbs a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;border-radius:8px;overflow:hidden;text-overflow:ellipsis}
+.crumbs a:hover{background:var(--bg);color:var(--ink)}
+.crumbs .cur{color:var(--ink);overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.crumbs i{font-style:normal;opacity:.6}
+body.r-home #navbtn{display:none}
+
+/* shell: sidebar + main */
+.shell{display:grid;grid-template-columns:var(--sw,280px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.r-home .shell{display:block}
+body.r-home .side{display:none}
+body.side-closed .shell{grid-template-columns:minmax(0,1fr)}
+body.side-closed .side{display:none}
+
+/* sidebar */
+.side{position:sticky;top:var(--top-h);height:calc(100dvh - var(--top-h));overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:8px 8px 32px}
+.side .all{display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:13.5px;color:var(--mute);text-decoration:none;border-radius:8px}
+.side .bk{display:block;padding:8px 10px 10px;text-decoration:none;color:var(--ink);border-radius:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.side .bk small{display:block;color:var(--mute);font-size:12.5px}
+.side .bk b{font:700 16px/1.35 var(--serif)}
+.side a:hover{background:var(--bg)}
+.side a[aria-current=page]{background:var(--acc-soft);color:var(--acc)}
+.side h3{font:700 12.5px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin:14px 10px 2px}
+.side a.c{display:flex;gap:8px;align-items:center;min-height:44px;padding:5px 10px;font-size:14.5px;line-height:1.35;border-radius:8px;color:var(--ink);text-decoration:none}
+.side a.c .n{margin-left:auto;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+.side a.c[aria-current=page]{font-weight:700}
+.side a.c.zero{color:var(--mute)}
+.scrim{position:fixed;inset:var(--top-h) 0 0 0;background:rgb(0 0 0 / .4);z-index:9}
+
+/* home */
+.home{max-width:1400px;margin:0 auto;padding:clamp(16px,3vw,36px) clamp(12px,3vw,36px) 48px}
+.home h1{margin:0;font-size:clamp(24px,2.4vw,32px)}
+.home .lead{margin:4px 0 18px;color:var(--mute)}
+.books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.book{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px 14px;text-decoration:none;color:var(--ink);height:100%;min-height:84px}
+.book:hover{border-color:var(--acc)}
+.book .no{grid-row:1/3;font:700 26px/1 var(--serif);color:var(--acc);min-width:1.9em;text-align:center}
+.book .t{font-weight:500;line-height:1.4}
+.book .m{font-size:13px;color:var(--mute)}
+.book .m b{color:var(--ok);font-weight:500}
+
+/* booklet overview */
+.bpage{padding:clamp(14px,2vw,28px) clamp(12px,2.2vw,32px) 40px}
+.bhead h1{margin:0;font-size:clamp(22px,2.2vw,30px)}
+.bhead p{margin:2px 0 16px;color:var(--mute)}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px;align-items:start}
+.secs section{padding:12px 6px 6px}
+.secs h2{margin:0 10px 6px;font-size:17px}
+.clist{list-style:none;margin:0;padding:0}
+.clist a{display:grid;grid-template-columns:minmax(0,1fr) 140px 4.6em;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+.clist a:hover{background:var(--acc-soft)}
+.clist .n{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.clist .zero .n{opacity:.7}
+
+/* concept page */
+.cpage{display:block}
+.cardpane{background:var(--paper);padding:clamp(16px,2.4vw,36px) clamp(16px,2.6vw,40px) 28px;border-bottom:1px solid var(--line)}
+.cardin{max-width:48em}
+.crumb{margin:0;font-size:14px;color:var(--mute)}
+.ctitle{margin:2px 0 4px;font-size:clamp(28px,3vw,40px);line-height:1.2}
+.fullname{margin:0 0 18px;color:var(--mute);font-size:15px}
+.alias{margin-top:16px}
+.soon{margin:18px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14.5px}
+.pn{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.pn .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pn .btn span{overflow:hidden;text-overflow:ellipsis}
+.pn .nx{margin-left:auto}
+.jump{margin-top:16px}
+
+.listpane{padding:14px clamp(10px,1.4vw,18px) 32px}
+.pphead{padding:4px 4px 12px}
+.pphead h2{margin:0;font-size:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pphead h2 small{font:400 14px/1.4 "Noto Sans TC",sans-serif;color:var(--mute)}
+.pphead .years{margin-top:10px}
+.pphead .years button{cursor:pointer}
+.pphead .years button:hover{filter:brightness(1.12)}
+.ylab{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
+.entries{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.entry{padding:10px 14px 8px;scroll-margin-top:12px}
+.entry.flash{box-shadow:0 0 0 3px var(--acc)}
+.eh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eh b{font:700 15.5px/1.3 var(--serif)}
+.eh .mk{font-size:13.5px;color:var(--mute)}
+.eh .sc{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.entry[data-s=ok] .sc{color:var(--ok)}.entry[data-s=part] .sc{color:var(--part)}.entry[data-s=no] .sc{color:var(--no)}
+.ctx{margin:4px 0 0;font-size:13.5px;color:var(--mute);--lines:1}
+.ptext{margin:2px 0 0;font-size:15px;line-height:1.6;--lines:3}
+.ptext p{margin:0 0 .25em}.ptext ul,.ptext ol{margin:.2em 0;padding-left:1.3em}
+.entry.open .clamp{-webkit-line-clamp:unset;display:block}
+.more{border:0;background:none;color:var(--acc);font-size:13px;min-height:32px;padding:0 2px}
+.ef{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
+.ef .chips{flex:1}
+.ef .btn{flex:none}
+.empty{padding:18px;color:var(--mute)}
+
+@media (min-width:1100px){
+  body.r-book,body.r-concept{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  body.r-book .shell,body.r-concept .shell{flex:1;min-height:0}
+  .side{position:static;height:auto;min-height:0}
+  #main{min-height:0;overflow:hidden}
+  .bpage{height:100%;overflow:auto;overscroll-behavior:contain}
+  .cpage{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,44%,800px)}
+  .cardpane{overflow:auto;overscroll-behavior:contain;border-bottom:0;border-right:1px solid var(--line)}
+  .listpane{overflow:auto;overscroll-behavior:contain}
+  .jump{display:none}
+}
+@media (max-width:899px){
+  .shell,body.side-closed .shell{display:block}
+  .side,body.side-closed .side{display:block;position:fixed;top:var(--top-h);left:0;bottom:0;height:auto;width:min(330px,88vw);z-index:10;transform:translateX(-104%);transition:transform .18s ease;box-shadow:0 0 24px rgb(0 0 0 / .25);visibility:hidden}
+  body.nav-open .side{transform:none;visibility:visible}
+  body.r-home .side{display:none}
+  .clist a{grid-template-columns:minmax(0,1fr) 4.6em}
+  .clist .years{display:none}
+}
+@media (max-width:560px){
+  .crumbs .hide-s{display:none}
+  .ef{flex-direction:column;align-items:stretch}
+  .ef .btn{width:100%}
+  .pn .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body class="r-home">
+<header class="top">
+  <button class="ib" id="navbtn" type="button" aria-label="目錄" aria-controls="side" aria-expanded="true" title="收起／打開目錄">☰</button>
+  <a class="brand" href="#">HMSC</a>
+  <nav class="crumbs" id="crumbs" aria-label="位置"></nav>
+  <button class="ib" id="theme" type="button" aria-label="切換深淺色" title="切換深淺色">◐</button>
+</header>
+<div class="shell" id="shell">
+  <nav class="side" id="side" aria-label="本冊概念"></nav>
+  <main id="main" tabindex="-1"><p class="empty">載入中…</p></main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="card.js"></script>
+<script src="marked.min.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const md = s => { const t = esc(s).replace(/^(\s*)&gt;/gm,'$1>'); try { return window.marked ? marked.parse(t,{breaks:true}) : '<p>'+t.replace(/\n/g,'<br>')+'</p>'; } catch(e) { return '<p>'+t+'</p>'; } };
+  const plain = s => String(s ?? '').replace(/\|/g,' ').replace(/[*_>#`]|^-{3,}$/gm,'').replace(/\s+/g,' ').trim();
+  const short = n => String(n).split('（')[0].trim() || n;
+  const YEARS = Array.from({length:14}, (_,i) => 2012+i);
+  const LS = 'hmsc-app-v1';
+  const main = $('#main'), side = $('#side'), body = document.body;
+  let D, C = {}, Q = {}, B = {}, SECS = {}, ORDER = [], S = {};
+
+  const conceptHref = id => '#c'+id;
+  const practiceHref = (qid, label, from) => 'practice.html?q='+encodeURIComponent(qid)+(label?'&p='+encodeURIComponent(label):'')+(from!=null?'&from='+from:'');
+  const plabel = (q,p) => q.number + (p.label ? '('+p.label+')' : '');
+  const pref = (q,p) => `${q.year} ${q.paper} ${plabel(q,p)}`;
+  const secKey = s => (String(s).match(/^\d+[A-E]?\.\d+/)||[s])[0];
+
+  /* self-marking state written by practice.html: {qid:{label:{text,open,ticks,score,got}}} */
+  const loadS = () => { try { S = JSON.parse(localStorage.getItem(LS)||'{}') || {}; } catch(e) { S = {}; } };
+  const graded = s => s && ((s.ticks && s.ticks.length) || s.score!=null);
+  function pstatus(q,p){ const s = (S[q.id]||{})[p.label]; if (!s) return '';
+    if (graded(s)) return s.got>=p.marks ? 'ok' : s.got>0 ? 'part' : 'no';
+    return s.open ? 'rev' : (s.text||'').trim() ? 'done' : ''; }
+  const SNAME = {ok:'攞滿分', part:'攞部分分', no:'0 分', rev:'睇咗答案，未俾分', done:'已作答', '':'未做'};
+  const pscore = (q,p) => { const s = (S[q.id]||{})[p.label]; return graded(s) ? `自評 ${s.got} / ${p.marks} 分` : SNAME[pstatus(q,p)]; };
+
+  const partsOf = id => (D.conceptParts[id]||[]).map(([qid,i]) => ({q:Q[qid], p:Q[qid].parts[i], i})).filter(x => x.q && x.p);
+  const yearsOf = id => new Set(partsOf(id).map(x => x.q.year));
+  const yearStrip = (ys, cls='', btn=false) => `<div class="years ${cls}" ${cls?'aria-hidden="true"':'role="group" aria-label="2012 至 2025 年邊幾屆考過"'}>${YEARS.map(y => ys.has(y)
+      ? (btn ? `<button type="button" class="on" data-y="${y}" title="${y} 年考過：撳一下跳去" aria-label="${y} 年考過，跳去">${String(y).slice(2)}</button>` : `<span class="on" title="${y} 年考過">${cls?'':String(y).slice(2)}</span>`)
+      : `<span title="${y} 年冇考">${cls?'':String(y).slice(2)}</span>`).join('')}</div>`;
+
+  function index(){
+    D.concepts.forEach(c => C[c.id] = c);
+    D.questions.forEach(q => Q[q.id] = q);
+    D.books.forEach(b => {
+      B[b.id] = b;
+      const list = [];
+      b.sections.forEach(s => { const m = s.match(/^(\d+[A-E]?\.\d+)\s*(.*)$/); if (m) list.push({key:m[1], title:short(m[2])||m[2]}); });
+      const cs = D.concepts.filter(c => c.b===b.id);
+      list.forEach(s => s.cs = cs.filter(c => secKey(c.sec)===s.key));
+      const rest = cs.filter(c => !list.some(s => s.key===secKey(c.sec)));
+      if (rest.length) list.push({key:'', title:'其他', cs:rest});
+      SECS[b.id] = list.filter(s => s.cs.length);
+      SECS[b.id].forEach(s => ORDER.push(...s.cs.map(c => c.id)));
+    });
+  }
+  const bookParts = bid => { const set = new Set(); D.concepts.filter(c => c.b===bid).forEach(c => (D.conceptParts[c.id]||[]).forEach(([q,i]) => set.add(q+'|'+i))); return set; };
+
+  function setCrumbs(items){
+    $('#crumbs').innerHTML = items.map((it,i) => (i?'<i aria-hidden="true">›</i>':'') + (it.href ? `<a href="${it.href}" class="${it.cls||''}">${esc(it.t)}</a>` : `<span class="cur" aria-current="page">${esc(it.t)}</span>`)).join('');
+  }
+  const bookName = b => `主題冊 ${b.id}`;
+
+  /* ---------- sidebar ---------- */
+  let sideBook = null;
+  function renderSide(bid, cur){
+    if (sideBook !== bid) {
+      const b = B[bid];
+      side.innerHTML = `<a class="all" href="#">‹ 全部主題冊</a>
+        <a class="bk" href="#b${esc(bid)}" data-b="${esc(bid)}"><small>${esc(bookName(b))}</small><b>${esc(b.title)}</b></a>
+        ${SECS[bid].map(s => `<h3>${esc(s.key)} ${esc(s.title)}</h3>${s.cs.map(c => { const n = yearsOf(c.id).size;
+          return `<a class="c${n?'':' zero'}" href="#c${c.id}" data-id="${c.id}"><span>${esc(short(c.name))}</span><span class="n" title="考過 ${n} 屆">${n||'–'}</span></a>`; }).join('')}`).join('')}`;
+      sideBook = bid;
+    }
+    side.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    const a = cur==null ? side.querySelector('.bk') : side.querySelector(`a.c[data-id="${cur}"]`);
+    if (a) { a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest'}); }
+  }
+
+  /* ---------- home ---------- */
+  function renderHome(){
+    setCrumbs([{t:'主題冊溫習'}]);
+    document.title = 'HMSC 主題冊溫習';
+    main.innerHTML = `<div class="home"><h1>主題冊溫習</h1><p class="lead">揀一本主題冊：每個概念一頁重點卡，跟住做考過嘅歷屆試題分題，做完自己俾分。</p>
+      <ol class="books">${D.books.map(b => { const ps = bookParts(b.id), n = D.concepts.filter(c => c.b===b.id).length;
+        let done = 0; ps.forEach(k => { const [qid,i] = k.split('|'); const q = Q[qid]; if (q && graded((S[qid]||{})[q.parts[i].label])) done++; });
+        return `<li><a class="card book" href="#b${esc(b.id)}"><span class="no">${esc(b.id)}</span><span class="t">${esc(b.title)}</span><span class="m"><span class="nowrap">${n} 個概念</span> · <span class="nowrap">考過 ${ps.size} 條分題</span>${done?` · <b class="nowrap">自評咗 ${done} 條</b>`:''}</span></a></li>`; }).join('')}</ol></div>`;
+  }
+
+  /* ---------- booklet ---------- */
+  function renderBook(bid){
+    const b = B[bid]; renderSide(bid, null);
+    setCrumbs([{t:bookName(b)+' '+b.title}]);
+    document.title = `${bookName(b)} ${b.title}｜HMSC`;
+    const n = D.concepts.filter(c => c.b===bid).length;
+    main.innerHTML = `<div class="bpage"><header class="bhead"><h1>${esc(bookName(b))}　${esc(b.title)}</h1><p>${n} 個概念 · 考過 ${bookParts(bid).size} 條分題 · 撳概念睇重點卡同相關歷屆試題</p></header>
+      <div class="secs">${SECS[bid].map(s => `<section class="card"><h2>${esc(s.key)} ${esc(s.title)}</h2><ol class="clist">${s.cs.map(c => { const ys = yearsOf(c.id);
+        return `<li class="${ys.size?'':'zero'}"><a href="#c${c.id}"><span>${esc(short(c.name))}</span>${yearStrip(ys,'mini')}<span class="n">${ys.size?`考過 ${ys.size} 屆`:'未考過'}</span></a></li>`; }).join('')}</ol></section>`).join('')}</div></div>`;
+  }
+
+  /* ---------- concept ---------- */
+  function fallbackCard(el, c){
+    const b = B[c.b], s = (SECS[c.b]||[]).find(x => x.key===secKey(c.sec));
+    el.innerHTML = `<p class="crumb">${esc(bookName(b))} · ${esc(c.sec)} ${esc(s?s.title:'')}</p>
+      <h1 class="ctitle">${esc(short(c.name))}</h1>
+      ${short(c.name)!==c.name ? `<p class="fullname">${esc(c.name)}</p>` : '<div style="height:14px"></div>'}
+      ${c.desc ? `<div class="ansbox"><p class="lab">考試點答</p><p class="def">${esc(c.desc)}</p></div>` : ''}
+      ${(c.aliases||[]).length ? `<div class="chips alias"><span class="k">歷屆試題其他講法</span>${c.aliases.map(a => `<span class="chip plain"><span>${esc(a)}</span></span>`).join('')}</div>` : ''}
+      <p class="soon">呢個概念嘅講解即將加入。</p>`;
+  }
+  function entryHTML(x, cid){
+    const {q, p, i} = x, s = pstatus(q,p);
+    const ctx = plain(q.stem);
+    const chips = (p.concepts||[]).filter(id => C[id]).map(id => id===cid
+      ? `<span class="chip cur" title="${esc(C[id].name)}"><span>${esc(short(C[id].name))}</span></span>`
+      : `<a class="chip" href="#c${id}" title="${esc(C[id].name)}"><span>${esc(short(C[id].name))}</span></a>`).join('');
+    return `<li class="card entry" id="e-${esc(q.id)}-${i}" data-y="${q.year}" data-s="${s}">
+      <div class="eh"><span class="dot sm" data-s="${s}" aria-hidden="true"></span><b>${esc(pref(q,p))}</b><span class="mk">· ${p.marks} 分</span><span class="sc">${esc(pscore(q,p))}</span></div>
+      ${ctx ? `<p class="ctx clamp">${esc(ctx)}</p>` : ''}
+      <div class="ptext clamp">${md(p.text)}</div>
+      <button class="more" type="button" hidden aria-expanded="false">展開全文</button>
+      <div class="ef"><div class="chips">${chips}</div><a class="btn primary" href="${esc(practiceHref(q.id,p.label,cid))}" aria-label="做全條：${esc(q.year+' '+q.paper+' 第 '+q.number+' 題')}，由 ${esc(plabel(q,p))} 開始">做全條 →</a></div></li>`;
+  }
+  function renderConcept(id){
+    const c = C[id], b = B[c.b];
+    renderSide(c.b, id);
+    const s = (SECS[c.b]||[]).find(x => x.key===secKey(c.sec));
+    setCrumbs([{t:bookName(b)+' '+b.title, href:'#b'+b.id, cls:'hide-s'}, {t:short(c.name)}]);
+    document.title = `${short(c.name)}｜HMSC`;
+    const xs = partsOf(id), ys = yearsOf(id);
+    const k = ORDER.indexOf(id), prev = C[ORDER[k-1]], next = C[ORDER[k+1]];
+    main.innerHTML = `<div class="cpage">
+      <section class="cardpane" id="cardpane" aria-label="重點卡"><div class="cardin"><div id="cardbody"></div>
+        ${xs.length ? `<button class="btn jump" type="button" data-jump>睇相關歷屆試題（${xs.length} 條分題）↓</button>` : ''}
+        <nav class="pn" aria-label="上一個／下一個概念">
+          ${prev ? `<a class="btn" href="#c${prev.id}" title="${esc(prev.name)}">‹ <span>${esc(short(prev.name))}</span></a>` : ''}
+          ${next ? `<a class="btn nx" href="#c${next.id}" title="${esc(next.name)}"><span>${esc(short(next.name))}</span> ›</a>` : ''}
+        </nav></div></section>
+      <aside class="listpane" id="pplist" aria-label="歷屆試題">
+        <header class="pphead"><h2>歷屆試題 <small>考過 ${ys.size} / 14 屆 · ${xs.length} 條分題</small></h2>
+          ${yearStrip(ys,'',true)}<div class="ylab" aria-hidden="true"><span>2012</span><span>2025</span></div></header>
+        ${xs.length ? `<ol class="entries">${xs.map(x => entryHTML(x,id)).join('')}</ol>` : '<p class="card empty">呢個概念暫時未有歷屆試題考過。</p>'}
+      </aside></div>`;
+    const el = $('#cardbody');
+    const h = {esc, conceptHref, practiceHref, data:D};
+    try { if (window.HMCard && HMCard.has(id)) HMCard.render(el, id, h); else fallbackCard(el, c); }
+    catch(e) { console.error(e); fallbackCard(el, c); }
+    // show 「展開全文」 only where the clamp actually hides text
+    main.querySelectorAll('.entry').forEach(li => { const t = li.querySelector('.ptext'), cx = li.querySelector('.ctx');
+      if (t.scrollHeight > t.clientHeight + 2 || (cx && cx.scrollHeight > cx.clientHeight + 2)) li.querySelector('.more').hidden = false; });
+    // coming back from practice: bring the part you just did into view
+    try { const last = JSON.parse(sessionStorage.getItem('hmsc-last')||'null');
+      if (last && last.c===id) { const li = document.getElementById(`e-${last.q}-${last.i}`);
+        if (li) { li.scrollIntoView({block:'center'}); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1600); } } } catch(e){}
+  }
+  main.addEventListener('click', e => {
+    const m = e.target.closest('.more');
+    if (m) { const li = m.closest('.entry'), o = li.classList.toggle('open'); m.textContent = o ? '收起' : '展開全文'; m.setAttribute('aria-expanded', o); return; }
+    if (e.target.closest('[data-jump]')) { $('#pplist').scrollIntoView({behavior:'smooth'}); return; }
+    const y = e.target.closest('.years button[data-y]');
+    if (y) { const li = main.querySelector(`.entry[data-y="${y.dataset.y}"]`); if (li) { li.scrollIntoView({block:'start', behavior:'smooth'}); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1200); } }
+  });
+
+  /* ---------- router ---------- */
+  function route(){
+    loadS();
+    const h = decodeURIComponent(location.hash.slice(1));
+    let m, r = 'home';
+    body.classList.remove('nav-open'); $('#scrim').hidden = true;
+    if ((m = h.match(/^b(\w+)$/)) && B[m[1]]) { r = 'book'; renderBook(m[1]); }
+    else if ((m = h.match(/^c(\d+)$/)) && C[+m[1]]) { r = 'concept'; renderConcept(+m[1]); }
+    else renderHome();
+    body.classList.remove('r-home','r-book','r-concept'); body.classList.add('r-'+r);
+    if (r !== 'concept' || !sessionStorage.getItem('hmsc-last')) { scrollTo(0,0); main.querySelectorAll('.bpage,.cardpane,.listpane').forEach(p => p.scrollTop = 0); }
+    try { sessionStorage.removeItem('hmsc-last'); } catch(e){}
+    syncNav();
+  }
+  addEventListener('hashchange', route);
+
+  /* ---------- sidebar toggle: collapse on desktop, drawer on narrow screens ---------- */
+  const narrow = () => matchMedia('(max-width:899px)').matches;
+  try { if (localStorage.getItem('hmsc-side')==='closed') body.classList.add('side-closed'); } catch(e){}
+  function syncNav(){ $('#navbtn').setAttribute('aria-expanded', narrow() ? body.classList.contains('nav-open') : !body.classList.contains('side-closed')); }
+  $('#navbtn').onclick = () => {
+    if (narrow()) { const o = body.classList.toggle('nav-open'); $('#scrim').hidden = !o; if (o) side.querySelector('[aria-current]')?.focus(); }
+    else { const c = body.classList.toggle('side-closed'); try { localStorage.setItem('hmsc-side', c?'closed':'open'); } catch(e){} }
+    syncNav();
+  };
+  $('#scrim').onclick = () => { body.classList.remove('nav-open'); $('#scrim').hidden = true; syncNav(); };
+  addEventListener('keydown', e => { if (e.key==='Escape' && body.classList.contains('nav-open')) { body.classList.remove('nav-open'); $('#scrim').hidden = true; syncNav(); $('#navbtn').focus(); } });
+  matchMedia('(max-width:899px)').addEventListener('change', () => { body.classList.remove('nav-open'); $('#scrim').hidden = true; syncNav(); });
+
+  $('#theme').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('hmsc-theme', r.dataset.theme); } catch(e){}
+  };
+
+  fetch('data.json').then(r => r.json()).then(d => { D = d; index(); route(); })
+    .catch(e => { console.error(e); main.innerHTML = '<p class="empty">載入失敗，請重新整理。</p>'; });
+}
+</script>
+</body>
+</html>

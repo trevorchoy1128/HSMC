@@ -1,0 +1,102 @@
+/* HMSC app — shared design tokens and components.
+   Used by index.html (主題冊／重點卡) and practice.html (分屏練習). Page-specific CSS stays in each page.
+   Based on layouts/split/s1.html (精簡分屏). */
+
+/* ---- 1. Colour tokens: light-dark() follows the OS; data-theme on <html> forces one ---- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f2f3f5,#0f1318);        /* app background, gutters */
+  --paper:light-dark(#ffffff,#171c23);     /* panes, cards, top bar */
+  --ink:light-dark(#18202a,#e6eaef);       /* body text */
+  --mute:light-dark(#5b6672,#9aa5b1);      /* secondary text */
+  --line:light-dark(#dde1e6,#2a323c);      /* borders */
+  --acc:light-dark(#1d4ed8,#7aa2ff);       /* accent: links, primary buttons, current item */
+  --acc-soft:light-dark(#e8eefc,#1c2740);  /* accent tint: hover, selected */
+  --ok:light-dark(#15803d,#4ade80);        /* 攞滿分 */
+  --part:light-dark(#b45309,#fbbf24);      /* 攞部分分 */
+  --no:light-dark(#b91c1c,#f87171);        /* 0 分 */
+  --ans:light-dark(#fdf6f5,#211a1b);       /* 評卷參考 background */
+  --red:light-dark(#b42318,#ff8a80);       /* 評卷參考 accent (matches the red 〔N分〕 badges) */
+  --gold:light-dark(#d39b0a,#e0a812);      /* 考試點答 box accent */
+  --gold-soft:light-dark(#fff6dc,#2c2614); /* 考試點答 box background */
+  --on-c:light-dark(#fff,#10141a);         /* text on a filled colour */
+  --top-h:48px;                            /* top bar height */
+  --radius:12px;
+  --serif:"Noto Serif TC","Songti TC",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---- 2. Base: box model, fonts (Noto Sans TC body, Noto Serif TC headings) ---- */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+kbd{font:11px/1 ui-monospace,monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:2px 4px;margin-left:4px;vertical-align:1px}
+
+/* ---- 3. Focus: visible keyboard ring everywhere ---- */
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* ---- 4. Top bar (48px): brand / back link, title, actions ---- */
+.top{height:var(--top-h);flex:none;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.ib{min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;border-radius:8px;white-space:nowrap;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-size:15px}
+.ib:hover{background:var(--bg);color:var(--ink)}
+.ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--mute)}
+.ttl b{font:700 16px/1 var(--serif);color:var(--ink);margin-right:8px}
+.brand{font:700 16px/1 var(--serif);color:var(--ink);text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;white-space:nowrap}
+.brand:hover{background:var(--bg)}
+.sep{width:1px;height:24px;background:var(--line);margin:0 4px;flex:none}
+
+/* ---- 5. Buttons: .btn (outline), .btn.primary (filled accent); work on <a> and <button> ---- */
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:15px}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-c);font-weight:500}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.primary kbd{color:inherit;border-color:currentColor;opacity:.75}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.4;cursor:default;pointer-events:none}
+
+/* ---- 6. Concept chips: links back to a 重點卡; .cur = the concept you are studying ---- */
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.chips .k{font-size:12.5px;color:var(--mute);margin-right:2px;flex:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.3}
+.chip>span{display:inline-block;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);max-width:22em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.chip:hover>span{border-color:var(--acc);color:var(--acc)}
+.chip.cur>span{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.chip.plain>span{color:var(--mute);font-size:12.5px}
+
+/* ---- 7. Part status dots (same meaning on every page): ''=未答 done=已作答 rev=睇咗答案未俾分 ok/part/no=自評 ---- */
+.dot{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;font-size:14px;line-height:1;flex:none;background:var(--paper);color:var(--ink);white-space:nowrap}
+.dot.sm{min-width:12px;width:12px;height:12px;padding:0;border-radius:50%}
+[data-s=done] .dot,.dot[data-s=done]{border-color:var(--acc);color:var(--acc)}
+[data-s=rev] .dot,.dot[data-s=rev]{border-color:var(--mute);border-style:dashed;color:var(--mute)}
+[data-s=ok] .dot,.dot[data-s=ok]{background:var(--ok);border-color:var(--ok);color:var(--on-c)}
+[data-s=part] .dot,.dot[data-s=part]{background:var(--part);border-color:var(--part);color:var(--on-c)}
+[data-s=no] .dot,.dot[data-s=no]{background:var(--no);border-color:var(--no);color:var(--on-c)}
+
+/* ---- 8. Cards: white surface with hairline border ---- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* ---- 9. 考試點答 box (concept card) ---- */
+.ansbox{background:var(--gold-soft);border-left:5px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px}
+.ansbox .lab{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.ansbox .def{margin:0;font:500 clamp(18px,1.5vw,20px)/1.65 var(--serif)}
+
+/* ---- 10. 14-cell year strip (2012–2025): filled = examined that year ---- */
+.years{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.years>*{height:28px;border-radius:5px;background:var(--bg);border:1px solid var(--line);font-size:11px;color:var(--mute);display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.years>.on{background:var(--acc);border-color:var(--acc);color:var(--on-c);font-weight:700}
+.years.mini{gap:2px}.years.mini>*{height:10px;border-radius:2px;font-size:0;border:0}
+
+/* ---- 11. Layout helpers ---- */
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1}
+.nowrap{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,3);overflow:hidden}
+.pane{overflow:auto;overscroll-behavior:contain;min-height:0}
+.measure{max-width:46em}  /* ~45 CJK characters per line */
