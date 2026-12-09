@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教學樣本 4｜康乃爾筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* T04 康乃爾筆記: one ruled note sheet per concept: cue questions left of the red margin, answers right, 總結 band = 圖解; 歷屆試題 in its own tab */
+:root{--paper:light-dark(#fffdf5,#1d1c19);--rule:light-dark(#d7e5f3,#2b3340);--red:light-dark(#e06c6c,#a8504c);--desk:light-dark(#efe9df,#111014);--lh:34px}
+body{background:var(--desk)}
+.top{max-width:900px;margin:0 auto;padding:14px 16px 0}
+.top h1{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--mut)}
+.tabs{display:flex;gap:6px}
+.tabs a{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mut);font-weight:700;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.tabs a[aria-current=page]{background:var(--paper);color:var(--ink)}
+.sheet{max-width:900px;margin:0 auto 40px;background:var(--paper);box-shadow:0 12px 30px -16px #0005;border-radius:0 6px 6px 6px}
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px clamp(14px,3vw,28px);border-bottom:2px solid var(--red)}
+.hd select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);flex:1 1 14em;max-width:24em}
+.pn{display:flex;gap:6px}
+.btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;background:var(--paper)}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.btn.go{background:var(--slate);border-color:var(--slate);color:var(--bg);font-weight:700}
+.title{padding:14px clamp(14px,3vw,28px) 0}
+.title p{margin:0;font-size:13px;color:var(--mut)}
+.title h2{margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(26px,4vw,36px);line-height:1.3}
+.notes{display:grid;grid-template-columns:clamp(98px,22%,190px) minmax(0,1fr);margin-top:10px;
+background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));background-position:0 12px}
+.cue,.note{line-height:var(--lh);padding:6px 0 0}
+.cue{border-right:2px solid var(--red);padding-left:clamp(10px,2vw,22px);padding-right:8px}
+.note{padding-left:clamp(12px,2.4vw,24px);padding-right:clamp(14px,3vw,28px)}
+.row{min-height:calc(var(--lh) * 2);padding-bottom:var(--lh)}
+.cue .row{font-weight:700;color:var(--red);font-size:15px}
+.note .row{font-family:"Noto Serif TC",serif;font-size:clamp(16px,1.9vw,18px)}
+.note .row small{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:var(--mut);margin-left:6px;white-space:nowrap}
+.note .row.w{color:var(--warn)}
+.sum{border-top:2px solid var(--red);padding:12px clamp(14px,3vw,28px) 22px;background:color-mix(in srgb,var(--paper) 88%,var(--gold))}
+.sum h3{margin:0 0 10px;font-size:15px;color:var(--red);font-weight:900;letter-spacing:.2em}
+.ft{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,28px);border-top:1px solid var(--line)}
+.ft span{font-size:13px;color:var(--mut)}
+.ppv{padding:16px clamp(14px,3vw,28px) 28px}
+.ppv h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,32px);margin:14px 0 4px}
+.ppv select{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+.ppv .bk{color:var(--slate)}
+@media(max-width:520px){.cue .row{font-size:14px}.note .row{font-size:16px}.title h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>主題冊 1　個人在人生不同階段的需要和發展</h1>
+<nav class="tabs"><a href="#c0" id="tT">筆記</a><a href="#pp" id="tP">歷屆試題</a></nav></header>
+<main class="sheet">
+<section id="vT"><div class="hd"><select id="pick" aria-label="選擇概念點"></select><span class="pn"><a class="btn" id="prev" href="#" aria-label="上一個">←</a><a class="btn" id="next" href="#" aria-label="下一個">→</a></span></div>
+<div class="title"><p id="sec"></p><h2 id="nm"></h2></div>
+<div class="notes"><div class="cue" id="cue"></div><div class="note" id="note"></div></div>
+<div class="sum"><h3>總結</h3><div class="dg" id="dg"></div></div>
+<div class="ft"><span>先遮住右邊，望住左邊問題自己答一次</span><a class="btn go" id="gopp" href="#pp"></a></div></section>
+<section id="vP" class="ppv" hidden><select id="ppsel" aria-label="選擇概念點"></select><div id="pp" style="margin-top:14px"></div></section>
+</main>
+<script src="common.js"></script>
+<script>
+{
+const {SEC,e,short,ny,diag,pp,heat,byId,order,opts,first,nm}=HM;
+const $=id=>document.getElementById(id);
+let last=order[0];
+/* rows: [cue question, answer html, extra class] — all wording from 歷屆試題 / 評卷參考 / 考試報告 */
+const rows=c=>{const R=[];
+if(c.def&&c.def.text)R.push(['考試點答？',`${e(c.def.text)}<small>${e(c.def.src)}</small>`]);
+else R.push(['包括邊幾項？',c.items.map(nm).join('、')]);
+R.push(['答題句式？',e(first(c.frame[0]))]);
+if(c.pit[0])R.push(['常見錯誤？',`${e(c.pit[0].t)}<small>${e(c.pit[0].s)} 考試報告</small>`,'w']);
+return R};
+const teach=id=>{const c=byId[id],i=order.indexOf(id),p=order[i-1],n=order[i+1],R=rows(c);
+$('pick').innerHTML=opts(id);$('sec').textContent=`${c.sec} ${SEC[c.sec]} · 第 ${i+1} / ${order.length} 頁`;$('nm').textContent=short(c.name);
+$('cue').innerHTML=R.map((r,k)=>`<div class="row" data-k="${k}">${r[0]}</div>`).join('');
+$('note').innerHTML=R.map((r,k)=>`<div class="row ${r[2]||''}" data-k="${k}">${r[1]}</div>`).join('');
+$('dg').innerHTML=diag(c);$('gopp').href='#pp-c'+id;$('gopp').textContent=`歷屆試題（考過 ${ny(c)} 屆）→`;
+[['prev',p],['next',n]].forEach(([k,v])=>{$(k).href='#c'+(v??id);$(k).setAttribute('aria-disabled',v===undefined)});
+requestAnimationFrame(align)};
+/* keep each cue level with its answer, snapped to the ruled lines */
+const align=()=>{const lh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lh'))||34;
+const cs=$('cue').children,ns=$('note').children;[...cs].forEach((cu,k)=>{cu.style.minHeight=ns[k].style.minHeight='0';
+const h=Math.ceil(Math.max(cu.offsetHeight,ns[k].offsetHeight)/lh)*lh;cu.style.minHeight=ns[k].style.minHeight=h+'px'})};
+addEventListener('resize',align);
+$('pick').onchange=()=>location.hash='c'+$('pick').value;
+$('ppsel').onchange=()=>location.hash=$('ppsel').value===''?'pp':'pp-c'+$('ppsel').value;
+addEventListener('keydown',ev=>{if($('vT').hidden||ev.altKey||ev.metaKey||ev.ctrlKey||/SELECT|INPUT/.test(ev.target.tagName))return;
+const d=ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0,n=order[order.indexOf(last)+d];if(d&&n!==undefined){ev.preventDefault();location.hash='c'+n}});
+const route=()=>{const h=location.hash.slice(1);let m;
+if(h==='pp'||(m=h.match(/^pp-c(\d+)$/))){const id=m&&byId[+m[1]]?+m[1]:undefined;$('vT').hidden=true;$('vP').hidden=false;$('tP').setAttribute('aria-current','page');$('tT').removeAttribute('aria-current');$('tT').href='#c'+(id??last);
+$('ppsel').innerHTML='<option value="">全部概念（熱度表）</option>'+opts(id);
+$('pp').innerHTML=id===undefined?heat(c=>'#pp-c'+c.id):`<h2>${e(short(byId[id].name))}</h2><p><a class="bk" href="#c${id}">← 返筆記</a></p>`+pp(byId[id])}
+else{m=h.match(/^c(\d+)$/);const id=m&&byId[+m[1]]?+m[1]:last;last=id;$('vP').hidden=true;$('vT').hidden=false;$('tT').setAttribute('aria-current','page');$('tP').removeAttribute('aria-current');$('tP').href='#pp-c'+id;teach(id)}
+scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

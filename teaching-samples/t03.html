@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教學樣本 3｜圖解先行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* T03 圖解先行: the diagram is the hero (big, full width), concept chips scroll above it, 考試點答 is a compact caption under the picture; 歷屆試題 in its own tab */
+.top{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.top .w{max-width:1100px;margin:0 auto;padding:10px max(3vw,14px) 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd h1{margin:0;font-size:16px;font-weight:900;line-height:1.3}
+.hd nav{display:flex;gap:2px}
+.hd nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;text-decoration:none;color:var(--mut);font-weight:700;font-size:14.5px;border-bottom:3px solid transparent}
+.hd nav a[aria-current=page]{color:var(--ink);border-color:var(--coral)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-mask:linear-gradient(90deg,#000 92%,transparent)}
+.chips a{flex:none;scroll-snap-align:start;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:14.5px;white-space:nowrap}
+.chips a i{font-style:normal;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.chips a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.chips a[aria-current=true] i{color:inherit;opacity:.7}
+.page{max-width:1100px;margin:0 auto;padding:18px max(3vw,14px) 40px}
+.ttl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ttl h2{margin:0;font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.2}
+.ttl span{font-size:13.5px;color:var(--mut)}
+figure{margin:0}
+.hero{background:linear-gradient(160deg,var(--slatesoft),var(--soft));border-radius:24px;padding:clamp(16px,3.5vw,40px);border:1px solid var(--line)}
+.hero .dg{font-size:17px}
+.hero .box{padding:14px 16px;border-top-width:6px;box-shadow:0 4px 14px -8px #0003}
+.hero .box b{font-size:clamp(17px,1.8vw,20px)}
+.hero .box p{font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.55}
+.hero .pyr{gap:7px}.hero .pyr .lv{height:clamp(48px,6vw,62px);font-size:clamp(15px,1.8vw,18px)}.hero .pyr .pt{font-size:clamp(14px,1.5vw,16px)}
+.hero .lad .st{padding:10px 14px}.hero .lad b{font-size:clamp(16px,1.7vw,18px)}.hero .lad p{font-size:clamp(14px,1.4vw,15.5px)}
+.hero .tl b{font-size:16.5px}.hero .tl p{font-size:14px}
+.hero .rings b{font-size:18px}.hero .rings p{font-size:15.5px}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:14px}
+figcaption .ansbox{background:transparent;border-radius:0;border-left:4px solid var(--gold);padding:2px 0 2px 16px}
+figcaption .def{font-size:clamp(16px,1.7vw,18px)}
+figcaption .how{font-size:14.5px;border-top:0;padding-top:0;margin-top:8px}
+figcaption .tip{font-size:14px}
+.side{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:12px;text-decoration:none;font-size:14.5px;border:1px solid var(--line);color:var(--ink);background:var(--card);white-space:nowrap}
+.btn.go{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.pn{display:flex;gap:8px}.pn .btn{flex:1}
+.ppv h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin:14px 0 4px}
+.ppv select{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.ppv .bk{color:var(--slate)}
+@media(max-width:700px){figcaption{grid-template-columns:minmax(0,1fr)}.hd h1 span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><div class="hd"><h1>主題冊 1<span>　個人在人生不同階段的需要和發展</span></h1>
+<nav><a href="#c0" id="tT">圖解</a><a href="#pp" id="tP">歷屆試題</a></nav></div>
+<div class="chips" id="chips" role="navigation" aria-label="概念點"></div></div></header>
+<main class="page">
+<section id="vT"><div class="ttl"><h2 id="nm"></h2><span id="sec"></span></div>
+<figure><div class="hero"><div class="dg" id="dg"></div></div><figcaption><div id="ans"></div>
+<div class="side"><a class="btn go" id="gopp" href="#pp"></a><div class="pn"><a class="btn" id="prev" href="#">←</a><a class="btn" id="next" href="#">→</a></div></div></figcaption></figure></section>
+<section id="vP" class="ppv" hidden><select id="ppsel" aria-label="選擇概念點"></select><div id="pp" style="margin-top:14px"></div></section>
+</main>
+<script src="common.js"></script>
+<script>
+{
+const {D,SEC,e,short,ny,diag,ans,pp,heat,byId,order,opts}=HM;
+const $=id=>document.getElementById(id);
+const chips=$('chips');
+chips.innerHTML=D.map(c=>`<a href="#c${c.id}" data-id="${c.id}">${e(short(c.name))}<i>${ny(c)}屆</i></a>`).join('');
+let last=order[0];
+const teach=id=>{const c=byId[id],i=order.indexOf(id),p=order[i-1],n=order[i+1];
+$('nm').textContent=short(c.name);$('sec').textContent=`${c.sec} ${SEC[c.sec]} · ${i+1} / ${order.length}`;
+$('dg').innerHTML=diag(c);$('ans').innerHTML=ans(c);
+$('gopp').href='#pp-c'+id;$('gopp').textContent=`歷屆試題（考過 ${ny(c)} 屆）→`;
+[['prev',p,'上一個'],['next',n,'下一個']].forEach(([k,v,l])=>{const a=$(k);a.href=v===undefined?'#c'+id:'#c'+v;a.setAttribute('aria-disabled',v===undefined);a.setAttribute('aria-label',l)});
+chips.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id==id));center(true)};
+/* keep the current chip in the middle of the chip row */
+const center=smooth=>{const a=chips.querySelector('[aria-current=true]');if(!a)return;const r=a.getBoundingClientRect(),k=chips.getBoundingClientRect();
+chips.scrollBy({left:r.left-k.left-(k.width-r.width)/2,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})};
+document.fonts&&document.fonts.ready.then(()=>center(false));
+$('ppsel').onchange=()=>location.hash=$('ppsel').value===''?'pp':'pp-c'+$('ppsel').value;
+addEventListener('keydown',ev=>{if($('vT').hidden||ev.altKey||ev.metaKey||ev.ctrlKey||/SELECT|INPUT/.test(ev.target.tagName))return;
+const i=order.indexOf(last),d=ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0;if(!d)return;
+const n=order[i+d];if(n!==undefined){ev.preventDefault();location.hash='c'+n}});
+const route=()=>{const h=location.hash.slice(1);let m;
+if(h==='pp'||(m=h.match(/^pp-c(\d+)$/))){const id=m&&byId[+m[1]]?+m[1]:undefined;$('vT').hidden=true;chips.hidden=true;$('vP').hidden=false;$('tP').setAttribute('aria-current','page');$('tT').removeAttribute('aria-current');$('tT').href='#c'+(id??last);
+$('ppsel').innerHTML='<option value="">全部概念（熱度表）</option>'+opts(id);
+$('pp').innerHTML=id===undefined?heat(c=>'#pp-c'+c.id):`<h2>${e(short(byId[id].name))}</h2><p><a class="bk" href="#c${id}">← 返圖解</a></p>`+pp(byId[id])}
+else{m=h.match(/^c(\d+)$/);const id=m&&byId[+m[1]]?+m[1]:last;last=id;$('vP').hidden=true;$('vT').hidden=false;chips.hidden=false;$('tT').setAttribute('aria-current','page');$('tP').removeAttribute('aria-current');$('tP').href='#pp-c'+id;teach(id)}
+scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

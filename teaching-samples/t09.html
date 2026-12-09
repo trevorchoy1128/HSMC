@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教學樣本 9｜直向滑動</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* T09 直向滑動: IG-story style full-height snap panels, one concept each; segmented progress on top; 歷屆試題 in a bottom sheet */
+html,body{height:100%;overflow:hidden}
+body{background:light-dark(#efeae4,#09080b)}
+.reel{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.pn{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--h) 26%,var(--bg)),var(--bg) 70%)}
+.in{width:min(640px,100%);height:100%;overflow-y:auto;padding:78px 18px 22px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.chip{align-self:flex-start;font-size:13px;font-weight:700;color:#fff;background:var(--h);border-radius:999px;padding:3px 12px}
+.pn h2{margin:0;font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.15}
+.pn .ansbox{padding:14px 16px}
+.pn .def{font-size:clamp(17px,4.4vw,20px)}
+.pn .dg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.pn .dg>.cap{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 8px;letter-spacing:.08em}
+.act{margin-top:auto;position:sticky;bottom:-22px;margin-bottom:-22px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
+.ppb{font:inherit;font-weight:700;font-size:15.5px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 18px;min-height:46px;cursor:pointer;box-shadow:0 6px 18px #0002}
+.hint{font-size:13px;color:var(--mut);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(640px,100%);z-index:5;padding:10px 14px 8px;background:linear-gradient(var(--bg) 55%,transparent)}
+.seg{display:flex;gap:3px}
+.seg i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden;position:relative}
+.seg i.done{background:var(--ink)}
+.seg i.now{background:var(--coral)}
+.seg i.gap{margin-left:5px}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:13.5px;font-weight:700}
+.lbl span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.side{position:fixed;right:max(16px,calc(50% - 400px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:4}
+.side button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;box-shadow:0 4px 14px #0002}
+.side button:disabled{opacity:.3}
+.scrim{position:fixed;inset:0;background:#0008;z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;left:50%;bottom:0;width:min(720px,100%);max-height:86dvh;transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:9;background:var(--bg);border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px #0004}
+.on .scrim{opacity:1;pointer-events:auto}.on .sheet{transform:translate(-50%,0)}
+.sh{padding:8px 18px 10px;border-bottom:1px solid var(--line)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sh div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh h3{margin:0;font-size:20px;font-weight:900;line-height:1.3}
+.sh button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.sb{overflow-y:auto;padding:12px 18px calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:860px){.side{display:none}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><div class="seg" id="seg"></div><div class="lbl"><span id="chap"></span><span id="pos"></span></div></div>
+<main class="reel" id="reel"></main>
+<div class="side"><button id="up" aria-label="上一個">↑</button><button id="dn" aria-label="下一個">↓</button></div>
+<div id="sw"><div class="scrim" id="scrim"></div><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sh"><div class="grab"></div><div><h3 id="sht"></h3><button id="shx">✕ 收埋</button></div></div><div class="sb" id="sb"></div></section></div>
+<script src="common.js"></script>
+<script>
+{
+const {SEC,e,short,ny,diag,ans,pp,byId,order,secs}=HM;
+const HUE={'1.1':'var(--coral)','1.2':'light-dark(#c84a7a,#e07aa3)','1.3':'light-dark(#7a4fa3,#b99be0)','1.4':'var(--slate)','1.5':'light-dark(#2f7d6d,#4fae98)','1.6':'light-dark(#b07d00,#e0a812)','1.7':'light-dark(#4b5563,#9ca3af)'};
+const $=x=>document.getElementById(x),reel=$('reel'),sw=$('sw');
+reel.innerHTML=order.map((id,i)=>{const c=byId[id];return `<section class="pn" id="p${id}" data-i="${i}" style="--h:${HUE[c.sec]}" aria-label="${e(short(c.name))}"><div class="in">
+<span class="chip">${c.sec} ${e(SEC[c.sec])}</span><h2>${e(short(c.name))}</h2>${ans(c)}
+<div class="dg"><p class="cap">圖解</p>${diag(c)}</div>
+<div class="act"><button class="ppb" data-pp="${id}">歷屆試題・考過 ${ny(c)} 屆</button>${i<order.length-1?'<span class="hint">↑ 向上掃，下一個</span>':'<span class="hint" style="animation:none">完 ✓</span>'}</div></div></section>`}).join('');
+$('seg').innerHTML=order.map((id,i)=>`<i class="${i&&byId[id].sec!==byId[order[i-1]].sec?'gap':''}"></i>`).join('');
+const segs=[...$('seg').children];let cur=0;
+const mark=i=>{cur=i;const c=byId[order[i]];segs.forEach((s,k)=>s.className=(s.classList.contains('gap')?'gap ':'')+(k<i?'done':k===i?'now':''));
+ $('chap').textContent=`${c.sec} ${SEC[c.sec]}`;$('pos').textContent=`${i+1} / ${order.length}`;$('up').disabled=i===0;$('dn').disabled=i===order.length-1;
+ if(!sw.classList.contains('on'))history.replaceState(null,'','#c'+order[i])};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)mark(+en.target.dataset.i)}),{root:reel,threshold:.6});
+reel.querySelectorAll('.pn').forEach(p=>io.observe(p));
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(order.length-1,i));reel.querySelectorAll('.pn')[i].scrollIntoView({behavior:smooth?'smooth':'instant'})};
+$('up').onclick=()=>go(cur-1);$('dn').onclick=()=>go(cur+1);
+const openPP=id=>{const c=byId[id];$('sht').textContent=`${short(c.name)}｜歷屆試題`;$('sb').innerHTML=pp(c);$('sb').scrollTop=0;sw.classList.add('on');$('shx').focus();history.replaceState(null,'','#pp-c'+id)};
+const closePP=()=>{sw.classList.remove('on');history.replaceState(null,'','#c'+order[cur])};
+reel.addEventListener('click',ev=>{const b=ev.target.closest('[data-pp]');if(b)openPP(+b.dataset.pp)});
+$('shx').onclick=closePP;$('scrim').onclick=closePP;
+let ty=null;const sh=document.querySelector('.sh');sh.addEventListener('touchstart',ev=>ty=ev.touches[0].clientY,{passive:true});
+sh.addEventListener('touchend',ev=>{if(ty!==null&&ev.changedTouches[0].clientY-ty>60)closePP();ty=null});
+addEventListener('keydown',ev=>{if(sw.classList.contains('on')){if(ev.key==='Escape')closePP();return}
+ if(['ArrowDown','ArrowRight','PageDown'].includes(ev.key)){ev.preventDefault();go(cur+1)}
+ else if(['ArrowUp','ArrowLeft','PageUp'].includes(ev.key)){ev.preventDefault();go(cur-1)}});
+const route=()=>{const h=location.hash.slice(1);let m;
+ if((m=h.match(/^pp-c(\d+)$/))&&byId[+m[1]]){go(order.indexOf(+m[1]),false);openPP(+m[1])}
+ else if((m=h.match(/^c(\d+)$/))&&byId[+m[1]]){sw.classList.remove('on');go(order.indexOf(+m[1]),false)}};
+addEventListener('hashchange',route);route();mark(order.indexOf(+(location.hash.match(/\d+/)||[order[0]])[0])||0);
+}
+</script>
+</body>
+</html>

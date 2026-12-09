@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教學樣本 8｜課堂投影片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* T08 課堂投影片: letterboxed 16:9 slides for projecting; each concept = 考試點答 slide + 大圖解 slide; 歷屆試題 in an overlay */
+html,body{height:100%}
+body{background:light-dark(#2a2830,#0b0a0e);display:flex;flex-direction:column;overflow:hidden}
+.stagewrap{flex:1;display:grid;place-items:center;padding:clamp(6px,1.5vh,16px);min-height:0}
+.slide{width:min(100%,calc((100vh - 96px) * 16 / 9));aspect-ratio:16/9;background:var(--bg);border-radius:clamp(6px,1vw,14px);box-shadow:0 20px 60px #0006;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:4.2% 5.5% 3.2%}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.1%;background:var(--coral)}
+.slide.b::before{background:var(--slate)}
+.kick{display:flex;justify-content:space-between;gap:12px;font-size:clamp(12px,1.35vw,20px);color:var(--mut);font-weight:700;margin:0}
+.kick .pg{font-variant-numeric:tabular-nums}
+.slide h2{font-size:clamp(22px,3.9vw,58px);font-weight:900;line-height:1.15;margin:.25em 0 .45em;letter-spacing:.01em}
+.slide.b h2{font-size:clamp(18px,2.4vw,36px);margin:.2em 0 .5em;color:var(--slate)}
+.body{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.fit{transform-origin:top left}
+.fit .ansbox{border-left-width:8px}
+.foot{display:flex;justify-content:flex-end;margin-top:.6em}
+.ppbtn{font:inherit;font-weight:700;font-size:clamp(14px,1.3vw,19px);background:var(--coral);color:#fff;border:0;border-radius:999px;padding:.45em 1.1em;min-height:44px;cursor:pointer}
+.ctl{height:64px;display:flex;align-items:center;justify-content:center;gap:14px;color:#eee;padding:0 12px}
+.ctl button,.ctl select{min-height:44px;border-radius:999px;border:1px solid #fff3;background:#fff1;color:#fff;font-size:18px;cursor:pointer}
+.ctl button{min-width:56px;font-weight:900}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl select{font:inherit;font-size:15px;padding:0 12px;max-width:min(46vw,340px)}
+.ctl select option,.ctl select optgroup{color:#111}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;min-width:5.5em;text-align:center}
+.ov{position:fixed;inset:0;background:#000a;display:flex;justify-content:flex-end;z-index:9}
+.panel{width:min(720px,100%);height:100%;background:var(--bg);overflow:auto;padding:22px clamp(16px,3vw,32px) 40px;box-shadow:-10px 0 40px #0005;animation:in .25s ease}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-22px;background:var(--bg);padding:6px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.panel h3{margin:0;font-size:24px;font-weight:900;line-height:1.25}
+.panel .x{font-size:15px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.fade{animation:fd .22s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+ body{overflow:auto;height:auto;min-height:100%}
+ .stagewrap{display:block;padding:8px}
+ .slide{width:100%;aspect-ratio:auto;min-height:calc(100vh - 96px);padding:22px 18px 18px 24px}
+ .slide::before{width:6px}
+ .kick{font-size:13px}.slide h2{font-size:clamp(26px,7.4vw,34px)}.slide.b h2{font-size:22px}
+ .body{overflow:visible}
+ .ctl{position:sticky;bottom:0;background:light-dark(#2a2830,#0b0a0e);gap:8px}
+ .ctl select{max-width:44vw}
+}
+</style>
+</head>
+<body>
+<div class="stagewrap"><article class="slide" id="sl" aria-live="polite"></article></div>
+<nav class="ctl" aria-label="投影片控制">
+<button id="prev" aria-label="上一張">←</button><span class="cnt" id="cnt"></span><button id="next" aria-label="下一張">→</button>
+<select id="jump" aria-label="跳到概念點"></select>
+</nav>
+<div class="ov" id="ov" hidden><aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ppt"><header><div><p class="kick" id="ppk" style="font-size:14px"></p><h3 id="ppt"></h3></div><button class="x" id="ppx">✕ 返投影片</button></header><div id="ppb"></div></aside></div>
+<script src="common.js"></script>
+<script>
+{
+const {D,SEC,e,short,ny,diag,ans,pp,byId,order,opts}=HM;
+const S=order.flatMap(id=>[{id,k:'a'},{id,k:'b'}]),N=S.length;
+const $=x=>document.getElementById(x),sl=$('sl'),cnt=$('cnt'),jump=$('jump'),ov=$('ov');
+let cur=0;
+const narrow=()=>matchMedia('(max-aspect-ratio:1/1),(max-width:700px)').matches;
+/* scale the content block up for projection, down until it fits the slide */
+const fit=()=>{const body=sl.querySelector('.body'),f=sl.querySelector('.fit');if(!f)return;f.style.zoom=1;if(narrow())return;
+ const w=sl.clientWidth;let z=Math.min(Math.max(w/(S[cur].k==='a'?820:900),1),2.2);
+ while(z>.6){f.style.zoom=z;if(f.getBoundingClientRect().height<=body.clientHeight+1)break;z-=.05}};
+const show=(i,push=true)=>{cur=Math.max(0,Math.min(N-1,i));const {id,k}=S[cur],c=byId[id];
+ sl.className='slide fade '+k;
+ sl.innerHTML=`<p class="kick"><span>${c.sec} ${e(SEC[c.sec])}</span><span class="pg">${k==='a'?'考試點答':'圖解'}</span></p>
+ <h2>${e(short(c.name))}</h2><div class="body"><div class="fit">${k==='a'?ans(c):`<div class="dg">${diag(c)}</div>`}</div></div>
+ <div class="foot"><button class="ppbtn" data-pp="${id}">歷屆試題（考過 ${ny(c)} 屆）</button></div>`;
+ cnt.textContent=`${cur+1} / ${N}`;$('prev').disabled=cur===0;$('next').disabled=cur===N-1;jump.innerHTML=opts(id);
+ if(push)history.replaceState(null,'','#c'+id+(k==='b'?'b':''));
+ requestAnimationFrame(fit)};
+const openPP=id=>{const c=byId[id];$('ppk').textContent=`${c.sec} ${SEC[c.sec]}・考過 ${ny(c)} 屆`;$('ppt').textContent=short(c.name)+'｜歷屆試題';$('ppb').innerHTML=pp(c);ov.hidden=false;$('ppx').focus();history.replaceState(null,'','#pp-c'+id)};
+const closePP=()=>{ov.hidden=true;show(cur)};
+sl.addEventListener('click',ev=>{const b=ev.target.closest('[data-pp]');if(b)openPP(+b.dataset.pp)});
+$('ppx').onclick=closePP;ov.addEventListener('click',ev=>{if(ev.target===ov)closePP()});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+jump.onchange=()=>show(S.findIndex(s=>s.id==jump.value));
+addEventListener('keydown',ev=>{if(ev.target.closest('select,input,textarea'))return;
+ if(!ov.hidden){if(ev.key==='Escape')closePP();return}
+ if(ev.key==='ArrowRight'||ev.key===' '||ev.key==='PageDown'){ev.preventDefault();show(cur+1)}
+ else if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();show(cur-1)}
+ else if(ev.key==='Home')show(0);else if(ev.key==='End')show(N-1);
+ else if(ev.key==='p'||ev.key==='P')openPP(S[cur].id)});
+let tx=null;sl.addEventListener('touchstart',ev=>tx=ev.touches[0].clientX,{passive:true});
+sl.addEventListener('touchend',ev=>{if(tx===null)return;const d=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)show(cur+(d<0?1:-1))});
+addEventListener('resize',()=>requestAnimationFrame(fit));
+const route=()=>{const h=location.hash.slice(1);let m;
+ if(m=h.match(/^pp-c(\d+)$/)){if(byId[+m[1]]){cur=S.findIndex(s=>s.id==+m[1]);show(cur,false);openPP(+m[1])}return}
+ m=h.match(/^c(\d+)(b?)$/);if(m&&byId[+m[1]]){ov.hidden=true;show(S.findIndex(s=>s.id==+m[1])+(m[2]?1:0),false)}else show(cur)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
