@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="marked.min.js"></script>
+<script src="marked.min.js"></script><script src="marks.js"></script>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mute:#5d6470;--line:#e2e0d8;--acc:#1f6f5c;--acc-soft:#e3f1ec;--you:#f1f3f7;--warn:#9a5b00;--warn-soft:#fbf1df;--bad:#a33a3a;--ok:#1f7a45;color-scheme:light}
 :root[data-theme=dark]{--bg:#16181b;--card:#1f2226;--ink:#e8e8e6;--mute:#a2a8b2;--line:#33373d;--acc:#5cc2a4;--acc-soft:#1c3530;--you:#262a30;--warn:#e7b35a;--warn-soft:#33291a;--bad:#e07a7a;--ok:#6fd39a;color-scheme:dark}
@@ -117,7 +117,9 @@ function parseAns(txt){
   const flush = () => { if (buf.join('').trim()) out.push({t:'note', s:buf.join('\n')}); buf = []; };
   for (const line of txt.split('\n')){
     const m = line.match(/^(\s*)[-*]\s+(.*)$/);
-    if (m){ flush(); const v = m[2].match(/（(\d+)分）/); out.push({t:'pt', lvl:m[1].length>=2?1:0, s:m[2], v:v?+v[1]:1}); }
+    if (m){ const tk = [...m[2].matchAll(/〔(\d+(?:\.\d+)?)分〕/g)].reduce((a,x)=>a+ +x[1],0);
+      if (txt.includes('〔') && !tk){ buf.push(line); continue; }
+      flush(); const v = m[2].match(/（(\d+)分）/); out.push({t:'pt', lvl:m[1].length>=2?1:0, s:m[2], v:tk||(v?+v[1]:1)}); }
     else buf.push(line);
   }
   flush(); return out;
@@ -150,7 +152,7 @@ function partHTML(q,p,i){
   const list = items.map(x => {
     if (x.t==='note') return `<div class="note md">${md(x.s)}</div>`;
     k++; const on = s.chk.has(k);
-    return `<label class="chk l${x.lvl}${on?' on':''}"><input type="checkbox" data-c="${p.label}" data-i="${k}"${on?' checked':''}><span>${esc(x.s.replace(/（\d+分）/,''))}</span><span class="v">${x.v} 分</span></label>`;
+    return `<label class="chk l${x.lvl}${on?' on':''}"><input type="checkbox" data-c="${p.label}" data-i="${k}"${on?' checked':''}><span>${hmscMarks(esc(x.s.replace(/（\d+分）/,'').replace(/〔\d+(?:\.\d+)?分〕/g,'')))}</span><span class="v">${x.v} 分</span></label>`;
   }).join('');
   const sc = scoreOf(q,p);
   const sug = sc>=p.marks?0:sc>0?1:2;

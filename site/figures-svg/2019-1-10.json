@@ -1,0 +1,46 @@
+{
+ "qid": "2019-1-10",
+ "figures": [
+  {
+   "file": "2019-1-10-1.svg",
+   "caption": "圖1：2015年至2017年香港的貧窮狀況",
+   "kind": "bar",
+   "data": {
+    "y_axis": "貧窮住戶數目 (千)",
+    "y_range": [
+     0,
+     600
+    ],
+    "y_step": 100,
+    "x_axis": "年份",
+    "categories": [
+     "2015",
+     "2016",
+     "2017"
+    ],
+    "series": [
+     {
+      "name": "政策介入前貧窮住戶數目",
+      "values": [
+       568,
+       581,
+       595
+      ]
+     },
+     {
+      "name": "政策介入後貧窮住戶數目",
+      "values": [
+       390,
+       410,
+       418
+      ]
+     }
+    ]
+   },
+   "measured": true,
+   "notes": "Values measured from bar tops on 300dpi render of PDF page 15 (scale 1.234 px/千, gridlines 0 and 600 from tick-label centres); about ±2千. Paper prints no values. Paper's chart glyph is 戶 (horizontal top stroke), used in the SVG; the stem text uses 户. 原圖 dark/light bars mapped to blue/orange. Footnote 註 is already in the stem."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Stem/desc estimates 570/580/595 and 390/410/420; measured 568/581/595 and 390/410/418, so they agree within reading error. 表1 is already in the stem as a markdown table and matches the paper (47.6%, 34.3%, 30.2%, 15.8%, 71.8%, 8.1%). The chart labels print 「戶」 but the stem writes 「户」."
+}

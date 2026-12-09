@@ -1,0 +1,70 @@
+{
+ "qid": "2018-1-9",
+ "figures": [
+  {
+   "file": "2018-1-9-1.svg",
+   "caption": "圖1：2006年至2014年香港市民的吸煙狀況",
+   "kind": "bar",
+   "data": {
+    "x": [
+     2006,
+     2008,
+     2010,
+     2012,
+     2014
+    ],
+    "y_axis": "百分比 (%) 0–100 step 10",
+    "series": {
+     "每日吸煙者": [
+      15.5,
+      14.5,
+      13.0,
+      11.0,
+      10.0
+     ],
+     "已完全戒煙者": [
+      10.0,
+      12.5,
+      10.5,
+      9.0,
+      8.0
+     ],
+     "從不吸煙者": [
+      73.5,
+      72.0,
+      75.5,
+      80.0,
+      81.0
+     ]
+    },
+    "raw_measured_1dp": {
+     "每日吸煙者": [
+      15.6,
+      14.6,
+      13.1,
+      10.8,
+      10.2
+     ],
+     "已完全戒煙者": [
+      10.2,
+      12.6,
+      10.5,
+      9.1,
+      8.1
+     ],
+     "從不吸煙者": [
+      73.6,
+      72.0,
+      75.6,
+      80.2,
+      81.1
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Bar tops measured on 300dpi render of PDF p12 (~8.1 px per 1%), rounded to 0.5. Original grey/black/dotted bars mapped to blue/orange/green."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "表1 and 表2 already in the stem as markdown and match the paper (no tables_md needed). Desc vs measured: 每日吸煙者 2012 ~10.5 vs 11.0 (10.8); 已完全戒煙者 2012 ~8.5 vs 9.0, 2014 ~7.5 vs 8.0; 從不吸煙者 2006 ~74 vs 73.5. Others agree."
+}

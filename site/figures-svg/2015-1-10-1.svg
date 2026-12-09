@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif' fill="#333">
+<rect width="720" height="440" fill="#fff"/>
+<text x="71.0" y="355.0" font-size="14" text-anchor="end" fill="#333">0</text>
+<line x1="78.0" y1="313.3" x2="705.0" y2="313.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="318.3" font-size="14" text-anchor="end" fill="#333">500</text>
+<line x1="78.0" y1="276.7" x2="705.0" y2="276.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="281.7" font-size="14" text-anchor="end" fill="#333">1000</text>
+<line x1="78.0" y1="240.0" x2="705.0" y2="240.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="245.0" font-size="14" text-anchor="end" fill="#333">1500</text>
+<line x1="78.0" y1="203.3" x2="705.0" y2="203.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="208.3" font-size="14" text-anchor="end" fill="#333">2000</text>
+<line x1="78.0" y1="166.7" x2="705.0" y2="166.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="171.7" font-size="14" text-anchor="end" fill="#333">2500</text>
+<line x1="78.0" y1="130.0" x2="705.0" y2="130.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="135.0" font-size="14" text-anchor="end" fill="#333">3000</text>
+<line x1="78.0" y1="93.3" x2="705.0" y2="93.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="98.3" font-size="14" text-anchor="end" fill="#333">3500</text>
+<line x1="78.0" y1="56.7" x2="705.0" y2="56.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="61.7" font-size="14" text-anchor="end" fill="#333">4000</text>
+<line x1="78.0" y1="20.0" x2="705.0" y2="20.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="25.0" font-size="14" text-anchor="end" fill="#333">4500</text>
+<rect x="83.7" y="152.0" width="18.1" height="198.0" fill="#1f5fbf"/>
+<rect x="103.8" y="324.3" width="18.1" height="25.7" fill="#e07b00"/>
+<rect x="123.9" y="328.0" width="18.1" height="22.0" fill="#2a9d6f"/>
+<text x="112.8" y="370.0" font-size="14" text-anchor="middle" fill="#333">2004</text>
+<rect x="153.3" y="130.0" width="18.1" height="220.0" fill="#1f5fbf"/>
+<rect x="173.4" y="324.3" width="18.1" height="25.7" fill="#e07b00"/>
+<rect x="193.6" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="182.5" y="370.0" font-size="14" text-anchor="middle" fill="#333">2005</text>
+<rect x="223.0" y="86.0" width="18.1" height="264.0" fill="#1f5fbf"/>
+<rect x="243.1" y="306.0" width="18.1" height="44.0" fill="#e07b00"/>
+<rect x="263.2" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="252.2" y="370.0" font-size="14" text-anchor="middle" fill="#333">2006</text>
+<rect x="292.7" y="27.3" width="18.1" height="322.7" fill="#1f5fbf"/>
+<rect x="312.8" y="221.7" width="18.1" height="128.3" fill="#e07b00"/>
+<rect x="332.9" y="331.7" width="18.1" height="18.3" fill="#2a9d6f"/>
+<text x="321.8" y="370.0" font-size="14" text-anchor="middle" fill="#333">2007</text>
+<rect x="362.3" y="45.7" width="18.1" height="304.3" fill="#1f5fbf"/>
+<rect x="382.4" y="166.7" width="18.1" height="183.3" fill="#e07b00"/>
+<rect x="402.6" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="391.5" y="370.0" font-size="14" text-anchor="middle" fill="#333">2008</text>
+<rect x="432.0" y="64.0" width="18.1" height="286.0" fill="#1f5fbf"/>
+<rect x="452.1" y="302.3" width="18.1" height="47.7" fill="#e07b00"/>
+<rect x="472.2" y="331.7" width="18.1" height="18.3" fill="#2a9d6f"/>
+<text x="461.2" y="370.0" font-size="14" text-anchor="middle" fill="#333">2009</text>
+<rect x="501.7" y="155.7" width="18.1" height="194.3" fill="#1f5fbf"/>
+<rect x="521.8" y="328.0" width="18.1" height="22.0" fill="#e07b00"/>
+<rect x="541.9" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="530.8" y="370.0" font-size="14" text-anchor="middle" fill="#333">2010</text>
+<rect x="571.3" y="144.7" width="18.1" height="205.3" fill="#1f5fbf"/>
+<rect x="591.4" y="331.7" width="18.1" height="18.3" fill="#e07b00"/>
+<rect x="611.6" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="600.5" y="370.0" font-size="14" text-anchor="middle" fill="#333">2011</text>
+<rect x="641.0" y="174.0" width="18.1" height="176.0" fill="#1f5fbf"/>
+<rect x="661.1" y="335.3" width="18.1" height="14.7" fill="#e07b00"/>
+<rect x="681.2" y="335.3" width="18.1" height="14.7" fill="#2a9d6f"/>
+<text x="670.2" y="370.0" font-size="14" text-anchor="middle" fill="#333">2012</text>
+<line x1="78.0" y1="20.0" x2="78.0" y2="350.0" stroke="#555" stroke-width="1"/>
+<line x1="78.0" y1="350.0" x2="705.0" y2="350.0" stroke="#555" stroke-width="1"/>
+<text x="391.5" y="394.0" font-size="15" text-anchor="middle" fill="#333">年份</text>
+<text x="22.0" y="158.0" font-size="15" text-anchor="middle" fill="#333">個</text>
+<text x="22.0" y="176.0" font-size="15" text-anchor="middle" fill="#333">案</text>
+<text x="22.0" y="194.0" font-size="15" text-anchor="middle" fill="#333">數</text>
+<text x="22.0" y="212.0" font-size="15" text-anchor="middle" fill="#333">目</text>
+<rect x="170" y="408" width="16" height="16" fill="#1f5fbf"/>
+<text x="192.0" y="422.0" font-size="15" text-anchor="start" fill="#333">身體虐待</text>
+<rect x="330" y="408" width="16" height="16" fill="#e07b00"/>
+<text x="352.0" y="422.0" font-size="15" text-anchor="start" fill="#333">精神虐待</text>
+<rect x="490" y="408" width="16" height="16" fill="#2a9d6f"/>
+<text x="512.0" y="422.0" font-size="15" text-anchor="start" fill="#333">多種虐待</text>
+</svg>

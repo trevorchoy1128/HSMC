@@ -1,0 +1,183 @@
+{
+ "qid": "2025-1-9",
+ "figures": [
+  {
+   "file": "2025-1-9-1.svg",
+   "caption": "資料1：2021年按年齡組別分布的大腸癌發病率和死亡率",
+   "kind": "line",
+   "data": {
+    "categories": [
+     "0-",
+     "5-",
+     "10-",
+     "15-",
+     "20-",
+     "25-",
+     "30-",
+     "35-",
+     "40-",
+     "45-",
+     "50-",
+     "55-",
+     "60-",
+     "65-",
+     "70-",
+     "75-",
+     "80-",
+     "85+"
+    ],
+    "y_axis": {
+     "title": "比率（每十萬人口）",
+     "min": 0,
+     "max": 500,
+     "step": 50
+    },
+    "x_axis_title": "年齡組別",
+    "series": {
+     "發病率（男性）": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      4,
+      9,
+      22,
+      37,
+      75,
+      111,
+      180,
+      248,
+      313,
+      390,
+      429,
+      348
+     ],
+     "死亡率（男性）": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      6,
+      13,
+      35,
+      51,
+      83,
+      87,
+      175,
+      229,
+      325
+     ],
+     "發病率（女性）": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      6,
+      17,
+      30,
+      49,
+      76,
+      102,
+      147,
+      183,
+      243,
+      266,
+      233
+     ],
+     "死亡率（女性）": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      5,
+      6,
+      15,
+      28,
+      35,
+      64,
+      95,
+      148,
+      220
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Values measured from 300dpi render (gridline interpolation, ~1.21 px per unit; precision about ±3). Ages 0-–30- are all near zero and overlap on the paper; small values there are approximate. Paper: male = triangle markers, female = circle markers, 發病率 solid, 死亡率 dashed; redrawn with 4 colours + distinct markers/dashes. Legend moved from right side to top for width. Legend moved to one row at top."
+  },
+  {
+   "file": "2025-1-9-2.svg",
+   "caption": "資料2：大腸癌患者確診時按期數分布的相對存活率",
+   "kind": "line",
+   "data": {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "x_axis_title": "自確診時間（以年計）",
+    "y_axis": {
+     "title": "相對存活率(%)",
+     "min": 0,
+     "max": 100,
+     "step": 10
+    },
+    "series": {
+     "第一期（95.7%）": [
+      100,
+      99.5,
+      99.2,
+      97.9,
+      97.1,
+      95.7
+     ],
+     "第二期（87.3%）": [
+      100,
+      97.9,
+      95.2,
+      92.2,
+      89.4,
+      87.3
+     ],
+     "第三期（68.7%）": [
+      100,
+      94.7,
+      87.3,
+      79.2,
+      72.7,
+      68.7
+     ],
+     "第四期（9.3%）": [
+      100,
+      50.0,
+      27.2,
+      16.7,
+      11.7,
+      9.3
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "5-year end values printed on paper in the line-end labels (95.7, 87.3, 68.7, 9.3) and reproduced as printed labels; years 1–4 measured (7.78 px per %). 第一期 is a light-grey line with hollow diamonds on the paper (hard to read; years 1–4 approximate ±0.5). The footnote 「註：期數越高代表腫瘤越大，並且癌細胞擴散至更多器官」 is printed under the chart; it is already in the stem so it is not inside the SVG."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Paper titles use 「分布」, stem uses 「分佈」 (both 資料1 and 資料2 headings). Stem desc of 資料1 says female incidence peaks ~260 at 80- (measured 266) and male ~430 (measured 429): consistent. Stem desc says '第四期於確診後一年已跌至約50%': measured 50, consistent. data.json figures[] only lists one figure for this question though the page has two charts (資料2 also needs an image)."
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif'>
+<rect width="720" height="360" fill="#fff"/>
+<text x="64.0" y="285.0" font-size="14" fill="#333" text-anchor="end">0</text>
+<line x1="72" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="241.0" font-size="14" fill="#333" text-anchor="end">1</text>
+<line x1="72" y1="192.0" x2="700" y2="192.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="197.0" font-size="14" fill="#333" text-anchor="end">2</text>
+<line x1="72" y1="148.0" x2="700" y2="148.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="153.0" font-size="14" fill="#333" text-anchor="end">3</text>
+<line x1="72" y1="104.0" x2="700" y2="104.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="109.0" font-size="14" fill="#333" text-anchor="end">4</text>
+<line x1="72" y1="60.0" x2="700" y2="60.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="65.0" font-size="14" fill="#333" text-anchor="end">5</text>
+<line x1="72" y1="60" x2="72" y2="280" stroke="#555" stroke-width="1"/>
+<line x1="72" y1="280" x2="700" y2="280" stroke="#555" stroke-width="1"/>
+<text x="142.0" y="302.0" font-size="14" fill="#333" text-anchor="middle">2008</text>
+<text x="264.0" y="302.0" font-size="14" fill="#333" text-anchor="middle">2009</text>
+<text x="386.0" y="302.0" font-size="14" fill="#333" text-anchor="middle">2010</text>
+<text x="508.0" y="302.0" font-size="14" fill="#333" text-anchor="middle">2011</text>
+<text x="630.0" y="302.0" font-size="14" fill="#333" text-anchor="middle">2012</text>
+<text x="386.0" y="326.0" font-size="15" fill="#333" text-anchor="middle">年份</text>
+<text x="14.0" y="44.0" font-size="15" fill="#333" text-anchor="start">毒齡中位數（年）</text>
+<polyline points="142.0,196.4 264.0,187.6 386.0,152.4 508.0,126.0 630.0,104.0" fill="none" stroke="#1f5fbf" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="142.0,190.9 147.5,196.4 142.0,201.9 136.5,196.4" fill="#1f5fbf"/>
+<polygon points="264.0,182.1 269.5,187.6 264.0,193.1 258.5,187.6" fill="#1f5fbf"/>
+<polygon points="386.0,146.9 391.5,152.4 386.0,157.9 380.5,152.4" fill="#1f5fbf"/>
+<polygon points="508.0,120.5 513.5,126.0 508.0,131.5 502.5,126.0" fill="#1f5fbf"/>
+<polygon points="630.0,98.5 635.5,104.0 630.0,109.5 624.5,104.0" fill="#1f5fbf"/>
+</svg>

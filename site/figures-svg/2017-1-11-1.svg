@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif'>
+<rect width="720" height="440" fill="#fff"/>
+<text x="64.0" y="365.0" font-size="14" fill="#333" text-anchor="end">0</text>
+<line x1="72" y1="313.3" x2="700" y2="313.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="318.3" font-size="14" fill="#333" text-anchor="end">3000</text>
+<line x1="72" y1="266.7" x2="700" y2="266.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="271.7" font-size="14" fill="#333" text-anchor="end">6000</text>
+<line x1="72" y1="220.0" x2="700" y2="220.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="225.0" font-size="14" fill="#333" text-anchor="end">9000</text>
+<line x1="72" y1="173.3" x2="700" y2="173.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="178.3" font-size="14" fill="#333" text-anchor="end">12000</text>
+<line x1="72" y1="126.7" x2="700" y2="126.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="131.7" font-size="14" fill="#333" text-anchor="end">15000</text>
+<line x1="72" y1="80.0" x2="700" y2="80.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="85.0" font-size="14" fill="#333" text-anchor="end">18000</text>
+<line x1="72" y1="80" x2="72" y2="360" stroke="#555" stroke-width="1"/>
+<line x1="72" y1="360" x2="700" y2="360" stroke="#555" stroke-width="1"/>
+<text x="102.0" y="382.0" font-size="14" fill="#333" text-anchor="middle">2003</text>
+<text x="165.1" y="382.0" font-size="14" fill="#333" text-anchor="middle">2004</text>
+<text x="228.2" y="382.0" font-size="14" fill="#333" text-anchor="middle">2005</text>
+<text x="291.3" y="382.0" font-size="14" fill="#333" text-anchor="middle">2006</text>
+<text x="354.4" y="382.0" font-size="14" fill="#333" text-anchor="middle">2007</text>
+<text x="417.6" y="382.0" font-size="14" fill="#333" text-anchor="middle">2008</text>
+<text x="480.7" y="382.0" font-size="14" fill="#333" text-anchor="middle">2009</text>
+<text x="543.8" y="382.0" font-size="14" fill="#333" text-anchor="middle">2010</text>
+<text x="606.9" y="382.0" font-size="14" fill="#333" text-anchor="middle">2011</text>
+<text x="670.0" y="382.0" font-size="14" fill="#333" text-anchor="middle">2012</text>
+<text x="386.0" y="406.0" font-size="15" fill="#333" text-anchor="middle">年份</text>
+<text x="14.0" y="64.0" font-size="15" fill="#333" text-anchor="start">人數</text>
+<polyline points="102.0,113.4 165.1,128.2 228.2,139.9 291.3,153.1 354.4,147.7 417.6,137.6 480.7,142.2 543.8,162.4 606.9,181.1 670.0,190.4" fill="none" stroke="#1f5fbf" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 5"/>
+<circle cx="102.0" cy="113.4" r="6" fill="#1f5fbf"/>
+<circle cx="165.1" cy="128.2" r="6" fill="#1f5fbf"/>
+<circle cx="228.2" cy="139.9" r="6" fill="#1f5fbf"/>
+<circle cx="291.3" cy="153.1" r="6" fill="#1f5fbf"/>
+<circle cx="354.4" cy="147.7" r="6" fill="#1f5fbf"/>
+<circle cx="417.6" cy="137.6" r="6" fill="#1f5fbf"/>
+<circle cx="480.7" cy="142.2" r="6" fill="#1f5fbf"/>
+<circle cx="543.8" cy="162.4" r="6" fill="#1f5fbf"/>
+<circle cx="606.9" cy="181.1" r="6" fill="#1f5fbf"/>
+<circle cx="670.0" cy="190.4" r="6" fill="#1f5fbf"/>
+<polyline points="102.0,146.9 165.1,161.7 228.2,174.9 291.3,192.8 354.4,194.3 417.6,194.3 480.7,195.9 543.8,206.8 606.9,212.2 670.0,214.6" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5 4"/>
+<rect x="96.5" y="141.4" width="11" height="11" fill="#e07b00"/>
+<rect x="159.6" y="156.2" width="11" height="11" fill="#e07b00"/>
+<rect x="222.7" y="169.4" width="11" height="11" fill="#e07b00"/>
+<rect x="285.8" y="187.3" width="11" height="11" fill="#e07b00"/>
+<rect x="348.9" y="188.8" width="11" height="11" fill="#e07b00"/>
+<rect x="412.1" y="188.8" width="11" height="11" fill="#e07b00"/>
+<rect x="475.2" y="190.4" width="11" height="11" fill="#e07b00"/>
+<rect x="538.3" y="201.3" width="11" height="11" fill="#e07b00"/>
+<rect x="601.4" y="206.7" width="11" height="11" fill="#e07b00"/>
+<rect x="664.5" y="209.1" width="11" height="11" fill="#e07b00"/>
+<polyline points="102.0,325.8 165.1,326.6 228.2,326.6 291.3,321.9 354.4,314.9 417.6,307.1 480.7,308.7 543.8,318.0 606.9,329.7 670.0,336.7" fill="none" stroke="#2a9d6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="102.0,318.8 109.0,331.3 95.0,331.3" fill="#2a9d6f"/>
+<polygon points="165.1,319.6 172.1,332.1 158.1,332.1" fill="#2a9d6f"/>
+<polygon points="228.2,319.6 235.2,332.1 221.2,332.1" fill="#2a9d6f"/>
+<polygon points="291.3,314.9 298.3,327.4 284.3,327.4" fill="#2a9d6f"/>
+<polygon points="354.4,307.9 361.4,320.4 347.4,320.4" fill="#2a9d6f"/>
+<polygon points="417.6,300.1 424.6,312.6 410.6,312.6" fill="#2a9d6f"/>
+<polygon points="480.7,301.7 487.7,314.2 473.7,314.2" fill="#2a9d6f"/>
+<polygon points="543.8,311.0 550.8,323.5 536.8,323.5" fill="#2a9d6f"/>
+<polygon points="606.9,322.7 613.9,335.2 599.9,335.2" fill="#2a9d6f"/>
+<polygon points="670.0,329.7 677.0,342.2 663.0,342.2" fill="#2a9d6f"/>
+<line x1="154.5" y1="30" x2="198.5" y2="30" stroke="#1f5fbf" stroke-width="2.5" stroke-dasharray="9 5"/>
+<circle cx="176.5" cy="30.0" r="5" fill="#1f5fbf"/>
+<text x="206.5" y="35.0" font-size="15" fill="#333" text-anchor="start">所有年齡</text>
+<line x1="294.5" y1="30" x2="338.5" y2="30" stroke="#e07b00" stroke-width="2.5" stroke-dasharray="2.5 4"/>
+<rect x="312.0" y="25.5" width="9" height="9" fill="#e07b00"/>
+<text x="346.5" y="35.0" font-size="15" fill="#333" text-anchor="start">21歲及以上</text>
+<line x1="451.5" y1="30" x2="495.5" y2="30" stroke="#2a9d6f" stroke-width="2.5"/>
+<polygon points="473.5,24.0 479.5,34.5 467.5,34.5" fill="#2a9d6f"/>
+<text x="503.5" y="35.0" font-size="15" fill="#333" text-anchor="start">21歲以下</text>
+</svg>

@@ -1,0 +1,49 @@
+{
+ "qid": "2022-1-10",
+ "figures": [
+  {
+   "file": "2022-1-10-1.svg",
+   "caption": "圖1：2015年至2019年按家庭服務類別劃分的服務個案數目",
+   "kind": "line",
+   "data": {
+    "x": [
+     "2015-16",
+     "2016-17",
+     "2017-18",
+     "2018-19"
+    ],
+    "y_axis": {
+     "title": "服務個案的數目",
+     "min": 0,
+     "max": 8000,
+     "step": 2000
+    },
+    "x_title": "年份",
+    "series": {
+     "家庭指導服務": [
+      3050,
+      3050,
+      3370,
+      3500
+     ],
+     "保護家庭及兒童服務課": [
+      7370,
+      7350,
+      7130,
+      7230
+     ],
+     "婦女庇護中心": [
+      780,
+      720,
+      670,
+      660
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Values measured on 300dpi render of PDF p17 (marker bbox centres vs 0/8000 frame lines, 142.5px per 2000), rounded to nearest 10. Original markers kept: 家庭指導服務 diamond, 保護家庭及兒童服務課 square, 婦女庇護中心 triangle. Legend layout as printed."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Stem text gives approx values 保護家庭及兒童服務課 7,400→7,400→7,200→7,300 (measured 7,370/7,350/7,130/7,230); 家庭指導服務 3,000→3,000→3,400→3,500 (measured 3,050/3,050/3,370/3,500); 婦女庇護中心 700→650→600→600 (measured ~780/720/670/660 – stem underestimates by ~70–80)."
+}

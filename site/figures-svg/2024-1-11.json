@@ -1,0 +1,49 @@
+{
+ "qid": "2024-1-11",
+ "figures": [
+  {
+   "file": "2024-1-11-1.svg",
+   "caption": "資料1：香港按年齡組別劃分的被呈報吸毒人數 (2015 – 2020)",
+   "kind": "bar",
+   "data": {
+    "categories": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "y_axis": {
+     "title": "被呈報吸毒人數",
+     "min": 0,
+     "max": 9000,
+     "step": 1000
+    },
+    "x_axis_title": "年份",
+    "series": {
+     "21歲以下": [
+      689,
+      521,
+      468,
+      477,
+      494,
+      525
+     ],
+     "21歲及以上": [
+      8088,
+      7727,
+      6415,
+      6283,
+      5278,
+      5044
+     ]
+    }
+   },
+   "measured": false,
+   "notes": "Values printed on the paper (data labels reproduced as printed). Original black bars (21歲以下) -> blue, white bars (21歲及以上) -> orange. Paper legend typesets a space after '21' (21 歲以下); written without the space to match the stem."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": ""
+}

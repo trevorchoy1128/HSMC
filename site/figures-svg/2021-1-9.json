@@ -1,0 +1,47 @@
+{
+ "qid": "2021-1-9",
+ "figures": [
+  {
+   "file": "2021-1-9-1.svg",
+   "caption": "圖1：本港確診及疑似個案的偵測途徑（某日的累計個案總數：4879）",
+   "kind": "pie",
+   "data": {
+    "order": "clockwise from 12 o'clock, as printed",
+    "slices": [
+     [
+      "符合COVID-19呈報準則",
+      6.9
+     ],
+     [
+      "公立醫院加強化驗室監測",
+      10.9
+     ],
+     [
+      "急症室／普通科門診診所加強監測",
+      28.9
+     ],
+     [
+      "私家醫院及診所加強監測",
+      13.4
+     ],
+     [
+      "衞生防護中心醫學監測／接觸者追蹤",
+      24.2
+     ],
+     [
+      "對沒有出現病徵的抵港人士加強監測",
+      13.7
+     ],
+     [
+      "其他",
+      2.0
+     ]
+    ]
+   },
+   "measured": false,
+   "notes": "Percentages printed on the paper (sum 100.0%). Original uses hatch patterns; redrawn with flat series colours (7th slice 其他 in dark slate #34495e since palette has 6). Labels and line breaks follow the paper; half-width brackets as printed."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": ""
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif' fill="#333">
+<rect width="720" height="430" fill="#fff"/>
+<text x="77.0" y="375.0" font-size="14" text-anchor="end" fill="#333">0</text>
+<line x1="84.0" y1="338.6" x2="706.0" y2="338.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="343.6" font-size="14" text-anchor="end" fill="#333">2</text>
+<line x1="84.0" y1="307.2" x2="706.0" y2="307.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="312.2" font-size="14" text-anchor="end" fill="#333">4</text>
+<line x1="84.0" y1="275.8" x2="706.0" y2="275.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="280.8" font-size="14" text-anchor="end" fill="#333">6</text>
+<line x1="84.0" y1="244.4" x2="706.0" y2="244.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="249.4" font-size="14" text-anchor="end" fill="#333">8</text>
+<line x1="84.0" y1="213.0" x2="706.0" y2="213.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="218.0" font-size="14" text-anchor="end" fill="#333">10</text>
+<line x1="84.0" y1="181.6" x2="706.0" y2="181.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="186.6" font-size="14" text-anchor="end" fill="#333">12</text>
+<line x1="84.0" y1="150.2" x2="706.0" y2="150.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="155.2" font-size="14" text-anchor="end" fill="#333">14</text>
+<line x1="84.0" y1="118.8" x2="706.0" y2="118.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="123.8" font-size="14" text-anchor="end" fill="#333">16</text>
+<line x1="84.0" y1="87.4" x2="706.0" y2="87.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="92.4" font-size="14" text-anchor="end" fill="#333">18</text>
+<line x1="84.0" y1="56.0" x2="706.0" y2="56.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="77.0" y="61.0" font-size="14" text-anchor="end" fill="#333">20</text>
+<line x1="128.4" y1="370.0" x2="128.4" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="106.2" y="391.0" font-size="14" text-anchor="middle" fill="#333">0-4</text>
+<line x1="172.9" y1="370.0" x2="172.9" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="150.6" y="391.0" font-size="14" text-anchor="middle" fill="#333">5-9</text>
+<line x1="217.3" y1="370.0" x2="217.3" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="195.1" y="391.0" font-size="14" text-anchor="middle" fill="#333">10-14</text>
+<line x1="261.7" y1="370.0" x2="261.7" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="239.5" y="391.0" font-size="14" text-anchor="middle" fill="#333">15-19</text>
+<line x1="306.1" y1="370.0" x2="306.1" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="283.9" y="391.0" font-size="14" text-anchor="middle" fill="#333">20-24</text>
+<line x1="350.6" y1="370.0" x2="350.6" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="328.4" y="391.0" font-size="14" text-anchor="middle" fill="#333">25-29</text>
+<line x1="395.0" y1="370.0" x2="395.0" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="372.8" y="391.0" font-size="14" text-anchor="middle" fill="#333">30-34</text>
+<line x1="439.4" y1="370.0" x2="439.4" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="417.2" y="391.0" font-size="14" text-anchor="middle" fill="#333">35-39</text>
+<line x1="483.9" y1="370.0" x2="483.9" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="461.6" y="391.0" font-size="14" text-anchor="middle" fill="#333">40-44</text>
+<line x1="528.3" y1="370.0" x2="528.3" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="506.1" y="391.0" font-size="14" text-anchor="middle" fill="#333">45-49</text>
+<line x1="572.7" y1="370.0" x2="572.7" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="550.5" y="391.0" font-size="14" text-anchor="middle" fill="#333">50-54</text>
+<line x1="617.1" y1="370.0" x2="617.1" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="594.9" y="391.0" font-size="14" text-anchor="middle" fill="#333">55-59</text>
+<line x1="661.6" y1="370.0" x2="661.6" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="639.4" y="391.0" font-size="14" text-anchor="middle" fill="#333">60-64</text>
+<line x1="706.0" y1="370.0" x2="706.0" y2="375.0" stroke="#555" stroke-width="1"/>
+<text x="683.8" y="391.0" font-size="14" text-anchor="middle" fill="#333">65-69</text>
+<line x1="84.0" y1="56.0" x2="84.0" y2="370.0" stroke="#555" stroke-width="1"/>
+<line x1="84.0" y1="370.0" x2="706.0" y2="370.0" stroke="#555" stroke-width="1"/>
+<polyline points="106.2,370.0 150.6,370.0 195.1,370.0 239.5,370.0 283.9,370.0 328.4,365.3 372.8,360.6 417.2,344.9 461.6,333.9 506.1,313.5 550.5,294.6 594.9,285.2 639.4,278.9 683.8,258.5" fill="none" stroke="#e07b00" stroke-width="2.5"/>
+<path d="M106.2,363.0 L112.7,374.5 L99.7,374.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M150.6,363.0 L157.1,374.5 L144.1,374.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M195.1,363.0 L201.6,374.5 L188.6,374.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M239.5,363.0 L246.0,374.5 L233.0,374.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M283.9,363.0 L290.4,374.5 L277.4,374.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M328.4,358.3 L334.9,369.8 L321.9,369.8 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M372.8,353.6 L379.3,365.1 L366.3,365.1 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M417.2,337.9 L423.7,349.4 L410.7,349.4 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M461.6,326.9 L468.1,338.4 L455.1,338.4 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M506.1,306.5 L512.6,318.0 L499.6,318.0 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M550.5,287.6 L557.0,299.1 L544.0,299.1 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M594.9,278.2 L601.4,289.7 L588.4,289.7 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M639.4,271.9 L645.9,283.4 L632.9,283.4 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<path d="M683.8,251.5 L690.3,263.0 L677.3,263.0 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<polyline points="106.2,370.0 150.6,370.0 195.1,370.0 239.5,370.0 283.9,370.0 328.4,332.3 372.8,260.1 417.2,184.7 461.6,132.9 506.1,117.2 550.5,120.4 594.9,117.2 639.4,110.9 683.8,79.6" fill="none" stroke="#1f5fbf" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="101.2" y="365.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="145.6" y="365.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="190.1" y="365.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="234.5" y="365.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="278.9" y="365.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="323.4" y="327.3" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="367.8" y="255.1" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="412.2" y="179.7" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="456.6" y="127.9" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="501.1" y="112.2" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="545.5" y="115.4" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="589.9" y="112.2" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="634.4" y="105.9" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<rect x="678.8" y="74.6" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<line x1="230.0" y1="26.0" x2="270.0" y2="26.0" stroke="#1f5fbf" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="245.0" y="21.0" width="10" height="10" fill="#1f5fbf" stroke="#fff" stroke-width="1"/>
+<text x="278.0" y="31.0" font-size="15" text-anchor="start" fill="#333">發病率</text>
+<line x1="390.0" y1="26.0" x2="430.0" y2="26.0" stroke="#e07b00" stroke-width="2.5"/>
+<path d="M410.0,19.0 L416.5,30.5 L403.5,30.5 Z" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<text x="438.0" y="31.0" font-size="15" text-anchor="start" fill="#333">死亡率</text>
+<text font-size="15" text-anchor="middle" fill="#333" transform="translate(22 213.0) rotate(-90)"><tspan x="0" y="0">按每十萬名女性人口計算的</tspan><tspan x="0" y="19">發病及死亡人數</tspan></text>
+<text x="395.0" y="416.0" font-size="15" text-anchor="middle" fill="#333">年齡組別</text>
+</svg>

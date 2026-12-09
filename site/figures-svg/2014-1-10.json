@@ -1,0 +1,94 @@
+{
+ "qid": "2014-1-10",
+ "figures": [
+  {
+   "file": "2014-1-10-1.svg",
+   "caption": "圖1：香港愛滋病病毒感染 / 愛滋病統計 2000年–2012年",
+   "kind": "combo",
+   "data": {
+    "x_axis": "年份",
+    "left_axis": "每年數字 0–550, step 50",
+    "right_axis": "累積數字 0–6000, step 500",
+    "years": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012
+    ],
+    "愛滋病(每年)": [
+     68,
+     61,
+     56,
+     61,
+     51,
+     66,
+     77,
+     85,
+     97,
+     77,
+     81,
+     83,
+     86
+    ],
+    "愛滋病病毒感染(每年)": [
+     183,
+     214,
+     261,
+     231,
+     269,
+     313,
+     374,
+     415,
+     436,
+     396,
+     389,
+     438,
+     512
+    ],
+    "愛滋病(累積)": [
+     520,
+     560,
+     620,
+     680,
+     730,
+     790,
+     860,
+     950,
+     1040,
+     1110,
+     1190,
+     1270,
+     1360
+    ],
+    "愛滋病病毒感染(累積)": [
+     1550,
+     1750,
+     2010,
+     2240,
+     2520,
+     2830,
+     3190,
+     3610,
+     4050,
+     4440,
+     4830,
+     5270,
+     5783
+    ]
+   },
+   "measured": true,
+   "notes": "Bars measured from bar-top edges (outline-corrected) on the 300dpi render, 1px≈0.45 on left scale; yearly values to the nearest 1. Cumulative markers located as the centre of each marker's white interior (connected-component scan), 1px≈5 on right scale, rounded to nearest 10. 2012 cumulative HIV set to 5,783 and 2012 yearly AIDS 86 as printed in 資料1 (measurements were ≈5,770 and ≈86). Original hatched / solid-black bars mapped to blue / orange; square line green solid, triangle line purple dashed. Gridlines follow the left axis as in the original."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Desc readings are broadly consistent. Desc says 愛滋病(累積) rises 'from about 500' — measured 2000 ≈520 (2012 ≈1,360 vs desc ≈1,350); desc 2009–2010 HIV yearly 'about 390' — measured 396 and 389; 2008 ≈436 vs desc ≈435; 2012 HIV yearly measured ≈512 vs desc ≈510."
+}

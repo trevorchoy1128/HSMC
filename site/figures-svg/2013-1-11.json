@@ -1,0 +1,39 @@
+{
+ "qid": "2013-1-11",
+ "figures": [
+  {
+   "file": "2013-1-11-1.svg",
+   "caption": "圖1：2010 年本港不同性別及年齡組別暴飲*的普遍率",
+   "kind": "bar",
+   "data": {
+    "y_axis": "百分比 (%) 0–16, step 2",
+    "x_axis": "年齡組別 (歲)",
+    "categories": [
+     "18-24",
+     "25-34",
+     "35-44",
+     "45-54",
+     "55-64"
+    ],
+    "男性": [
+     10.3,
+     15.6,
+     14.3,
+     12.3,
+     11.0
+    ],
+    "女性": [
+     4.6,
+     4.3,
+     1.9,
+     1.2,
+     0.7
+    ]
+   },
+   "measured": true,
+   "notes": "Original is a 3D clustered column chart (both series white); redrawn flat, 男性 blue / 女性 orange. Front-face top of each bar measured against the front axis ticks (0 at baseline, 16 at top tick, ≈40.8px per unit at 300dpi; per-bar baseline used to remove slight rotation); cross-checked against back-wall gridlines (same result). Rounded to 0.1. The footnote 「註：* 一次過飲至少 5 杯或 5 罐酒精飲品」 is printed below the chart frame and is already in the stem, so it is not repeated inside the SVG."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Stem table (按圖目測約數) is slightly low throughout. Measured vs stem — 男性: 10.3 vs 約10, 15.6 vs 約15.5, 14.3 vs 約14, 12.3 vs 約12, 11.0 vs 約11; 女性: 4.6 vs 約4.5, 4.3 vs 約4, 1.9 vs 約1.7, 1.2 vs 約1, 0.7 vs 約0.5."
+}

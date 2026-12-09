@@ -1,0 +1,89 @@
+{
+ "qid": "2021-1-10",
+ "figures": [
+  {
+   "file": "2021-1-10-1.svg",
+   "caption": "圖1：地區康健中心服務流程概覽",
+   "kind": "flow",
+   "data": {
+    "edges": [
+     [
+      "服務對象註冊成為地區康健中心會員",
+      "地區康健中心健康評估"
+     ],
+     [
+      "地區康健中心健康評估",
+      "識別健康風險因素？"
+     ],
+     [
+      "識別健康風險因素？",
+      "一般的自我管理支援計劃",
+      "否"
+     ],
+     [
+      "識別健康風險因素？",
+      "特定的自我管理支援計劃",
+      "是"
+     ],
+     [
+      "識別健康風險因素？（是箭頭的分支，細箭頭）",
+      "符合地區康健中心糖尿病／高血壓篩查的準則？"
+     ],
+     [
+      "一般的自我管理支援計劃",
+      "檢討(電話或面談)"
+     ],
+     [
+      "特定的自我管理支援計劃",
+      "檢討(電話或面談)"
+     ],
+     [
+      "符合地區康健中心糖尿病／高血壓篩查的準則？",
+      "醫務諮詢",
+      "是"
+     ],
+     [
+      "醫務諮詢",
+      "醫學化驗測試以作診斷"
+     ],
+     [
+      "經網絡醫生轉介的服務對象",
+      "醫學化驗測試以作診斷"
+     ],
+     [
+      "醫學化驗測試以作診斷",
+      "確診"
+     ],
+     [
+      "確診",
+      "慢性疾病管理計劃"
+     ],
+     [
+      "經網絡醫生轉介的服務對象",
+      "慢性疾病管理計劃"
+     ],
+     [
+      "經醫院管理局／網絡醫生轉介的服務對象",
+      "社區復康計劃"
+     ],
+     [
+      "慢性疾病管理計劃",
+      "病人自強計劃及／或個人醫療服務"
+     ],
+     [
+      "社區復康計劃",
+      "病人自強計劃及／或個人醫療服務"
+     ],
+     [
+      "病人自強計劃及／或個人醫療服務",
+      "檢討(電話或面談)"
+     ]
+    ]
+   },
+   "measured": false,
+   "notes": "Same boxes, text and arrows as the paper; relaid out taller (720x1250, 24px text) for phone legibility. Top block keeps original geometry (否 to the right, 是 down, thin arrow branching left off the 是 arrow stem to the 篩查 box, 是 label placed below the branch as printed). Lower block: referral boxes kept on the left; 病人自強計劃 box and final 檢討 moved below 社區復康計劃 (instead of to the right), fed from 慢性疾病管理計劃 and 社區復康計劃 via a joining connector. Box line breaks changed only where the wider box allowed (病人自強計劃及／或 / 個人醫療服務; 檢討 / (電話或面談)); wording unchanged. Paper uses half-width parentheses in (電話或面談)."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "No number mismatch. Stem transcription uses full-width （電話或面談）; paper prints half-width (電話或面談). Stem item 1 says the 篩查 branch comes from 是 '同時'; on the paper the thin arrow leaves the 是 arrow stem just above the 是 label, consistent with that reading."
+}

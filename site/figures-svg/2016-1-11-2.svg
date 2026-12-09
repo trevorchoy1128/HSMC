@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif' fill="#333">
+<rect width="720" height="420" fill="#fff"/>
+<text x="71.0" y="355.0" font-size="14" text-anchor="end" fill="#333">0%</text>
+<line x1="78.0" y1="295.0" x2="706.0" y2="295.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="300.0" font-size="14" text-anchor="end" fill="#333">5%</text>
+<line x1="78.0" y1="240.0" x2="706.0" y2="240.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="245.0" font-size="14" text-anchor="end" fill="#333">10%</text>
+<line x1="78.0" y1="185.0" x2="706.0" y2="185.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="190.0" font-size="14" text-anchor="end" fill="#333">15%</text>
+<line x1="78.0" y1="130.0" x2="706.0" y2="130.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="135.0" font-size="14" text-anchor="end" fill="#333">20%</text>
+<line x1="78.0" y1="75.0" x2="706.0" y2="75.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="80.0" font-size="14" text-anchor="end" fill="#333">25%</text>
+<line x1="78.0" y1="20.0" x2="706.0" y2="20.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="71.0" y="25.0" font-size="14" text-anchor="end" fill="#333">30%</text>
+<rect x="100.8" y="296.1" width="33.0" height="53.9" fill="#1f5fbf"/>
+<line x1="156.5" y1="350.0" x2="156.5" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="117.2" y="371.0" font-size="14" text-anchor="middle" fill="#333">25-29</text>
+<rect x="179.3" y="194.9" width="33.0" height="155.1" fill="#1f5fbf"/>
+<line x1="235.0" y1="350.0" x2="235.0" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="195.8" y="371.0" font-size="14" text-anchor="middle" fill="#333">30-34</text>
+<rect x="257.8" y="112.4" width="33.0" height="237.6" fill="#1f5fbf"/>
+<line x1="313.5" y1="350.0" x2="313.5" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="274.2" y="371.0" font-size="14" text-anchor="middle" fill="#333">35-39</text>
+<rect x="336.3" y="82.7" width="33.0" height="267.3" fill="#1f5fbf"/>
+<line x1="392.0" y1="350.0" x2="392.0" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="352.8" y="371.0" font-size="14" text-anchor="middle" fill="#333">40-44</text>
+<rect x="414.8" y="100.3" width="33.0" height="249.7" fill="#1f5fbf"/>
+<line x1="470.5" y1="350.0" x2="470.5" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="431.2" y="371.0" font-size="14" text-anchor="middle" fill="#333">45-49</text>
+<rect x="493.3" y="100.3" width="33.0" height="249.7" fill="#1f5fbf"/>
+<line x1="549.0" y1="350.0" x2="549.0" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="509.8" y="371.0" font-size="14" text-anchor="middle" fill="#333">50-54</text>
+<rect x="571.8" y="110.2" width="33.0" height="239.8" fill="#1f5fbf"/>
+<line x1="627.5" y1="350.0" x2="627.5" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="588.2" y="371.0" font-size="14" text-anchor="middle" fill="#333">55-59</text>
+<rect x="650.3" y="145.4" width="33.0" height="204.6" fill="#1f5fbf"/>
+<line x1="706.0" y1="350.0" x2="706.0" y2="355.0" stroke="#555" stroke-width="1"/>
+<text x="666.8" y="371.0" font-size="14" text-anchor="middle" fill="#333">60-64</text>
+<line x1="78.0" y1="20.0" x2="78.0" y2="350.0" stroke="#555" stroke-width="1"/>
+<line x1="78.0" y1="350.0" x2="706.0" y2="350.0" stroke="#555" stroke-width="1"/>
+<text x="392.0" y="400.0" font-size="15" text-anchor="middle" fill="#333">年齡組別</text>
+<text x="20.0" y="185.0" font-size="15" text-anchor="middle" fill="#333" transform="rotate(-90 20 185.0)">比例</text>
+</svg>

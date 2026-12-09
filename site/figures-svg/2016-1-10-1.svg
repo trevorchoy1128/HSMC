@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="650" viewBox="0 0 720 650" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif' fill="#333">
+<rect width="720" height="650" fill="#fff"/>
+<defs><pattern id="fdh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e07b00"/><rect width="3" height="6" fill="#7a3f00"/></pattern></defs>
+<text x="395.0" y="24.0" font-size="16" text-anchor="middle" fill="#333" font-weight="bold">2009 年年中</text>
+<text x="395.0" y="46.0" font-size="16" text-anchor="middle" fill="#333" font-weight="bold">(基準)</text>
+<text x="10.0" y="86.0" font-size="15" text-anchor="start" fill="#333">年齡組別</text>
+<line x1="318.8" y1="96.0" x2="318.8" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="471.2" y1="96.0" x2="471.2" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="242.5" y1="96.0" x2="242.5" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="547.5" y1="96.0" x2="547.5" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="166.2" y1="96.0" x2="166.2" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="623.8" y1="96.0" x2="623.8" y2="552.0" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="379.8" y="97.5" width="15.2" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="97.5" width="34.3" height="21" fill="#e07b00"/>
+<rect x="379.8" y="121.5" width="15.2" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="121.5" width="34.3" height="21" fill="#e07b00"/>
+<text x="82.0" y="125.0" font-size="14" text-anchor="end" fill="#333">85+</text>
+<rect x="356.9" y="145.5" width="38.1" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="145.5" width="61.0" height="21" fill="#e07b00"/>
+<text x="82.0" y="161.0" font-size="14" text-anchor="end" fill="#333">80-84</text>
+<rect x="326.4" y="169.5" width="68.6" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="169.5" width="83.9" height="21" fill="#e07b00"/>
+<text x="82.0" y="185.0" font-size="14" text-anchor="end" fill="#333">75-79</text>
+<rect x="307.3" y="193.5" width="87.7" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="193.5" width="95.3" height="21" fill="#e07b00"/>
+<text x="82.0" y="209.0" font-size="14" text-anchor="end" fill="#333">70-74</text>
+<rect x="307.3" y="217.5" width="87.7" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="217.5" width="83.9" height="21" fill="#e07b00"/>
+<text x="82.0" y="233.0" font-size="14" text-anchor="end" fill="#333">65-69</text>
+<rect x="265.4" y="241.5" width="129.6" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="241.5" width="129.6" height="21" fill="#e07b00"/>
+<text x="82.0" y="257.0" font-size="14" text-anchor="end" fill="#333">60-64</text>
+<rect x="215.8" y="265.5" width="179.2" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="265.5" width="186.8" height="21" fill="#e07b00"/>
+<text x="82.0" y="281.0" font-size="14" text-anchor="end" fill="#333">55-59</text>
+<rect x="166.2" y="289.5" width="228.8" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="289.5" width="228.8" height="21" fill="#e07b00"/>
+<rect x="623.8" y="289.5" width="7.6" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="305.0" font-size="14" text-anchor="end" fill="#333">50-54</text>
+<rect x="154.8" y="313.5" width="240.2" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="313.5" width="255.4" height="21" fill="#e07b00"/>
+<rect x="650.4" y="313.5" width="19.1" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="329.0" font-size="14" text-anchor="end" fill="#333">45-49</text>
+<rect x="192.9" y="337.5" width="202.1" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="337.5" width="232.6" height="21" fill="#e07b00"/>
+<rect x="627.6" y="337.5" width="26.7" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="353.0" font-size="14" text-anchor="end" fill="#333">40-44</text>
+<rect x="212.0" y="361.5" width="183.0" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="361.5" width="221.1" height="21" fill="#e07b00"/>
+<rect x="616.1" y="361.5" width="34.3" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="377.0" font-size="14" text-anchor="end" fill="#333">35-39</text>
+<rect x="223.4" y="385.5" width="171.6" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="385.5" width="194.4" height="21" fill="#e07b00"/>
+<rect x="589.4" y="385.5" width="45.8" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="401.0" font-size="14" text-anchor="end" fill="#333">30-34</text>
+<rect x="223.4" y="409.5" width="171.6" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="409.5" width="179.2" height="21" fill="#e07b00"/>
+<rect x="574.2" y="409.5" width="53.4" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="425.0" font-size="14" text-anchor="end" fill="#333">25-29</text>
+<rect x="227.2" y="433.5" width="167.8" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="433.5" width="171.6" height="21" fill="#e07b00"/>
+<rect x="566.6" y="433.5" width="15.2" height="21" fill="url(#fdh)"/>
+<text x="82.0" y="449.0" font-size="14" text-anchor="end" fill="#333">20-24</text>
+<rect x="227.2" y="457.5" width="167.8" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="457.5" width="167.8" height="21" fill="#e07b00"/>
+<text x="82.0" y="473.0" font-size="14" text-anchor="end" fill="#333">15-19</text>
+<rect x="246.3" y="481.5" width="148.7" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="481.5" width="144.9" height="21" fill="#e07b00"/>
+<text x="82.0" y="497.0" font-size="14" text-anchor="end" fill="#333">10-14</text>
+<rect x="288.2" y="505.5" width="106.8" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="505.5" width="102.9" height="21" fill="#e07b00"/>
+<text x="82.0" y="521.0" font-size="14" text-anchor="end" fill="#333">5-9</text>
+<rect x="303.5" y="529.5" width="91.5" height="21" fill="#1f5fbf"/>
+<rect x="395.0" y="529.5" width="83.9" height="21" fill="#e07b00"/>
+<text x="82.0" y="545.0" font-size="14" text-anchor="end" fill="#333">0-4</text>
+<line x1="395.0" y1="96.0" x2="395.0" y2="552.0" stroke="#555" stroke-width="1"/>
+<line x1="90.0" y1="552.0" x2="700.0" y2="552.0" stroke="#555" stroke-width="1"/>
+<rect x="90" y="96" width="610" height="456" fill="none" stroke="#555"/>
+<line x1="90.0" y1="552.0" x2="90.0" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="90.0" y="573.0" font-size="14" text-anchor="middle" fill="#333">400</text>
+<line x1="166.2" y1="552.0" x2="166.2" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="166.2" y="573.0" font-size="14" text-anchor="middle" fill="#333">300</text>
+<line x1="242.5" y1="552.0" x2="242.5" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="242.5" y="573.0" font-size="14" text-anchor="middle" fill="#333">200</text>
+<line x1="318.8" y1="552.0" x2="318.8" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="318.8" y="573.0" font-size="14" text-anchor="middle" fill="#333">100</text>
+<line x1="395.0" y1="552.0" x2="395.0" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="395.0" y="573.0" font-size="14" text-anchor="middle" fill="#333">0</text>
+<line x1="471.2" y1="552.0" x2="471.2" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="471.2" y="573.0" font-size="14" text-anchor="middle" fill="#333">100</text>
+<line x1="547.5" y1="552.0" x2="547.5" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="547.5" y="573.0" font-size="14" text-anchor="middle" fill="#333">200</text>
+<line x1="623.8" y1="552.0" x2="623.8" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="623.8" y="573.0" font-size="14" text-anchor="middle" fill="#333">300</text>
+<line x1="700.0" y1="552.0" x2="700.0" y2="557.0" stroke="#555" stroke-width="1"/>
+<text x="700.0" y="573.0" font-size="14" text-anchor="middle" fill="#333">400</text>
+<text x="395.0" y="596.0" font-size="15" text-anchor="middle" fill="#333">千人</text>
+<rect x="98" y="102" width="58" height="28" fill="#fff" stroke="#555"/><text x="127.0" y="122.0" font-size="15" text-anchor="middle" fill="#333">男性</text>
+<rect x="634" y="102" width="58" height="28" fill="#fff" stroke="#555"/><text x="663.0" y="122.0" font-size="15" text-anchor="middle" fill="#333">女性</text>
+<rect x="325.0" y="620" width="18" height="18" fill="url(#fdh)"/><text x="349.0" y="635.0" font-size="15" text-anchor="start" fill="#333">外籍家庭傭工</text>
+</svg>

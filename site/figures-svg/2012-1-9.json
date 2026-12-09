@@ -1,0 +1,121 @@
+{
+ "qid": "2012-1-9",
+ "figures": [
+  {
+   "file": "2012-1-9-1.svg",
+   "caption": "圖1：2010 至 2011 年在實驗室監測下所偵測到的流感病毒",
+   "kind": "bar",
+   "data": {
+    "y_axis": "陽性流感病毒樣本數目 0–2200, step 200",
+    "x": [
+     "2010年一月",
+     "2010年二月",
+     "2010年三月",
+     "2010年四月",
+     "2010年五月",
+     "2010年六月",
+     "2010年七月",
+     "2010年八月",
+     "2010年九月",
+     "2010年十月",
+     "2010年十一月",
+     "2010年十二月",
+     "2011年一月",
+     "2011年二月"
+    ],
+    "stack_order_bottom_up": [
+     "甲型(H1N1)",
+     "甲型(H3N2)",
+     "乙型",
+     "其他"
+    ],
+    "values": {
+     "甲型(H1N1)": [
+      450,
+      130,
+      480,
+      120,
+      110,
+      50,
+      150,
+      250,
+      160,
+      90,
+      50,
+      50,
+      800,
+      1500
+     ],
+     "甲型(H3N2)": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      50,
+      140,
+      840,
+      1740,
+      1350,
+      190,
+      60,
+      80,
+      60
+     ],
+     "乙型": [
+      50,
+      160,
+      520,
+      510,
+      470,
+      170,
+      130,
+      120,
+      60,
+      60,
+      50,
+      50,
+      100,
+      80
+     ],
+     "其他": [
+      40,
+      40,
+      50,
+      40,
+      50,
+      40,
+      40,
+      40,
+      50,
+      40,
+      40,
+      40,
+      50,
+      40
+     ]
+    },
+    "totals": [
+     540,
+     330,
+     1050,
+     670,
+     630,
+     310,
+     460,
+     1250,
+     2010,
+     1540,
+     330,
+     200,
+     1030,
+     1680
+    ]
+   },
+   "measured": true,
+   "notes": "Stacked bar chart. Segment boundaries measured on 300dpi render (PDF page 12) with row-darkness scans per bar, local gridlines used to correct ~3px page skew; 1px≈4 samples; values rounded to nearest 10. Original bars touch; drawn with a small gap. Original patterns (white / hatched / dotted / black) mapped to blue / orange / green / purple."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "Desc says H3N2 rises 'from about 170 in July'; measured July H3N2 segment ≈140 (July total ≈460). Other desc readings agree: Mar total ≈1060, Aug H3N2 ≈840, Sep H3N2 ≈1740 (total ≈2000), Oct H3N2 ≈1350, Jan/Feb 2011 H1N1 ≈800/1500."
+}

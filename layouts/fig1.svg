@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="'Noto Sans HK','PingFang HK','Microsoft JhengHei',sans-serif">
+<rect width="720" height="440" fill="#fff"/>
+<text x="80" y="355.0" font-size="14" fill="#333" text-anchor="end">0</text>
+<line x1="90" y1="303.3" x2="690" y2="303.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="308.3" font-size="14" fill="#333" text-anchor="end">100</text>
+<line x1="90" y1="256.7" x2="690" y2="256.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="261.7" font-size="14" fill="#333" text-anchor="end">200</text>
+<line x1="90" y1="210.0" x2="690" y2="210.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="215.0" font-size="14" fill="#333" text-anchor="end">300</text>
+<line x1="90" y1="163.3" x2="690" y2="163.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="168.3" font-size="14" fill="#333" text-anchor="end">400</text>
+<line x1="90" y1="116.7" x2="690" y2="116.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="121.7" font-size="14" fill="#333" text-anchor="end">500</text>
+<line x1="90" y1="70.0" x2="690" y2="70.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="80" y="75.0" font-size="14" fill="#333" text-anchor="end">600</text>
+<text x="35" y="28" font-size="15" fill="#333">貧窮住戶</text>
+<text x="35" y="48" font-size="15" fill="#333">數目 (千)</text>
+<rect x="119.0" y="84.9" width="70" height="265.1" fill="#1f5fbf"><title>2015年 政策介入前貧窮住戶數目</title></rect>
+<rect x="191.0" y="168.0" width="70" height="182.0" fill="#e07b00"><title>2015年 政策介入後貧窮住戶數目</title></rect>
+<text x="190.0" y="372" font-size="14" fill="#333" text-anchor="middle">2015</text>
+<rect x="319.0" y="78.9" width="70" height="271.1" fill="#1f5fbf"><title>2016年 政策介入前貧窮住戶數目</title></rect>
+<rect x="391.0" y="158.7" width="70" height="191.3" fill="#e07b00"><title>2016年 政策介入後貧窮住戶數目</title></rect>
+<text x="390.0" y="372" font-size="14" fill="#333" text-anchor="middle">2016</text>
+<rect x="519.0" y="72.3" width="70" height="277.7" fill="#1f5fbf"><title>2017年 政策介入前貧窮住戶數目</title></rect>
+<rect x="591.0" y="154.9" width="70" height="195.1" fill="#e07b00"><title>2017年 政策介入後貧窮住戶數目</title></rect>
+<text x="590.0" y="372" font-size="14" fill="#333" text-anchor="middle">2017</text>
+<line x1="90" y1="60" x2="90" y2="350" stroke="#555" stroke-width="1"/>
+<line x1="90" y1="350" x2="690" y2="350" stroke="#555" stroke-width="1"/>
+<text x="390.0" y="396" font-size="15" fill="#333" text-anchor="middle">年份</text>
+<rect x="120" y="416" width="14" height="14" fill="#1f5fbf"/><text x="140" y="428" font-size="15" fill="#333">政策介入前貧窮住戶數目</text>
+<rect x="420" y="416" width="14" height="14" fill="#e07b00"/><text x="440" y="428" font-size="15" fill="#333">政策介入後貧窮住戶數目</text>
+</svg>

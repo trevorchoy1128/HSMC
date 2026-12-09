@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif'>
+<rect width="720" height="440" fill="#fff"/>
+<text x="64.0" y="345.0" font-size="14" fill="#333" text-anchor="end">0</text>
+<line x1="72" y1="312.0" x2="700" y2="312.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="317.0" font-size="14" fill="#333" text-anchor="end">10</text>
+<line x1="72" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="289.0" font-size="14" fill="#333" text-anchor="end">20</text>
+<line x1="72" y1="256.0" x2="700" y2="256.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="261.0" font-size="14" fill="#333" text-anchor="end">30</text>
+<line x1="72" y1="228.0" x2="700" y2="228.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="233.0" font-size="14" fill="#333" text-anchor="end">40</text>
+<line x1="72" y1="200.0" x2="700" y2="200.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="205.0" font-size="14" fill="#333" text-anchor="end">50</text>
+<line x1="72" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="177.0" font-size="14" fill="#333" text-anchor="end">60</text>
+<line x1="72" y1="144.0" x2="700" y2="144.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="149.0" font-size="14" fill="#333" text-anchor="end">70</text>
+<line x1="72" y1="116.0" x2="700" y2="116.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="121.0" font-size="14" fill="#333" text-anchor="end">80</text>
+<line x1="72" y1="88.0" x2="700" y2="88.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="93.0" font-size="14" fill="#333" text-anchor="end">90</text>
+<line x1="72" y1="60.0" x2="700" y2="60.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64.0" y="65.0" font-size="14" fill="#333" text-anchor="end">100</text>
+<line x1="72" y1="60" x2="72" y2="340" stroke="#555" stroke-width="1"/>
+<line x1="72" y1="340" x2="700" y2="340" stroke="#555" stroke-width="1"/>
+<text x="134.8" y="362.0" font-size="14" fill="#333" text-anchor="middle">2006</text>
+<text x="260.4" y="362.0" font-size="14" fill="#333" text-anchor="middle">2008</text>
+<text x="386.0" y="362.0" font-size="14" fill="#333" text-anchor="middle">2010</text>
+<text x="511.6" y="362.0" font-size="14" fill="#333" text-anchor="middle">2012</text>
+<text x="637.2" y="362.0" font-size="14" fill="#333" text-anchor="middle">2014</text>
+<text x="386.0" y="386.0" font-size="15" fill="#333" text-anchor="middle">年份</text>
+<text x="14.0" y="44.0" font-size="15" fill="#333" text-anchor="start">百分比 (%)</text>
+<rect x="86.8" y="296.6" width="30" height="43.4" fill="#1f5fbf"/>
+<rect x="212.4" y="299.4" width="30" height="40.6" fill="#1f5fbf"/>
+<rect x="338.0" y="303.6" width="30" height="36.4" fill="#1f5fbf"/>
+<rect x="463.6" y="309.2" width="30" height="30.8" fill="#1f5fbf"/>
+<rect x="589.2" y="312.0" width="30" height="28.0" fill="#1f5fbf"/>
+<rect x="119.8" y="312.0" width="30" height="28.0" fill="#e07b00"/>
+<rect x="245.4" y="305.0" width="30" height="35.0" fill="#e07b00"/>
+<rect x="371.0" y="310.6" width="30" height="29.4" fill="#e07b00"/>
+<rect x="496.6" y="314.8" width="30" height="25.2" fill="#e07b00"/>
+<rect x="622.2" y="317.6" width="30" height="22.4" fill="#e07b00"/>
+<rect x="152.8" y="134.2" width="30" height="205.8" fill="#2a9d6f"/>
+<rect x="278.4" y="138.4" width="30" height="201.6" fill="#2a9d6f"/>
+<rect x="404.0" y="128.6" width="30" height="211.4" fill="#2a9d6f"/>
+<rect x="529.6" y="116.0" width="30" height="224.0" fill="#2a9d6f"/>
+<rect x="655.2" y="113.2" width="30" height="226.8" fill="#2a9d6f"/>
+<line x1="72" y1="340" x2="700" y2="340" stroke="#555" stroke-width="1"/>
+<rect x="170.0" y="413" width="14" height="14" fill="#1f5fbf"/>
+<text x="190.0" y="425.0" font-size="15" fill="#333" text-anchor="start">每日吸煙者</text>
+<rect x="301.0" y="413" width="14" height="14" fill="#e07b00"/>
+<text x="321.0" y="425.0" font-size="15" fill="#333" text-anchor="start">已完全戒煙者</text>
+<rect x="447.0" y="413" width="14" height="14" fill="#2a9d6f"/>
+<text x="467.0" y="425.0" font-size="15" fill="#333" text-anchor="start">從不吸煙者</text>
+</svg>

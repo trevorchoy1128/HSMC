@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" font-family='"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif'>
+<rect width="720" height="460" fill="#fff"/>
+<line x1="110" y1="265.0" x2="690" y2="265.0" stroke="#e3e3e3"/>
+<line x1="110" y1="200.0" x2="690" y2="200.0" stroke="#e3e3e3"/>
+<line x1="110" y1="135.0" x2="690" y2="135.0" stroke="#e3e3e3"/>
+<rect x="110" y="70" width="580" height="260" fill="none" stroke="#555"/>
+<text x="100" y="335.0" font-size="14" fill="#333" text-anchor="end" >0</text>
+<text x="100" y="270.0" font-size="14" fill="#333" text-anchor="end" >2000</text>
+<text x="100" y="205.0" font-size="14" fill="#333" text-anchor="end" >4000</text>
+<text x="100" y="140.0" font-size="14" fill="#333" text-anchor="end" >6000</text>
+<text x="100" y="75.0" font-size="14" fill="#333" text-anchor="end" >8000</text>
+<text x="62" y="30" font-size="15" fill="#333" text-anchor="middle" >服務個案</text>
+<text x="62" y="50" font-size="15" fill="#333" text-anchor="middle" >的數目</text>
+<text x="182.5" y="354" font-size="14" fill="#333" text-anchor="middle" >2015-16</text>
+<text x="327.5" y="354" font-size="14" fill="#333" text-anchor="middle" >2016-17</text>
+<text x="472.5" y="354" font-size="14" fill="#333" text-anchor="middle" >2017-18</text>
+<text x="617.5" y="354" font-size="14" fill="#333" text-anchor="middle" >2018-19</text>
+<text x="400.0" y="382" font-size="15" fill="#333" text-anchor="middle" >年份</text>
+<polyline points="182.5,230.9 327.5,230.9 472.5,220.5 617.5,216.2" fill="none" stroke="#1f5fbf" stroke-width="2.5" />
+<polygon points="182.5,223.4 190.0,230.9 182.5,238.4 175.0,230.9" fill="#1f5fbf"/>
+<polygon points="327.5,223.4 335.0,230.9 327.5,238.4 320.0,230.9" fill="#1f5fbf"/>
+<polygon points="472.5,213.0 480.0,220.5 472.5,228.0 465.0,220.5" fill="#1f5fbf"/>
+<polygon points="617.5,208.7 625.0,216.2 617.5,223.7 610.0,216.2" fill="#1f5fbf"/>
+<polyline points="182.5,90.5 327.5,91.1 472.5,98.3 617.5,95.0" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-dasharray="9 5"/>
+<rect x="176.5" y="84.5" width="12" height="12" fill="#e07b00"/>
+<rect x="321.5" y="85.1" width="12" height="12" fill="#e07b00"/>
+<rect x="466.5" y="92.3" width="12" height="12" fill="#e07b00"/>
+<rect x="611.5" y="89.0" width="12" height="12" fill="#e07b00"/>
+<polyline points="182.5,304.6 327.5,306.6 472.5,308.2 617.5,308.6" fill="none" stroke="#2a9d6f" stroke-width="2.5" stroke-dasharray="3 4"/>
+<polygon points="182.5,297.6 189.5,310.6 175.5,310.6" fill="#2a9d6f"/>
+<polygon points="327.5,299.6 334.5,312.6 320.5,312.6" fill="#2a9d6f"/>
+<polygon points="472.5,301.2 479.5,314.2 465.5,314.2" fill="#2a9d6f"/>
+<polygon points="617.5,301.6 624.5,314.6 610.5,314.6" fill="#2a9d6f"/>
+<line x1="70" y1="407" x2="110" y2="407" stroke="#1f5fbf" stroke-width="2.5" />
+<polygon points="90,399.5 97.5,407 90,414.5 82.5,407" fill="#1f5fbf"/>
+<text x="122" y="412" font-size="15" fill="#333" text-anchor="start" >家庭指導服務</text>
+<line x1="390" y1="407" x2="430" y2="407" stroke="#e07b00" stroke-width="2.5" stroke-dasharray="9 5"/>
+<rect x="404" y="401" width="12" height="12" fill="#e07b00"/>
+<text x="442" y="412" font-size="15" fill="#333" text-anchor="start" >保護家庭及兒童服務課</text>
+<line x1="70" y1="435" x2="110" y2="435" stroke="#2a9d6f" stroke-width="2.5" stroke-dasharray="3 4"/>
+<polygon points="90,428 97,441 83,441" fill="#2a9d6f"/>
+<text x="122" y="440" font-size="15" fill="#333" text-anchor="start" >婦女庇護中心</text>
+</svg>

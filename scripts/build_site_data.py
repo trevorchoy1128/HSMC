@@ -15,11 +15,25 @@ for k in B:
 con = [{"id": c["id"], "b": c["b"], "sec": c["sec"], "name": c["v3"]["name"]} for c in cs]
 os.makedirs(R + "site/figures", exist_ok=True)
 qs = []
+MARKS = {}
+DECORATIVE = {"2012-2-5"}  # photo only, not needed to answer
 for q in b["questions"]:
     qq = {k: q.get(k) for k in ("id", "year", "paper", "section", "number", "stem", "total_marks")}
     rep = q.get("report") or q.get("report_overall") or q.get("report_question") or ""
     qq["report"] = rep if isinstance(rep, str) else json.dumps(rep, ensure_ascii=False)
     qq["parts"] = [{k: p.get(k) for k in ("label", "text", "marks", "answer", "report", "concepts")} for p in q["parts"]]
+    # 評卷參考 with mark tokens (〔1分〕 etc.) from bank/marks/<year>.json, keyed "<qid>#<partIndex>"
+    mk = MARKS.setdefault(q["year"], json.load(open(R + f"bank/marks/{q['year']}.json")) if os.path.exists(R + f"bank/marks/{q['year']}.json") else {})
+    for i, pp in enumerate(qq["parts"]):
+        a = mk.get(f"{q['id']}#{i}")
+        if a and re.sub(r"〔[^〕]*〕", "", a) == (pp["answer"] or ""):
+            pp["answer"] = a
+    # redrawn SVG figures (site/figures-svg/<qid>.json) replace the scans
+    man = R + f"site/figures-svg/{q['id']}.json"
+    if os.path.exists(man):
+        qq["figures"] = [{"src": "figures-svg/" + f["file"], "caption": f.get("caption", ""), "desc": f.get("caption", "")} for f in json.load(open(man))["figures"]]
+        qs.append(qq)
+        continue
     imgs = []
     for f in q.get("figures") or []:
         y, pg = q["year"], f.get("page")
@@ -30,7 +44,7 @@ for q in b["questions"]:
                 subprocess.run(["convert", src, "-resize", "1000x", "-quality", "72", R + "site/figures/" + name])
             if not any(i["src"].endswith(name) for i in imgs):
                 imgs.append({"src": "figures/" + name, "desc": f.get("desc", "")})
-    qq["figures"] = imgs
+    qq["figures"] = [] if q["id"] in DECORATIVE else imgs
     qs.append(qq)
 json.dump({"books": books, "concepts": con, "questions": qs}, open(R + "site/data.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(qs), "questions")

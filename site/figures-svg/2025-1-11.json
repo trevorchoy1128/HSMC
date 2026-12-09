@@ -1,0 +1,22 @@
+{
+ "qid": "2025-1-11",
+ "figures": [
+  {
+   "file": "2025-1-11-1.svg",
+   "caption": "資料2：進食後血糖值隨時間的轉變",
+   "kind": "schematic",
+   "data": {
+    "axes": {
+     "y": "血糖值",
+     "x": "時間"
+    },
+    "scale": null,
+    "shape": "Both curves start at the same time point (just right of the origin). 食物A rises steeply to a high early peak then declines, reaching baseline earlier; 食物B rises gently to a much lower, later peak and returns to baseline later. The curves cross near the end of the decline."
+   },
+   "measured": false,
+   "notes": "Schematic, no scale. Both curves are black on the paper; redrawn 食物A blue solid, 食物B orange dashed. Labels with pointer arrows as printed."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "None. 資料3 and 資料4 nutrition-label tables on this page are already in the stem as markdown tables; all values checked against the paper and they match (C/D per 236毫升; E 每30克, F 每150克). Paper layout is two separate labels per 資料 (each with header 奶類飲品C / 穀物片E etc. and sub-rows 飽和脂肪/反式脂肪/糖 indented); stem combines them into one table, which is fine."
+}

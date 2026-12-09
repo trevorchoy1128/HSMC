@@ -1,0 +1,23 @@
+{
+ "qid": "2019-1-11",
+ "figures": [
+  {
+   "file": "2019-1-11-1.svg",
+   "caption": "",
+   "kind": "infographic",
+   "data": {
+    "panels": [
+     "在英國，超過9百萬成人經常或總是感到寂寞。",
+     "在倫敦，58%的移民及難民形容寂寞及隔離是他們最大的挑戰。",
+     "50% 的殘疾人士每天都感到寂寞。",
+     "每10個照顧者當中，8個因照顧他們所愛的人，而感到寂寞或隔離。",
+     "電視是3.6百萬65歲或以上的人士主要的陪伴。"
+    ]
+   },
+   "measured": false,
+   "notes": "Infographic inside 資料1 (PDF page 18). It has no 圖 title, so caption is left empty. Text copied as printed, keeping the original line breaks and bold numbers (超過/9百萬, 58%, 50%, 10, 8, 3.6百萬). The people icons are redrawn as simple flat shapes: a standing person with bowed head, a person with a bag, a hunched seated person, a carer helping an older person with a cane, and a person on a chair facing a TV. The 資料1 paragraphs above and below the infographic are already in the stem."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": ""
+}

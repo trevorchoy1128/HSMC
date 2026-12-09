@@ -1,0 +1,93 @@
+{
+ "qid": "2017-1-11",
+ "figures": [
+  {
+   "file": "2017-1-11-1.svg",
+   "caption": "圖1：2003年至2012年香港按年齡組別劃分的被呈報吸毒人數",
+   "kind": "line",
+   "data": {
+    "x": [
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012
+    ],
+    "y_axis": "人數 0–18000 step 3000",
+    "series": {
+     "所有年齡": [
+      15850,
+      14900,
+      14150,
+      13300,
+      13650,
+      14300,
+      14000,
+      12700,
+      11500,
+      10900
+     ],
+     "21歲及以上": [
+      13700,
+      12750,
+      11900,
+      10750,
+      10650,
+      10650,
+      10550,
+      9850,
+      9500,
+      9350
+     ],
+     "21歲以下": [
+      2200,
+      2150,
+      2150,
+      2450,
+      2900,
+      3400,
+      3300,
+      2700,
+      1950,
+      1500
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Measured from 300dpi render of PDF p18 (marker centres vs gridlines, ~36 px per 1000), rounded to nearest 50. Original styles kept: 所有年齡 dashed+circle, 21歲及以上 dotted+square, 21歲以下 solid+triangle."
+  },
+  {
+   "file": "2017-1-11-2.svg",
+   "caption": "圖2：2008年至2012年香港首次被呈報吸毒者的毒齡中位數",
+   "kind": "line",
+   "data": {
+    "x": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012
+    ],
+    "y_axis": "毒齡中位數（年） 0–5 step 1",
+    "series": {
+     "毒齡中位數": [
+      1.9,
+      2.1,
+      2.9,
+      3.5,
+      4.0
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Measured (~85 px per year unit), rounded to 0.1. Single series, no legend (as printed)."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "figures[].desc only describes 圖1 (no desc for 圖2). Desc values agree with measurement within ~100-200 (e.g. 2003 所有年齡 15850 vs ~15800; 2012 21歲及以上 9350 vs ~9200; 2006–2009 21歲及以上 ~10550–10750 vs ~10500; 2008 21歲以下 3400 vs ~3500)."
+}

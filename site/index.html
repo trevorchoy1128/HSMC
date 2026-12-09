@@ -103,6 +103,7 @@ textarea{width:100%;min-height:150px;font:17px/32px "Noto Sans TC",sans-serif;pa
 <body>
 <div id="app"><div class="wrap" style="padding:40px 16px">載入緊題目…</div></div>
 <script src="marked.min.js"></script>
+<script src="marks.js"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -180,7 +181,7 @@ function practice(){
     <div class="acts"><button class="show" data-k="${esc(k)}">${op?'收埋答案':'睇答案'}</button></div>
     ${op?`<div class="ans"><h3>評卷參考</h3><div class="md">${wrapTables(md(p.answer))}</div>${p.report?`<div class="rep"><h3>考試報告</h3><div class="md">${md(p.report)}</div></div>`:''}</div>
     <div class="rate"><span>你答得點？</span>${[[2,'啱晒'],[1,'部分啱'],[0,'唔識']].map(([n,l])=>`<button data-k="${esc(k)}" data-v="${n}" class="${v===n?'sel':''}">${l}</button>`).join('')}</div>`:''}</div>`}).join('');
-  const figs=(q.figures||[]).map(f=>`<figure class="fig" style="margin:0"><img src="${f.src}" alt="${esc(f.desc)}"><figcaption>原卷圖表</figcaption></figure>`).join('');
+  const figs=(q.figures||[]).map(f=>`<figure class="fig" style="margin:0"><img src="${f.src}" alt="${esc(f.desc)}">${f.caption?`<figcaption>${esc(f.caption)}</figcaption>`:""}</figure>`).join('');
   app.innerHTML=`<div class="pbar"><div class="wrap"><button id="back" aria-label="返回">← 返回</button><div class="t">${c?esc(c.name):esc(cur.title)}<small>第 ${i+1} / ${qs.length} 題</small></div></div><div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div></div>
   <div class="wrap"><div class="qhead"><h2>${q.year} ${esc(q.paper)} 第 ${q.number} 題</h2><span>${esc(q.section)} · ${esc(q.total_marks)} 分</span></div>
   ${q.report?`<p class="qrep">考試報告：${esc(q.report)}</p>`:''}

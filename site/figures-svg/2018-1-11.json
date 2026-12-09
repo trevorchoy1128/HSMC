@@ -1,0 +1,44 @@
+{
+ "qid": "2018-1-11",
+ "figures": [
+  {
+   "file": "2018-1-11-1.svg",
+   "caption": "圖1：2005年至2015年估計全球因病毒性肝炎、愛滋病病毒、瘧疾及肺結核死亡的人數",
+   "kind": "line",
+   "data": {
+    "x": [
+     2005,
+     2010,
+     2015
+    ],
+    "y_axis": "死亡人數 (百萬) 0–2.5 step 0.5",
+    "series": {
+     "病毒性肝炎": [
+      1.25,
+      1.4,
+      1.5
+     ],
+     "愛滋病病毒": [
+      2.0,
+      1.55,
+      1.0
+     ],
+     "瘧疾": [
+      0.75,
+      0.55,
+      0.45
+     ],
+     "肺結核": [
+      1.5,
+      1.25,
+      1.15
+     ]
+    }
+   },
+   "measured": true,
+   "notes": "Measured (~201 px per million), rounded to 0.05. Styles follow legend: 病毒性肝炎 solid+diamond, 愛滋病病毒 dotted+square, 瘧疾 dash-dot+triangle, 肺結核 dashed+circle. The 註 line stays in the stem."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": ""
+}

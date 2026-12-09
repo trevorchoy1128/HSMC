@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="'Noto Sans HK','PingFang HK','Microsoft JhengHei',sans-serif">
+<rect width="720" height="380" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#333"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#333"/></marker></defs>
+<line x1="150" y1="320" x2="600" y2="320" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="150" y1="320" x2="150" y2="40" stroke="#333" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M205,320 C213,170 235,75 280,75 C355,75 435,200 500,320" fill="none" stroke="#1f5fbf" stroke-width="3.5"/>
+<path d="M205,320 C265,270 315,238 365,238 C435,238 495,280 540,320" fill="none" stroke="#e07b00" stroke-width="3.5" stroke-dasharray="10 5"/>
+<text x="372.0" y="64.0" font-size="16" fill="#333" text-anchor="start">食物A</text>
+<line x1="388" y1="72" x2="359" y2="103" stroke="#333" stroke-width="1.8" marker-end="url(#ap)"/>
+<text x="238.0" y="176.0" font-size="16" fill="#333" text-anchor="start">食物B</text>
+<line x1="282" y1="186" x2="327" y2="231" stroke="#333" stroke-width="1.8" marker-end="url(#ap)"/>
+<text x="115.0" y="150.0" font-size="15" fill="#333" text-anchor="middle">血</text>
+<text x="115.0" y="172.0" font-size="15" fill="#333" text-anchor="middle">糖</text>
+<text x="115.0" y="194.0" font-size="15" fill="#333" text-anchor="middle">值</text>
+<text x="315.0" y="360.0" font-size="15" fill="#333" text-anchor="middle">時間</text>
+</svg>

@@ -1,0 +1,28 @@
+{
+ "qid": "2024-1-10",
+ "figures": [
+  {
+   "file": "2024-1-10-1.svg",
+   "caption": "資料1：不同年齡組別照顧者的照顧對象",
+   "kind": "pie",
+   "data": {
+    "35 - 54 歲的照顧者": {
+     "配偶": 5,
+     "其他親人、朋友及其他人士": 9,
+     "父母": 33,
+     "子女": 53
+    },
+    "55 歲或以上的照顧者": {
+     "其他親人、朋友及其他人士": 8,
+     "父母": 23,
+     "子女": 26,
+     "配偶": 43
+    }
+   },
+   "measured": false,
+   "notes": "Percentages printed on paper, used exactly (written '5 %' with space as printed). Slice order clockwise from 12 o'clock as printed (35-54: 配偶, 其他…, 父母, 子女; 55+: 其他…, 父母, 子女, 配偶). Original B/W hatch patterns replaced by one consistent colour per category across both pies. Label 其他親人、朋友及其他人士 broken over 4 lines as printed."
+  }
+ ],
+ "tables_md": "",
+ "stem_mismatch": "None for the pie (stem table values match). 資料2 table (and notes 註(1)(2)) already present in stem with matching values (12.0/9.0, 11.7/10.2), so not re-transcribed; paper prints header ranges as （範圍：0 - 16） and row labels '35 - 54 歲' / '55 歲或以上'. Minor stem wording difference outside the figure: paper reads 「為了解照顧工作…」, stem has 「為瞭解」."
+}
