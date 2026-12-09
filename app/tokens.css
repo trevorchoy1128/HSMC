@@ -100,3 +100,12 @@ a.chip:hover>span{border-color:var(--acc);color:var(--acc)}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,3);overflow:hidden}
 .pane{overflow:auto;overscroll-behavior:contain;min-height:0}
 .measure{max-width:46em}  /* ~45 CJK characters per line */
+
+/* ---- Diagram series colours (重點卡 圖解; card.js) ---- */
+:root{
+  --d1:light-dark(#1d4ed8,#7aa2ff);
+  --d2:light-dark(#0f766e,#5eead4);
+  --d3:light-dark(#c2410c,#fdba74);
+  --d4:light-dark(#7c3aed,#c4b5fd);
+  --d5:light-dark(#be185d,#f9a8d4);
+}
