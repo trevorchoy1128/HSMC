@@ -86,12 +86,10 @@ async function render(el,id,helpers){id=+id;if(helpers&&helpers.esc)e=helpers.es
  const b=bookOf(id);if(b===null)return false;
  let data;try{data=await load(b)}catch(err){el.innerHTML='<p>未能載入教學內容。</p>';return false}
  const c=data.concepts[id];if(!c)return false;
- const mode=getMode();const al=(c.aliases||[]).filter(Boolean).map(e).join('；');
+ const mode='c';const al=(c.aliases||[]).filter(Boolean).map(e).join('；');
  const dgHTML=`<section class="hc-dg"><p class="hc-lab">圖解</p>${diag({...c,id})}</section>`;
  el.innerHTML=`<div class="hmwrap"><div class="hmcard m-${mode}"><header><p class="hc-sec">${e(c.sec)} ${e(SEC[c.sec]||'')}</p><h2 class="hc-t">${e(short(c.name))}</h2>${c.intro?`<p class="hc-intro">${e(c.intro)}</p>`:''}</header>
- ${mode==='b'?stripHTML(c):''}<div class="hc-body">${mode==='a'?ansHTML(c)+dgHTML:mode==='b'?dgHTML+foldHTML(c):dgHTML+ansHTML(c)}</div>
- <div class="hc-sw" role="group" aria-label="考試點答位置">考試點答位置（樣本比較用）：${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===mode}">${v}</button>`).join('')}</div></div></div>`;
- el.querySelectorAll('.hc-sw button').forEach(bt=>bt.addEventListener('click',()=>{try{localStorage.setItem('hm-ans',bt.dataset.m)}catch(_){}const u=new URL(location.href);u.searchParams.delete('ans');history.replaceState(null,'',u);render(el,id,helpers)}));
+ ${mode==='b'?stripHTML(c):''}<div class="hc-body">${mode==='a'?ansHTML(c)+dgHTML:mode==='b'?dgHTML+foldHTML(c):dgHTML+ansHTML(c)}</div></div></div>`;
  return true}
 window.HMCard={has,render};
 })();
