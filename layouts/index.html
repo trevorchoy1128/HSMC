@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMSC 版面樣板</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#dedad3;--acc:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--card:#222326;--ink:#ececee;--mute:#9a9aa0;--line:#38393d;--acc:#7aa7ff}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Noto Sans HK",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:17px;margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-width:44px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+#pitch{flex:1;min-width:220px;font-size:15px}
+#pitch b{color:var(--acc)}
+.sz button{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;cursor:pointer}
+.sz button:first-child{border-radius:8px 0 0 8px}.sz button:last-child{border-radius:0 8px 8px 0}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+a.open{font-size:14px;color:var(--acc)}
+main{flex:1;display:flex;justify-content:center;overflow:auto;padding:12px}
+iframe{border:1px solid var(--line);background:var(--card);width:100%;height:100%;border-radius:6px}
+main.phone iframe{width:390px;max-width:100%;height:min(844px,100%);border-radius:28px;border-width:8px;border-color:#333}
+</style></head><body>
+<header>
+<h1>HMSC 歷屆試題練習：10 個版面樣板（揀一個，或者話我知想混合邊幾個）</h1>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="bar"><div id="pitch"></div>
+<div class="sz"><button id="bd" aria-pressed="true">電腦</button><button id="bp" aria-pressed="false">手機</button></div>
+<a class="open" id="open" target="_blank">新分頁打開</a></div>
+</header>
+<main id="m"><iframe id="f" title="版面預覽"></iframe></main>
+<script>
+const L=[
+["左右分屏","好似 SAT 咁左邊睇資料、右邊答題，對住圖表作答唔使上下碌。"],
+["試卷紅筆","好似真考試咁，喺 A4 試卷上作答，交卷後即刻見到紅筆批改。"],
+["一卡一分題","一張卡一分題，資料置頂隨時展開，睇完答案即評分，跟住自動去下一張。"],
+["三欄工作台","左揀概念同題目、中間睇資料、右邊即時作答對答案，一頁搞掂。"],
+["分頁步驟","題目卡喺上面，每部分用分頁睇答案，底部固定導覽，一步一步做。"],
+["答後對照","答題時一欄清爽專注，睇答案後左右對照，剔評卷要點自動計分。"],
+["資料抽屜","一次只睇一分題，資料收喺抽屜，隨時拉出嚟對照，畫面唔再擠迫。"],
+["概念掌握度","左邊睇每個概念掌握幾多，右邊揀題目一按展開就答。"],
+["專注模式","窄欄大字，只亮起而家做緊嗰分題，其餘淡化，唔會分心。"],
+["上下分屏","資料固定喺上面，題目喺下面一張張咁揭，好似平板閱讀理解咁。"]];
+const tabs=document.getElementById('tabs'),f=document.getElementById('f'),p=document.getElementById('pitch'),o=document.getElementById('open'),m=document.getElementById('m');
+let cur=0;
+function show(i){cur=i;const n=String(i+1).padStart(2,'0');f.src='l'+n+'.html';o.href='l'+n+'.html';
+p.innerHTML='<b>'+(i+1)+'. '+L[i][0]+'</b>：'+L[i][1];
+[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));history.replaceState(null,'','#'+(i+1))}
+L.forEach((l,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=(i+1)+' '+l[0];b.onclick=()=>show(i);tabs.appendChild(b)});
+function sz(ph){m.classList.toggle('phone',ph);bd.setAttribute('aria-pressed',!ph);bp.setAttribute('aria-pressed',ph)}
+bd.onclick=()=>sz(false);bp.onclick=()=>sz(true);
+const h=parseInt(location.hash.slice(1));show(h>=1&&h<=10?h-1:0);
+if(innerWidth<700)sz(false);
+</script></body></html>

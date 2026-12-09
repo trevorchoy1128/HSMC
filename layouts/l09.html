@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專注模式 · HMSC 歷屆試題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<script src="marked.min.js"></script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--soft:#6f6c66;--faint:#b9b5ac;--line:#e6e2da;--quote:#f3f0ea;--acc:#2f6f8f;--ok:#2e7d4f;--mid:#a26a12;--no:#b0413e;--field:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#171716;--ink:#e9e6df;--soft:#9d988f;--faint:#5b5852;--line:#2e2d2a;--quote:#1f1f1d;--acc:#7fb6d3;--ok:#6cc08f;--mid:#e0a94a;--no:#e7807c;--field:#1c1c1a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171716;--ink:#e9e6df;--soft:#9d988f;--faint:#5b5852;--line:#2e2d2a;--quote:#1f1f1d;--acc:#7fb6d3;--ok:#6cc08f;--mid:#e0a94a;--no:#e7807c;--field:#1c1c1a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.85 "Noto Sans TC",system-ui,sans-serif;overflow-x:hidden}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top-in{max-width:680px;margin:0 auto;padding:0 20px;height:48px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--soft)}
+.top-in .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{background:none;border:0;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.tbtn:hover{color:var(--ink)}
+.bar{height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:680px;margin:0 auto;padding:56px 20px 30vh}
+.meta{font-size:14px;color:var(--soft);letter-spacing:.06em;margin:0 0 8px}
+h1{font:600 30px/1.4 "Noto Serif TC",serif;margin:0 0 6px}
+.concept{font-size:15px;color:var(--soft);margin:0 0 40px}
+details.src{background:var(--quote);border-left:3px solid var(--faint);border-radius:0 8px 8px 0;margin:0 0 56px}
+details.src summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;padding:0 18px;font-size:15px;color:var(--soft)}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary::before{content:"▸";margin-right:10px;transition:transform .2s}
+details.src[open] summary::before{transform:rotate(90deg)}
+.src-body{padding:0 20px 18px;font-size:16.5px}
+.md p{margin:.6em 0}.md ul{margin:.4em 0;padding-left:1.3em}
+.md blockquote{margin:.6em 0;padding:0 0 0 14px;border-left:2px solid var(--faint);color:var(--ink)}
+.tw{overflow-x:auto;margin:.8em 0}
+.md table{border-collapse:collapse;font-size:15.5px;min-width:100%}
+.md th,.md td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.src img{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:6px;background:#fff}
+.part{padding:28px 0;transition:opacity .35s}
+body.focus .part{opacity:.28}
+body.focus .part.cur{opacity:1}
+body.focus .part:hover{opacity:.7}
+body.focus .part.cur:hover{opacity:1}
+.plabel{font:600 15px/1 "Noto Serif TC",serif;color:var(--soft);margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.plabel .mk{font:400 13px "Noto Sans TC",sans-serif;color:var(--faint)}
+.plabel .st{margin-left:auto;font:500 13px "Noto Sans TC",sans-serif}
+.ptext{font:400 21px/1.8 "Noto Serif TC",serif;margin:0 0 18px}
+textarea{display:block;width:100%;min-height:96px;resize:vertical;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;font-size:18px;line-height:1.8;outline:none}
+textarea:focus{border-color:var(--acc)}
+textarea::placeholder{color:var(--faint)}
+.acts{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.link{background:none;border:0;min-height:44px;padding:0 4px;color:var(--acc);cursor:pointer;font-size:15px}
+.link:hover{text-decoration:underline}
+.cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.ans{margin-top:12px;padding:14px 0 6px 18px;border-left:2px solid var(--acc);font-size:16.5px}
+.ans[hidden]{display:none}
+.ans h4{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--soft)}
+.ans .rep{color:var(--soft)}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rate button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--field);border-radius:22px;cursor:pointer;font-size:15px;color:var(--soft)}
+.rate button[aria-pressed=true][data-r=ok]{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--field))}
+.rate button[aria-pressed=true][data-r=mid]{border-color:var(--mid);color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--field))}
+.rate button[aria-pressed=true][data-r=no]{border-color:var(--no);color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--field))}
+.end{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:15px}
+.next{margin-top:14px;min-height:48px;padding:0 28px;border-radius:24px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-size:16px}
+.queue{margin-top:20px;font-size:14px;color:var(--faint)}
+/* Phone: same single column, slightly smaller type, tighter top line */
+@media (max-width:520px){
+  body{font-size:17px}
+  main{padding:36px 18px 30vh}
+  h1{font-size:25px}
+  .ptext{font-size:19px}
+  .top-in{padding:0 12px;gap:6px}
+  .top-in .grow{font-size:13px}
+  .rate button{flex:1}
+}
+</style>
+</head>
+<body class="focus">
+<header class="top" id="top">
+  <div class="top-in">
+    <button class="tbtn" id="timer" title="暫停／繼續計時" aria-label="計時器">00:00</button>
+    <span class="grow" id="crumb"></span>
+    <button class="tbtn" id="srcBtn" title="返去睇資料">資料 ↑</button>
+    <span id="marks" title="自評得分">— / —</span>
+    <button class="tbtn" id="focusBtn" aria-pressed="true" title="淡化其他分題">專注</button>
+    <button class="tbtn" id="themeBtn" aria-label="切換深淺色">◐</button>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main id="main"></main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').split('\n').map(line => {
+    const m = line.match(/^(\s*(?:>\s*)*)/)[0];
+    return m + line.slice(m.length).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }).join('\n');
+  // Markdown block; tables get a horizontal-scroll wrapper so phones never scroll sideways
+  const md = s => {
+    const d = document.createElement('div');
+    d.className = 'md';
+    d.innerHTML = marked.parse(esc(s));
+    d.querySelectorAll('table').forEach(t => {
+      const w = document.createElement('div');
+      w.className = 'tw';
+      t.replaceWith(w);
+      w.append(t);
+    });
+    return d;
+  };
+  const el = (tag, cls, txt) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  };
+  const RATES = [['ok', '啱晒', 1], ['mid', '部分啱', .5], ['no', '唔識', 0]];
+  let data, qi = 0, order = [], state = {}, secs = 0, running = true, io;
+
+  setInterval(() => { if (running && !document.hidden) { secs++; paintTimer(); } }, 1000);
+  function paintTimer() {
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    $('#timer').textContent = (running ? '' : '❚❚ ') + m + ':' + s;
+  }
+  $('#timer').onclick = () => { running = !running; paintTimer(); };
+  $('#focusBtn').onclick = e => { const on = document.body.classList.toggle('focus'); e.currentTarget.setAttribute('aria-pressed', on); };
+  $('#themeBtn').onclick = () => {
+    const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  };
+  $('#srcBtn').onclick = () => {
+    const d = $('details.src'); if (!d) return;
+    d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    d.querySelector('summary').focus({ preventScroll: true });
+  };
+  addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  fetch('sample.json').then(r => r.json()).then(d => { data = d; order = [d.main, d.short]; render(); });
+
+  function st(q) { return state[q.id] ??= { ans: {}, open: {}, rate: {} }; }
+
+  function paintMarks() {
+    const q = order[qi], s = st(q);
+    let got = 0, rated = 0;
+    q.parts.forEach(p => { const r = RATES.find(x => x[0] === s.rate[p.label]); if (r) { got += r[2] * p.marks; rated += p.marks; } });
+    $('#marks').textContent = rated ? `${got % 1 ? got.toFixed(1) : got} / ${q.total_marks} 分` : `— / ${q.total_marks} 分`;
+    const done = q.parts.filter(p => s.rate[p.label]).length;
+    $('#bar').style.width = (done / q.parts.length * 100) + '%';
+  }
+
+  function render() {
+    const q = order[qi], s = st(q), m = $('#main');
+    m.replaceChildren();
+    $('#crumb').textContent = `${q.year} ${q.paper} 第 ${q.number} 題`;
+    m.append(el('p', 'meta', `${data.book.id} ${data.book.title} · ${q.section}`));
+    m.append(el('h1', '', `${q.year} 年${q.paper} 第 ${q.number} 題`));
+    const cids = [...new Set(q.parts.flatMap(p => p.concepts))];
+    const names = cids.map(c => data.conceptNames[c]).filter(Boolean).map(n => n.replace(/（.*）/, ''));
+    const more = names.length > 3 ? `　等 ${names.length} 個概念` : '';
+    m.append(el('p', 'concept', names.slice(0, 3).join('、') + more));
+
+    const src = el('details', 'src'); src.open = true;
+    src.append(el('summary', '', q.figures.length ? '資料（按此收起／展開）' : '題目（按此收起／展開）'));
+    const body = el('div', 'src-body');
+    let stem = q.stem;
+    if (q.figures.length) stem = stem.replace(/\n\n縱軸：[^\n]*/, '');
+    const mdEl = md(stem); body.append(mdEl);
+    q.figures.forEach(f => {
+      const img = new Image(); img.src = f.src; img.alt = f.desc; img.loading = 'lazy';
+      const anchor = [...mdEl.querySelectorAll('p')].find(p => p.textContent.startsWith('圖1'));
+      anchor ? anchor.after(img) : body.append(img);
+    });
+    src.append(body); m.append(src);
+
+    const parts = q.parts.map((p, i) => {
+      const sec = el('section', 'part'); sec.id = 'p-' + p.label; sec.tabIndex = -1;
+      const lab = el('div', 'plabel'); lab.append(el('span', '', `(${p.label})`), el('span', 'mk', `${p.marks} 分`));
+      const stTag = el('span', 'st'); lab.append(stTag); sec.append(lab);
+      sec.append(el('p', 'ptext', p.text));
+      const ta = el('textarea'); ta.placeholder = '喺度寫低你嘅答案…'; ta.value = s.ans[p.label] || '';
+      ta.setAttribute('aria-label', `(${p.label}) 答案`);
+      const cnt = el('span', 'cnt');
+      const upd = () => { cnt.textContent = ta.value.trim() ? ta.value.replace(/\s/g, '').length + ' 字' : ''; };
+      ta.oninput = () => { s.ans[p.label] = ta.value; upd(); ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+      upd(); sec.append(ta);
+      const acts = el('div', 'acts');
+      const show = el('button', 'link'); acts.append(show);
+      if (i < q.parts.length - 1) { const nx = el('button', 'link', '下一分題 ↓'); nx.onclick = () => goto(q.parts[i + 1].label); acts.append(nx); }
+      acts.append(cnt); sec.append(acts);
+      const ans = el('div', 'ans'); ans.id = 'a-' + q.id + p.label;
+      show.setAttribute('aria-controls', ans.id);
+      ans.append(el('h4', '', '評卷參考'), md(p.answer));
+      if (p.report) { ans.append(el('h4', '', '考試報告')); const r = md(p.report); r.classList.add('rep'); ans.append(r); }
+      ans.append(el('h4', '', '你覺得自己答得點？'));
+      const rate = el('div', 'rate');
+      RATES.forEach(([k, t]) => {
+        const b = el('button', '', t); b.dataset.r = k;
+        b.onclick = () => { s.rate[p.label] = s.rate[p.label] === k ? undefined : k; paint(); paintMarks(); };
+        rate.append(b);
+      });
+      ans.append(rate); sec.append(ans);
+      const paint = () => {
+        const o = !!s.open[p.label]; ans.hidden = !o;
+        show.textContent = o ? '收起答案' : '睇答案'; show.setAttribute('aria-expanded', o);
+        rate.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', s.rate[p.label] === b.dataset.r));
+        const r = RATES.find(x => x[0] === s.rate[p.label]);
+        stTag.textContent = r ? '● ' + r[1] : ''; stTag.style.color = r ? `var(--${r[0]})` : '';
+      };
+      show.onclick = () => { s.open[p.label] = !s.open[p.label]; paint(); };
+      ta.addEventListener('focus', () => setCur(sec));
+      paint(); m.append(sec); return sec;
+    });
+
+    const end = el('div', 'end');
+    end.append(el('div', '', `完成後記得自評每一分題。主題冊進度：${data.progress.done} / ${data.progress.total} 題`));
+    const nb = el('button', 'next', qi < order.length - 1 ? '下一題 →' : '返回第一題 ↺');
+    nb.onclick = () => { qi = (qi + 1) % order.length; secs = 0; render(); scrollTo(0, 0); };
+    end.append(nb);
+    end.append(el('div', 'queue', '之後：' + data.progress.queue.slice(1, 4).join('　·　')));
+    m.append(end);
+
+    paintMarks(); watch(parts); setCur(parts[0]);
+    m.querySelectorAll('textarea').forEach(t => { if (t.value) { t.style.height = t.scrollHeight + 'px'; } });
+  }
+
+  // The part nearest the middle of the screen is "current"; others dim (focus mode)
+  function setCur(sec) {
+    document.querySelectorAll('.part.cur').forEach(x => x !== sec && x.classList.remove('cur'));
+    sec.classList.add('cur');
+  }
+  function goto(label) {
+    const sec = $('#p-' + label);
+    setCur(sec);
+    sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => sec.querySelector('textarea').focus({ preventScroll: true }), 350);
+  }
+  function watch(parts) {
+    io && io.disconnect();
+    io = new IntersectionObserver(es => {
+      const vis = es.filter(e => e.isIntersecting);
+      if (vis.length && !parts.some(p => p.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA')) setCur(vis[0].target);
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    parts.forEach(p => io.observe(p));
+  }
+}
+</script>
+</body>
+</html>

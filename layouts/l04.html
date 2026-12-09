@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMSC 歷屆試題 · 三欄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script src="marked.min.js"></script>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1d2320;--mute:#68716c;--line:#e2e4df;--soft:#eef2ee;--acc:#1f6f5c;--acc-ink:#fff;--accsoft:#e2f0eb;--ok:#2f7d32;--mid:#b26a00;--no:#b3261e;--sh:0 1px 2px rgba(0,0,0,.05)}
+:root[data-theme=dark]{--bg:#141716;--panel:#1c201f;--ink:#e7ebe8;--mute:#9aa49f;--line:#2e3432;--soft:#232927;--acc:#5cc2a4;--acc-ink:#0d1a16;--accsoft:#1e3530;--ok:#7fcf83;--mid:#f0b45a;--no:#f08c84;--sh:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141716;--panel:#1c201f;--ink:#e7ebe8;--mute:#9aa49f;--line:#2e3432;--soft:#232927;--acc:#5cc2a4;--acc-ink:#0d1a16;--accsoft:#1e3530;--ok:#7fcf83;--mid:#f0b45a;--no:#f08c84;--sh:none}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font-size:16px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{color:var(--mute);font-weight:400;margin-left:8px}
+#menu{display:none;width:44px;padding:0;font-size:20px}
+.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:500}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr) 400px;height:calc(100% - 56px)}
+.col{overflow-y:auto;min-width:0}
+#left{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px}
+#mid{padding:20px 28px 40px}
+#right{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.lbl{font-size:13px;color:var(--mute);letter-spacing:.05em;margin:14px 8px 6px}
+.book{padding:4px 8px 10px}
+.book b{display:block;font-size:17px}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.book span{font-size:14px;color:var(--mute)}
+.item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px;font-size:15px;line-height:1.4}
+.item:hover{background:var(--soft)}
+.item .n{margin-left:auto;font-size:13px;color:var(--mute);background:var(--soft);border-radius:20px;padding:1px 8px}
+.item.on{background:var(--accsoft);color:var(--acc);font-weight:500}
+.item.hit .nm::after{content:" ●";color:var(--acc);font-size:11px}
+.item[disabled]{color:var(--mute);cursor:default;opacity:.7}
+.item[disabled]:hover{background:none}
+.meta{font-size:14px;color:var(--mute);margin:0 0 6px}
+.stem,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
+.md table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.md th{background:var(--soft)}
+.md blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0}
+.md p{margin:8px 0}.md ul{padding-left:22px;margin:6px 0}
+.tw{overflow-x:auto}
+figure{margin:12px 0}figure img{max-width:100%;border-radius:8px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mute)}
+details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
+.parts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.part{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start;text-align:left;padding:12px 14px;height:auto;line-height:1.6;border-radius:12px}
+.part .lb{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700}
+.part.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.part.on .lb{background:var(--acc);color:var(--acc-ink)}
+.part.dim{opacity:.45}
+.part .mk{font-size:13px;color:var(--mute);white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle;background:var(--line)}
+.dot.typed{background:var(--mute)}.dot.ok{background:var(--ok)}.dot.mid{background:var(--mid)}.dot.no{background:var(--no)}
+#write{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+#write h2{font-size:18px;margin:0 0 4px}
+#write .q{margin:0 0 10px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);line-height:1.6}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.row .sp{flex:1}
+#key{padding:0 18px 24px;flex:1}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -18px 12px;padding:0 18px;position:sticky;top:0;background:var(--panel)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:500}
+.locked{color:var(--mute);text-align:center;padding:30px 10px}
+.rate{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.rate p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.rate button{flex:1}
+.rate button[aria-pressed=true][data-r=ok]{background:var(--ok);border-color:var(--ok);color:#fff}
+.rate button[aria-pressed=true][data-r=mid]{background:var(--mid);border-color:var(--mid);color:#fff}
+.rate button[aria-pressed=true][data-r=no]{background:var(--no);border-color:var(--no);color:#fff}
+#tabbar,#scrim{display:none}
+@media (max-width:1100px){
+  #menu{display:block}
+  .app{grid-template-columns:minmax(0,1fr) 360px}
+  #left{position:fixed;top:56px;left:0;bottom:0;width:290px;z-index:20;transform:translateX(-100%);transition:transform .2s}
+  body.drawer #left{transform:none;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  body.drawer #scrim{display:block;position:fixed;inset:56px 0 0 0;background:rgba(0,0,0,.3);z-index:15}
+}
+@media (max-width:720px){
+  html,body{height:auto}
+  .top{position:sticky;top:0;z-index:25}
+  .top h1 small{display:none}
+  .app{display:block;height:auto;padding-bottom:64px}
+  #mid{padding:14px 12px 24px}
+  .stem,.card{padding:14px}
+  #right{border:0;background:none}
+  #write,#key{background:var(--panel);margin:12px;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .tabs{margin:0 -14px 12px;padding:0 14px;border-radius:14px 14px 0 0}
+  textarea{min-height:200px}
+  body:not([data-tab=q]) #mid,body:not([data-tab=w]) #write,body:not([data-tab=k]) #key{display:none}
+  #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--panel);border-top:1px solid var(--line);z-index:25}
+  #tabbar button{flex:1;border:0;border-radius:0;background:none;color:var(--mute);height:60px}
+  #tabbar button[aria-selected=true]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+}
+</style>
+</head>
+<body data-tab="q">
+<header class="top">
+  <button id="menu" aria-label="主題冊及題目清單" aria-controls="left">☰</button>
+  <h1 id="title">載入中…</h1>
+  <button id="next" class="primary">下一題 →</button>
+</header>
+<div id="scrim"></div>
+<main class="app">
+  <nav class="col" id="left" aria-label="主題冊"></nav>
+  <section class="col" id="mid" aria-label="題目"></section>
+  <aside class="col" id="right">
+    <section id="write" aria-label="作答"></section>
+    <section id="key" aria-label="答案"></section>
+  </aside>
+</main>
+<nav id="tabbar" role="tablist" aria-label="切換">
+  <button role="tab" data-t="q" aria-selected="true">題目</button>
+  <button role="tab" data-t="w" aria-selected="false">作答</button>
+  <button role="tab" data-t="k" aria-selected="false">答案</button>
+</nav>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const md = s => marked.parse(esc(s).replace(/^(\s*)((?:&gt;\s?)+)/gm, (m, sp, q) => sp + q.replace(/&gt;/g, ">")));
+  const RATES = [["ok", "啱晒"], ["mid", "部分啱"], ["no", "唔識"]];
+  let D, qs, qi = 0, pi = 0, keyTab = "ans", filter = null;
+  const st = {};
+  const S = (q, p) => (st[q.id] ??= {})[p.label] ??= { txt: "", shown: false, rate: null };
+
+  function setTab(t) {
+    document.body.dataset.tab = t;
+    document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t));
+    if (matchMedia("(max-width:720px)").matches) window.scrollTo(0, 0);
+  }
+  function drawer(open) { document.body.classList.toggle("drawer", open); $("#menu").setAttribute("aria-expanded", open); }
+
+  function renderLeft() {
+    const q = qs[qi], tagged = new Set(q.parts.flatMap(p => p.concepts));
+    const queue = [...qs.map((x, i) => ({ t: `${x.year} ${x.paper} ${x.number}`, i })),
+      ...D.progress.queue.filter(t => t !== "2019 卷一 10").map(t => ({ t }))];
+    const pct = Math.round(D.progress.done / D.progress.total * 100);
+    $("#left").innerHTML = `
+      <div class="book"><b>${esc(D.book.id)} ${esc(D.book.title)}</b>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <span>已做 ${D.progress.done}／${D.progress.total} 題</span></div>
+      <div class="lbl">題目清單</div>
+      ${queue.map(x => x.i != null
+        ? `<button class="item${x.i === qi ? " on" : ""}" data-q="${x.i}">${x.i === qi ? "▸ " : ""}${esc(x.t)}<span class="n">${qs[x.i].total_marks}分</span></button>`
+        : `<button class="item" disabled title="示範版未載入">${esc(x.t)}</button>`).join("")}
+      <div class="lbl">概念（● 本題考核；按一下篩選分題）</div>
+      ${D.concepts.map(c => `<button class="item${filter === c.id ? " on" : ""}${tagged.has(c.id) ? " hit" : ""}" data-c="${c.id}" aria-pressed="${filter === c.id}">
+        <span class="nm">${esc(c.name)}</span><span class="n">${c.n}</span></button>`).join("")}`;
+  }
+
+  function renderMid() {
+    const q = qs[qi];
+    $("#title").innerHTML = `${esc(q.year)} ${esc(q.paper)} 第 ${esc(q.number)} 題<small>${esc(q.section)}・${q.total_marks} 分</small>`;
+    const figs = (q.figures || []).map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.desc)}">
+      <details><summary>圖表文字描述</summary>${esc(f.desc)}</details></figure>`).join("");
+    const fname = filter && (D.conceptNames[filter] || D.concepts.find(c => c.id === filter)?.name);
+    $("#mid").innerHTML = `
+      <p class="meta">${esc(D.book.id)}・歷屆試題・${esc(q.year)} ${esc(q.paper)}</p>
+      <div class="stem md tw">${md(q.stem)}${figs}</div>
+      ${fname ? `<p class="meta" style="margin-top:14px">篩選：${esc(fname)} <button id="clr">清除</button></p>` : ""}
+      <div class="parts" role="list">${q.parts.map((p, i) => {
+        const s = S(q, p), dc = s.rate || (s.txt.trim() ? "typed" : "");
+        const dim = filter && !p.concepts.includes(filter) ? " dim" : "";
+        return `<button class="part${i === pi ? " on" : ""}${dim}" data-p="${i}" role="listitem" aria-current="${i === pi}">
+          <span class="lb">${esc(p.label)}</span><span>${esc(p.text)}</span>
+          <span class="mk">${p.marks} 分<span class="dot ${dc}"></span></span></button>`;
+      }).join("")}</div>`;
+    const c = $("#clr"); if (c) c.onclick = () => { filter = null; renderAll(); };
+  }
+
+  function renderRight() {
+    const q = qs[qi], p = q.parts[pi], s = S(q, p);
+    $("#write").innerHTML = `
+      <h2>(${esc(p.label)}) <small style="color:var(--mute);font-weight:400">${p.marks} 分</small></h2>
+      <p class="q">${esc(p.text)}</p>
+      <label for="ans" class="meta" style="display:block">你的答案</label>
+      <textarea id="ans" placeholder="喺度打你嘅答案…">${esc(s.txt)}</textarea>
+      <div class="row">
+        <button id="prev" ${pi ? "" : "disabled"} aria-label="上一分題">←</button>
+        <button id="nextp" ${pi < q.parts.length - 1 ? "" : "disabled"} aria-label="下一分題">→</button>
+        <span class="sp"></span>
+        <button id="show" class="primary">${s.shown ? "已顯示答案" : "睇答案"}</button>
+      </div>`;
+    const ta = $("#ans");
+    ta.oninput = () => { s.txt = ta.value; const d = document.querySelector(`.part[data-p="${pi}"] .dot`); if (d && !s.rate) d.className = "dot" + (ta.value.trim() ? " typed" : ""); };
+    $("#prev").onclick = () => go(pi - 1);
+    $("#nextp").onclick = () => go(pi + 1);
+    $("#show").onclick = () => { s.shown = true; renderRight(); setTab("k"); if (!matchMedia("(max-width:720px)").matches) $("#key").scrollIntoView({ block: "nearest" }); };
+    renderKey();
+  }
+
+  function renderKey() {
+    const q = qs[qi], p = q.parts[pi], s = S(q, p);
+    const rep = p.report || q.report;
+    const tabs = `<div class="tabs" role="tablist">
+      <button role="tab" data-k="ans" aria-selected="${keyTab === "ans"}">評卷參考</button>
+      <button role="tab" data-k="rep" aria-selected="${keyTab === "rep"}">考試報告</button></div>`;
+    let body;
+    if (!s.shown) body = `<div class="locked">先作答，再按「睇答案」<br><button id="show2" style="margin-top:10px">直接睇答案</button></div>`;
+    else body = `<div class="md tw">${keyTab === "ans" ? md(p.answer) : (rep ? md(rep) : `<p class="meta">此題沒有考試報告。</p>`)}</div>
+      <div class="rate"><p>自評 (${esc(p.label)})：</p><div class="row" style="margin:0">
+      ${RATES.map(([k, t]) => `<button data-r="${k}" aria-pressed="${s.rate === k}">${t}</button>`).join("")}</div></div>`;
+    $("#key").innerHTML = tabs + body;
+    $("#key").querySelectorAll("[data-k]").forEach(b => b.onclick = () => { keyTab = b.dataset.k; renderKey(); });
+    $("#key").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { s.rate = s.rate === b.dataset.r ? null : b.dataset.r; renderKey(); renderMid(); });
+    const s2 = $("#show2"); if (s2) s2.onclick = () => { s.shown = true; renderRight(); };
+  }
+
+  function go(i) {
+    pi = Math.max(0, Math.min(qs[qi].parts.length - 1, i));
+    renderMid(); renderRight();
+    document.querySelector(`.part[data-p="${pi}"]`)?.scrollIntoView({ block: "nearest" });
+  }
+  function openQ(i) { qi = i; pi = 0; filter = null; renderAll(); $("#mid").scrollTop = 0; setTab("q"); drawer(false); }
+  function renderAll() { renderLeft(); renderMid(); renderRight(); }
+
+  $("#left").onclick = e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    if (b.dataset.q) openQ(+b.dataset.q);
+    if (b.dataset.c) {
+      const id = +b.dataset.c; filter = filter === id ? null : id;
+      const hit = qs[qi].parts.findIndex(p => p.concepts.includes(filter));
+      if (hit >= 0) pi = hit;
+      renderAll(); drawer(false); setTab("q");
+    }
+  };
+  $("#mid").onclick = e => {
+    const b = e.target.closest(".part"); if (!b) return;
+    pi = +b.dataset.p; renderMid(); renderRight();
+    if (matchMedia("(max-width:720px)").matches) setTab("w");
+  };
+  $("#tabbar").onclick = e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.t); };
+  $("#menu").onclick = () => drawer(!document.body.classList.contains("drawer"));
+  $("#scrim").onclick = () => drawer(false);
+  $("#next").onclick = () => openQ((qi + 1) % qs.length);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
+
+  fetch("sample.json").then(r => r.json()).then(d => { D = d; qs = [d.main, d.short]; renderAll(); })
+    .catch(() => { $("#title").textContent = "載入失敗"; });
+}
+</script>
+</body>
+</html>

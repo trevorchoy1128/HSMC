@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMSC 歷屆試題｜左資料右題目</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* L01 split screen like the Digital SAT reader: 資料 left, 題目 right, draggable divider; phone = tab bar 資料｜題目 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1318);--paper:light-dark(#ffffff,#171c23);--ink:light-dark(#18202a,#e6eaef);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#dde1e6,#2a323c);--acc:light-dark(#1d4ed8,#7aa2ff);--acc-soft:light-dark(#e8eefc,#1c2740);--ok:light-dark(#15803d,#4ade80);--part:light-dark(#b45309,#fbbf24);--no:light-dark(#b91c1c,#f87171);--ans:light-dark(#fdf6f5,#241a1a);--red:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+.back{min-height:44px;padding:0 10px;border:0;background:none;color:var(--mute);border-radius:8px;white-space:nowrap}
+.back:hover{background:var(--bg)}
+.ttl{flex:1;line-height:1.3}
+.ttl b{font:700 17px/1.3 "Noto Serif TC",serif;display:block}
+.ttl small{color:var(--mute);font-size:14px}
+.qsel{display:flex;gap:4px}
+.qbtn,.tbtn{min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px}
+.qbtn[aria-current=true]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:700}
+.tabs{display:none}
+.split{flex:1;display:grid;grid-template-columns:var(--lw,46%) 14px 1fr;min-height:0}
+.split.closed{grid-template-columns:0 14px 1fr}
+.pane{overflow:auto;overscroll-behavior:contain;min-height:0}
+.left{background:var(--paper);padding:22px clamp(16px,2.4vw,32px) 40px}
+.split.closed .left{padding:0;visibility:hidden}
+.right{padding:18px clamp(14px,2.4vw,32px) 60px}
+.divider{position:relative;background:var(--bg);border-inline:1px solid var(--line);cursor:col-resize;touch-action:none}
+.divider:hover,.divider.drag{background:var(--acc-soft)}
+.grip{position:absolute;inset:50% 0 auto;transform:translateY(-50%);height:48px;margin:auto;width:4px;border-radius:2px;background:var(--mute);opacity:.5}
+.fold{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);padding:0;font-size:15px;color:var(--mute)}
+.lbl{font-size:13px;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:700}
+.stem{font-size:17px}
+.stem table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+.stem th,.stem td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.stem th{background:var(--bg)}
+.stem blockquote{margin:10px 0;padding:10px 16px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0}
+.stem blockquote p{margin:0}
+.stem p{margin:.6em 0}
+figure{margin:14px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figure.big{position:fixed;inset:0;z-index:9;margin:0;background:rgb(0 0 0 / .85);display:grid;place-items:center;padding:16px}
+figure.big img{max-height:100%;width:auto;max-width:100%;cursor:zoom-out}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+details.desc{font-size:15px;color:var(--mute);margin:4px 0 10px}
+details.desc summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.chips{position:sticky;top:-18px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 0;margin:-10px 0 8px;background:var(--bg)}
+.chip{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.chip[data-r=ok]{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.chip[data-r=part]{background:var(--part);border-color:var(--part);color:var(--paper)}
+.chip[data-r=no]{background:var(--no);border-color:var(--no);color:var(--paper)}
+.chip.on{outline:2px solid var(--acc);outline-offset:2px}
+.score{margin-left:auto;font-size:14px;color:var(--mute)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;margin:0 0 16px;scroll-margin-top:64px}
+.card h3{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font:700 17px/1.4 "Noto Serif TC",serif}
+.card h3 .mk{margin-left:auto;font:500 14px/1 "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
+.qtext{margin:0 0 6px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--bg);color:var(--mute)}
+textarea{width:100%;min-height:96px;resize:vertical;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.peek{display:none}
+.ans{margin-top:12px;padding:12px 16px;background:var(--ans);border-left:4px solid var(--red);border-radius:0 8px 8px 0}
+.ans h4{margin:0 0 4px;font-size:14px;color:var(--red);letter-spacing:.05em}
+.ans h4.rp{color:var(--mute);margin-top:12px}
+.ans ul{margin:.3em 0;padding-left:1.3em}
+.ans p{margin:.4em 0}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.rate span{font-size:14px;color:var(--mute);margin-right:4px}
+.rate button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper)}
+.rate button[aria-pressed=true][data-v=ok]{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.rate button[aria-pressed=true][data-v=part]{background:var(--part);border-color:var(--part);color:var(--paper)}
+.rate button[aria-pressed=true][data-v=no]{background:var(--no);border-color:var(--no);color:var(--paper)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:15px}
+@media (max-width:760px){
+  body{overflow:auto;height:auto;display:block}
+  html{height:auto}
+  .bar{position:sticky;top:0;z-index:5}
+  .top{padding:4px 8px;gap:6px}
+  .ttl small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ttl b{font-size:16px}.back span{display:none}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-bottom:1px solid var(--line)}
+  .tabs button{min-height:48px;border:0;background:none;border-bottom:3px solid transparent;font-weight:500;color:var(--mute)}
+  .tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+  .split,.split.closed{display:block}
+  .divider{display:none}
+  .pane{overflow:visible}
+  .split .left{display:none;padding:18px 16px 40px;visibility:visible}
+  .split.show-left .left{display:block}.split.show-left .right{display:none}
+  .right{padding:14px 12px 60px}
+  .chips{top:var(--bar,102px);margin:0 -12px 8px;padding:8px 12px}
+  .card{padding:14px 14px 16px;scroll-margin-top:calc(var(--bar,102px) + 64px)}
+  .peek{display:inline-flex;align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+<header class="top">
+  <button class="back" type="button" aria-label="返回主題冊">‹ <span>15E 貧窮</span></button>
+  <div class="ttl"><b id="qt">載入中…</b><small id="qs"></small></div>
+  <div class="qsel" id="qsel" role="group" aria-label="揀題目"></div>
+  <button class="tbtn" id="theme" type="button" aria-label="切換深淺色">◐</button>
+</header>
+<div class="tabs" role="tablist" aria-label="資料或題目">
+  <button role="tab" id="tabL" aria-selected="false" aria-controls="left">資料</button>
+  <button role="tab" id="tabR" aria-selected="true" aria-controls="right">題目</button>
+</div>
+</div>
+<main class="split" id="split">
+  <section class="pane left" id="left" aria-label="資料"></section>
+  <div class="divider" id="div" role="separator" aria-orientation="vertical" aria-label="拖曳調整資料闊度" tabindex="0">
+    <button class="fold" id="fold" type="button" aria-label="收起資料" title="收起／展開資料">‹</button><span class="grip"></span>
+  </div>
+  <section class="pane right" id="right" aria-label="題目"></section>
+</main>
+<script src="marked.min.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const md = s => { const t = esc(s).replace(/^(\s*)&gt;/gm,'$1>'); try { return window.marked ? marked.parse(t,{breaks:true}) : '<p>'+t.replace(/\n/g,'<br>')+'</p>'; } catch(e) { return '<p>'+t+'</p>'; } };
+  const RATE = {ok:'啱晒', part:'部分啱', no:'唔識'};
+  const split = $('#split'), left = $('#left'), right = $('#right');
+  let D, qs = [], cur = 0, phoneTab = 'right';
+  const state = {}; // qid -> {label: {text, open, rate}}
+  const st = (q,l) => ((state[q.id] ??= {})[l] ??= {text:'', open:false, rate:''});
+  const names = id => (D.conceptNames || {})[id] || '';
+  const mobile = () => matchMedia('(max-width:760px)').matches;
+
+  function renderQSel(){
+    $('#qsel').innerHTML = qs.map((q,i) => `<button class="qbtn" type="button" data-q="${i}" aria-current="${i===cur}" title="${esc(q.year+' '+q.paper+' 第'+q.number+'題')}">${i+1}</button>`).join('');
+  }
+  function renderLeft(q){
+    const figs = (q.figures||[]).map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.desc||'圖')}" tabindex="0"><figcaption>撳圖放大</figcaption></figure>`).join('');
+    // the chart's long text description stays folded under the image (image already shows it)
+    let html = md(q.stem);
+    if (figs) {
+      const box = document.createElement('div'); box.innerHTML = html;
+      const ps = [...box.querySelectorAll('p')];
+      const at = ps.findIndex(p => p.textContent.includes('見圖像'));
+      if (at >= 0) {
+        const desc = ps[at+1] && /縱軸/.test(ps[at+1].textContent) ? ps[at+1] : null;
+        ps[at].insertAdjacentHTML('afterend', figs + (desc ? `<details class="desc"><summary>圖表文字描述</summary>${desc.outerHTML}</details>` : ''));
+        desc && desc.remove();
+        html = box.innerHTML;
+      } else html += figs;
+    }
+    left.innerHTML = `<p class="lbl">資料</p><div class="stem">${html}</div>`;
+    left.scrollTop = 0;
+  }
+  function chipsHTML(q){
+    const got = q.parts.filter(p => st(q,p.label).rate==='ok').reduce((a,p)=>a+p.marks,0);
+    const rated = q.parts.filter(p => st(q,p.label).rate).length;
+    return q.parts.map(p => `<button class="chip" type="button" data-go="${esc(p.label)}" data-r="${st(q,p.label).rate}" aria-label="第 (${esc(p.label)}) 部分${st(q,p.label).rate?'，'+RATE[st(q,p.label).rate]:''}">${esc(p.label)}</button>`).join('') +
+      `<span class="score">已自評 ${rated}/${q.parts.length}${rated?` · 啱晒 ${got}/${q.total_marks} 分`:''}</span>`;
+  }
+  function partHTML(q,p){
+    const s = st(q,p.label), tags = (p.concepts||[]).map(names).filter(Boolean);
+    return `<article class="card" id="p-${esc(p.label)}" data-l="${esc(p.label)}">
+      <h3>(${esc(p.label)})<span class="mk">${p.marks} 分</span></h3>
+      <div class="qtext">${md(p.text)}</div>
+      ${tags.length ? `<div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      <textarea aria-label="(${esc(p.label)}) 你的答案" placeholder="喺度打你嘅答案…">${esc(s.text)}</textarea>
+      <div class="row">
+        <button class="btn pri" type="button" data-act="open" aria-expanded="${s.open}">${s.open?'收起答案':'睇答案'}</button>
+        <button class="btn peek" type="button" data-act="peek">↖ 睇資料</button>
+      </div>
+      ${s.open ? `<div class="ans"><h4>評卷參考</h4>${md(p.answer)}${p.report?`<h4 class="rp">考試報告</h4>${md(p.report)}`:''}
+        <div class="rate" role="group" aria-label="自評"><span>你答得點？</span>${Object.entries(RATE).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${s.rate===v}">${t}</button>`).join('')}</div></div>` : ''}
+    </article>`;
+  }
+  function renderRight(q){
+    right.innerHTML = `<div class="chips" id="chips">${chipsHTML(q)}</div>
+      ${q.parts.map(p => partHTML(q,p)).join('')}
+      <div class="foot"><span>${esc(q.section)} · 共 ${q.total_marks} 分</span>
+      <button class="btn pri" type="button" data-act="next">${cur < qs.length-1 ? '下一題 ›' : '返第一題'}</button></div>`;
+    right.scrollTop = 0;
+  }
+  function refreshChips(q){ $('#chips').innerHTML = chipsHTML(q); markVisible(); }
+  function load(i){
+    cur = i; const q = qs[i];
+    $('#qt').textContent = `${q.year} ${q.paper} 第 ${q.number} 題`;
+    $('#qs').textContent = `${q.section} · ${q.total_marks} 分 · ${D.book.id} 第 ${D.progress.done+1}/${D.progress.total} 題`;
+    renderQSel(); renderLeft(q); renderRight(q);
+    if (mobile()) { setTab('right'); scrollTo(0,0); }
+  }
+  function setTab(t){
+    phoneTab = t; split.classList.toggle('show-left', t==='left');
+    $('#tabL').setAttribute('aria-selected', t==='left'); $('#tabR').setAttribute('aria-selected', t==='right');
+  }
+  function goPart(l){
+    const el = document.getElementById('p-'+l); if (!el) return;
+    if (mobile()) setTab('right');
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.querySelector('textarea').focus({preventScroll:true});
+  }
+  const barH = () => document.documentElement.style.setProperty('--bar', $('#bar').offsetHeight+'px');
+  addEventListener('resize', barH);
+  function markVisible(){
+    const top = right.getBoundingClientRect().top + 90;
+    let on = null; right.querySelectorAll('.card').forEach(c => { if (c.getBoundingClientRect().top <= (mobile()?$('#bar').offsetHeight+120:top)) on = c.dataset.l; });
+    on ??= qs[cur]?.parts[0].label;
+    right.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.go===on));
+  }
+
+  right.addEventListener('input', e => { if (e.target.tagName==='TEXTAREA') st(qs[cur], e.target.closest('.card').dataset.l).text = e.target.value; });
+  right.addEventListener('click', e => {
+    const q = qs[cur], b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go) return goPart(b.dataset.go);
+    if (b.dataset.act==='next') return load((cur+1) % qs.length);
+    if (b.dataset.act==='peek') { setTab('left'); scrollTo(0,0); return; }
+    const card = b.closest('.card'); if (!card) return;
+    const p = q.parts.find(x => x.label===card.dataset.l), s = st(q,p.label);
+    if (b.dataset.act==='open') s.open = !s.open;
+    else if (b.dataset.v) s.rate = s.rate===b.dataset.v ? '' : b.dataset.v;
+    else return;
+    const tmp = document.createElement('div'); tmp.innerHTML = partHTML(q,p); card.replaceWith(tmp.firstElementChild);
+    document.querySelector(`#p-${CSS.escape(p.label)} ${b.dataset.v?`[data-v=${b.dataset.v}]`:'[data-act=open]'}`).focus();
+    refreshChips(q);
+  });
+  right.addEventListener('scroll', markVisible, {passive:true});
+  addEventListener('scroll', () => mobile() && markVisible(), {passive:true});
+  $('#qsel').addEventListener('click', e => { const b = e.target.closest('[data-q]'); b && load(+b.dataset.q); });
+  $('#tabL').onclick = () => { setTab('left'); scrollTo(0,0); };
+  $('#tabR').onclick = () => { setTab('right'); scrollTo(0,0); };
+  left.addEventListener('click', e => { const f = e.target.closest('figure'); f && f.classList.toggle('big'); });
+  left.addEventListener('keydown', e => { const f = e.target.closest('figure'); if (f && (e.key==='Enter'||e.key===' '||e.key==='Escape')) { e.preventDefault(); f.classList.toggle('big', e.key!=='Escape' && !f.classList.contains('big')); } });
+
+  // divider: drag, arrow keys, double-click to reset, fold button to collapse
+  const dv = $('#div'), fold = $('#fold');
+  const setW = pct => { pct = Math.max(25, Math.min(70, pct)); split.style.setProperty('--lw', pct+'%'); split.classList.remove('closed'); fold.textContent='‹'; fold.setAttribute('aria-label','收起資料'); dv.setAttribute('aria-valuenow', Math.round(pct)); };
+  dv.addEventListener('pointerdown', e => {
+    if (e.target===fold) return; dv.setPointerCapture(e.pointerId); dv.classList.add('drag');
+    const r = split.getBoundingClientRect();
+    const mv = ev => setW((ev.clientX - r.left) / r.width * 100);
+    const up = () => { dv.classList.remove('drag'); dv.removeEventListener('pointermove', mv); dv.removeEventListener('pointerup', up); };
+    dv.addEventListener('pointermove', mv); dv.addEventListener('pointerup', up);
+  });
+  dv.addEventListener('dblclick', () => setW(46));
+  dv.addEventListener('keydown', e => {
+    const now = parseFloat(split.style.getPropertyValue('--lw')) || 46;
+    if (e.key==='ArrowLeft') { setW(now-4); e.preventDefault(); } else if (e.key==='ArrowRight') { setW(now+4); e.preventDefault(); }
+  });
+  fold.addEventListener('click', () => {
+    const c = split.classList.toggle('closed');
+    fold.textContent = c ? '›' : '‹'; fold.setAttribute('aria-label', c ? '展開資料' : '收起資料');
+  });
+
+  // theme toggle cycles light / dark, starting from the current system look
+  $('#theme').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  };
+
+  fetch('sample.json').then(r => r.json()).then(d => { D = d; qs = [d.main, d.short]; load(0); barH(); })
+    .catch(() => { $('#qt').textContent = '載入失敗，請重新整理'; });
+}
+</script>
+</body>
+</html>

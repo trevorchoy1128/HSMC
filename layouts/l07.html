@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷屆試題練習 · 資料抽屜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="marked.min.js"></script>
+<style>
+:root { --bg:#f6f5f1; --card:#fff; --ink:#1d2329; --mute:#5f6b75; --line:#e1ded6; --acc:#1f6f78; --acc-ink:#fff; --acc-soft:#e3f0f0; --ok:#2e7d4f; --mid:#b7791f; --no:#b4443a; --shadow:0 10px 30px rgba(20,30,40,.18); --drawer:460px; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#15191d; --card:#1e2429; --ink:#e7eaec; --mute:#9aa6b0; --line:#323b42; --acc:#5fb7bf; --acc-ink:#0d1a1c; --acc-soft:#1f3236; --ok:#5cc08a; --mid:#e0a84a; --no:#e5776c; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark; } }
+:root[data-theme=dark] { --bg:#15191d; --card:#1e2429; --ink:#e7eaec; --mute:#9aa6b0; --line:#323b42; --acc:#5fb7bf; --acc-ink:#0d1a1c; --acc-soft:#1f3236; --ok:#5cc08a; --mid:#e0a84a; --no:#e5776c; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark; }
+* { box-sizing:border-box; }
+html, body { margin:0; overflow-x:hidden; }
+body { background:var(--bg); color:var(--ink); font:17px/1.7 "Noto Sans HK", system-ui, sans-serif; }
+button, textarea { font:inherit; color:inherit; }
+button { cursor:pointer; min-height:44px; border-radius:10px; border:1px solid var(--line); background:var(--card); padding:0 14px; }
+:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 16px; display:flex; align-items:center; gap:10px; }
+.top .t { flex:1; min-width:0; }
+.crumb { font-size:13px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qt { font-weight:700; font-size:17px; }
+.qt small { font-weight:400; color:var(--mute); font-size:14px; margin-left:6px; }
+.nav-q { display:flex; gap:6px; }
+.nav-q button { padding:0 12px; }
+main { max-width:760px; margin:0 auto; padding:14px 16px 120px; transition:padding .25s; }
+.chips { display:flex; gap:6px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; }
+.chip { min-width:44px; font-weight:700; position:relative; flex:none; }
+.chip[aria-current=true] { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
+.chip i { position:absolute; right:4px; top:4px; width:8px; height:8px; border-radius:50%; }
+.r-ok { background:var(--ok); } .r-mid { background:var(--mid); } .r-no { background:var(--no); }
+.part { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+.ph { display:flex; justify-content:space-between; align-items:baseline; color:var(--mute); font-size:14px; }
+.ph b { color:var(--acc); font-size:20px; margin-right:6px; }
+.ptext { font-size:18px; margin:6px 0 14px; }
+.ptext .ref { color:var(--acc); font-weight:700; text-decoration:underline dotted; cursor:pointer; background:none; border:0; padding:0; min-height:0; font-size:inherit; }
+textarea { width:100%; min-height:150px; border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--bg); resize:vertical; line-height:1.6; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+.primary { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); font-weight:700; }
+.ans { margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; }
+.ans h4 { margin:10px 0 2px; font-size:14px; color:var(--mute); letter-spacing:.05em; }
+.ans .box { background:var(--acc-soft); border-radius:12px; padding:4px 14px; }
+.ans .rep { border-left:3px solid var(--mid); padding:2px 12px; color:var(--ink); }
+.ans ul { padding-left:1.3em; margin:6px 0; }
+.rate { display:flex; gap:6px; margin-top:12px; }
+.rate button { flex:1; }
+.rate button[aria-pressed=true].ok { background:var(--ok); color:#fff; border-color:var(--ok); }
+.rate button[aria-pressed=true].mid { background:var(--mid); color:#fff; border-color:var(--mid); }
+.rate button[aria-pressed=true].no { background:var(--no); color:#fff; border-color:var(--no); }
+.tags { margin-top:12px; font-size:13px; color:var(--mute); }
+.pager { display:flex; justify-content:space-between; margin-top:14px; gap:8px; }
+.pager button { flex:1; max-width:48%; }
+/* drawer */
+.drawer { position:fixed; z-index:20; background:var(--card); box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .28s ease, height .28s ease; }
+.dh { display:flex; align-items:center; gap:6px; padding:6px 10px 6px 16px; border-bottom:1px solid var(--line); }
+.dh h2 { flex:1; margin:0; font-size:16px; }
+.dh button { padding:0 10px; font-size:14px; }
+.grip { display:none; }
+.db { overflow-y:auto; padding:6px 18px 30px; flex:1; overscroll-behavior:contain; }
+.db table { border-collapse:collapse; width:100%; font-size:16px; margin:8px 0; }
+.db td, .db th { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.db th { background:var(--acc-soft); }
+.db blockquote { margin:6px 0; padding:4px 12px; border-left:3px solid var(--acc); background:var(--bg); border-radius:0 8px 8px 0; }
+.fig { display:block; width:100%; padding:0; border:1px solid var(--line); background:#fff; border-radius:10px; overflow:hidden; position:relative; }
+.fig img { display:block; width:100%; height:auto; }
+.fig span { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.65); color:#fff; font-size:13px; padding:2px 8px; border-radius:6px; }
+details { font-size:15px; color:var(--mute); margin:6px 0; }
+summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+.fab { position:fixed; z-index:15; right:16px; bottom:18px; display:flex; align-items:center; gap:8px; height:52px; padding:0 18px; border-radius:26px; background:var(--acc); color:var(--acc-ink); border:0; font-weight:700; box-shadow:var(--shadow); }
+.fab svg { width:22px; height:22px; }
+.zoom { position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.88); display:none; overflow:auto; padding:56px 0 20px; }
+.zoom.on { display:block; }
+.zoom img { display:block; width:min(1100px, 180vw); max-width:none; margin:0 auto; background:#fff; }
+.zoom button { position:fixed; top:8px; right:8px; background:#fff; color:#111; }
+@media (max-width: 899px) {
+  .drawer { left:0; right:0; bottom:0; border-radius:18px 18px 0 0; height:46vh; transform:translateY(105%); }
+  body[data-d=half] .drawer { transform:none; }
+  body[data-d=full] .drawer { transform:none; height:88vh; }
+  body[data-d=half] main { padding-bottom:calc(46vh + 24px); }
+  body:not([data-d=closed]) .fab { display:none; }
+  .grip { display:block; width:100%; min-height:22px; border:0; background:none; padding:6px 0 0; }
+  .grip::before { content:""; display:block; margin:0 auto; width:44px; height:5px; border-radius:3px; background:var(--line); }
+  .pin, .wide-only { display:none; }
+  .nav-q .lbl { display:none; }
+  .qt small { display:block; margin:0; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (min-width: 900px) {
+  .drawer { top:0; right:0; bottom:0; width:var(--drawer); border-left:1px solid var(--line); transform:translateX(105%); }
+  body:not([data-d=closed]) .drawer { transform:none; }
+  body[data-pin=true]:not([data-d=closed]) .drawer { box-shadow:none; }
+  body[data-pin=true]:not([data-d=closed]) main, body[data-pin=true]:not([data-d=closed]) .top { margin-right:var(--drawer); }
+  body[data-pin=true]:not([data-d=closed]) main { margin-left:max(16px, calc((100vw - var(--drawer) - 760px) / 2)); }
+  body:not([data-d=closed]) .fab { display:none; }
+  .half-only { display:none; }
+}
+</style>
+</head>
+<body data-d="closed" data-pin="true">
+<header class="top">
+  <div class="t">
+    <div class="crumb" id="crumb"></div>
+    <div class="qt" id="qt"></div>
+  </div>
+  <div class="nav-q">
+    <button id="prevQ" aria-label="上一題">‹<span class="lbl"> 上一題</span></button>
+    <button id="nextQ" aria-label="下一題"><span class="lbl">下一題 </span>›</button>
+  </div>
+</header>
+<main id="main">
+  <nav class="chips" id="chips" aria-label="分題"></nav>
+  <section class="part" id="part" aria-live="polite"></section>
+  <div class="pager"><button id="prevP">‹ 上一分題</button><button id="nextP">下一分題 ›</button></div>
+</main>
+<button class="fab" id="fab" aria-controls="drawer" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+  資料
+</button>
+<aside class="drawer" id="drawer" aria-label="題目資料">
+  <button class="grip" id="grip" aria-label="拉高／拉低資料"></button>
+  <div class="dh">
+    <h2>資料</h2>
+    <button class="half-only" id="sizeBtn">全開</button>
+    <button class="pin" id="pinBtn" aria-pressed="true">釘住</button>
+    <button id="closeBtn" aria-label="收起資料">收起</button>
+  </div>
+  <div class="db" id="db"></div>
+</aside>
+<div class="zoom" id="zoom" role="dialog" aria-label="放大圖表"><button id="zoomX">關閉</button><img id="zoomImg" alt=""></div>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const md = s => marked.parse(esc(s).replace(/^(\s*)&gt;/gm, '$1>'));
+  const wide = () => matchMedia('(min-width: 900px)').matches;
+  const body = document.body;
+  const S = { qs: [], qi: 0, pi: 0, typed: {}, shown: {}, rate: {}, names: {} };
+  const key = () => S.qs[S.qi].id + ':' + S.pi;
+  const RATES = [['ok', '啱晒'], ['mid', '部分啱'], ['no', '唔識']];
+
+  function setDrawer(st) {
+    body.dataset.d = st;
+    $('fab').setAttribute('aria-expanded', st !== 'closed');
+    $('sizeBtn').textContent = st === 'full' ? '半開' : '全開';
+    if (st !== 'closed' && !wide()) setTimeout(keepVisible, 300);
+  }
+  function keepVisible() {
+    const ta = document.activeElement;
+    if (ta && ta.tagName === 'TEXTAREA') ta.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function renderStem(q) {
+    const db = $('db');
+    db.innerHTML = md(q.stem);
+    const fig = (q.figures || [])[0];
+    if (fig) {
+      const head = [...db.querySelectorAll('p')].find(p => /^圖\s*1/.test(p.textContent));
+      const btn = document.createElement('button');
+      btn.className = 'fig';
+      btn.setAttribute('aria-label', '放大圖表');
+      const img = document.createElement('img');
+      img.src = fig.src; img.alt = fig.desc || '圖表';
+      const tip = document.createElement('span'); tip.textContent = '撳圖放大';
+      btn.append(img, tip);
+      btn.onclick = () => { $('zoomImg').src = fig.src; $('zoomImg').alt = img.alt; $('zoom').classList.add('on'); $('zoomX').focus(); };
+      if (head) {
+        head.after(btn);
+        const desc = head.nextElementSibling.nextElementSibling;
+        if (desc && /^縱軸/.test(desc.textContent)) {
+          const d = document.createElement('details');
+          d.innerHTML = '<summary>圖表文字描述</summary>';
+          desc.before(d); d.append(desc);
+        }
+      } else db.prepend(btn);
+    }
+  }
+
+  function renderHead(q) {
+    $('crumb').textContent = '主題冊 ' + S.book.id + ' ' + S.book.title + ' · 已完成 ' + S.prog.done + '／' + S.prog.total;
+    $('qt').innerHTML = esc(q.year + ' ' + q.paper + ' 第 ' + q.number + ' 題') + '<small>' + esc(q.section + ' · ' + q.total_marks + ' 分') + '</small>';
+    $('prevQ').disabled = S.qi === 0;
+    $('nextQ').disabled = S.qi === S.qs.length - 1;
+  }
+
+  function renderChips(q) {
+    const nav = $('chips');
+    nav.innerHTML = '';
+    q.parts.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = '(' + p.label + ')';
+      b.setAttribute('aria-current', i === S.pi);
+      const r = S.rate[q.id + ':' + i];
+      if (r) { const dot = document.createElement('i'); dot.className = 'r-' + r; b.append(dot); }
+      b.setAttribute('aria-label', '分題 ' + p.label + (r ? '，已自評' : ''));
+      b.onclick = () => { S.pi = i; renderPart(); };
+      nav.append(b);
+    });
+    const cur = nav.children[S.pi];
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  function renderPart() {
+    const q = S.qs[S.qi], p = q.parts[S.pi], k = key();
+    renderChips(q);
+    const el = $('part');
+    let text = esc(p.text).replace(/(資料\s*\d+|圖\s*\d+|表\s*\d+)/g, '<button class="ref" type="button">$1</button>');
+    el.innerHTML =
+      '<div class="ph"><span><b>(' + esc(p.label) + ')</b>第 ' + (S.pi + 1) + '／' + q.parts.length + ' 分題</span><span>' + p.marks + ' 分</span></div>' +
+      '<div class="ptext">' + text + '</div>' +
+      '<label for="ta" class="wide-only" style="font-size:14px;color:var(--mute)">你的答案</label>' +
+      '<textarea id="ta" placeholder="喺度打你嘅答案…" aria-label="你的答案"></textarea>' +
+      '<div class="row"><button class="primary" id="reveal" aria-expanded="false">睇答案</button>' +
+      '<button id="openD" type="button">對照資料</button></div>' +
+      '<div id="ansBox"></div>';
+    const ta = $('ta');
+    ta.value = S.typed[k] || '';
+    ta.oninput = () => { S.typed[k] = ta.value; };
+    ta.onfocus = () => { if (body.dataset.d === 'full' && !wide()) setDrawer('half'); };
+    el.querySelectorAll('.ref').forEach(r => r.onclick = () => setDrawer(wide() ? 'half' : 'half'));
+    $('openD').onclick = () => setDrawer(body.dataset.d === 'closed' ? 'half' : body.dataset.d);
+    $('reveal').onclick = () => { S.shown[k] = !S.shown[k]; renderAns(); };
+    renderAns();
+    $('prevP').disabled = S.pi === 0;
+    $('nextP').textContent = S.pi === q.parts.length - 1 ? (S.qi < S.qs.length - 1 ? '下一題 ›' : '完成') : '下一分題 ›';
+    $('nextP').disabled = S.pi === q.parts.length - 1 && S.qi === S.qs.length - 1;
+  }
+
+  function renderAns() {
+    const q = S.qs[S.qi], p = q.parts[S.pi], k = key(), box = $('ansBox');
+    const on = !!S.shown[k];
+    $('reveal').textContent = on ? '收起答案' : '睇答案';
+    $('reveal').setAttribute('aria-expanded', on);
+    if (!on) { box.innerHTML = ''; return; }
+    const rep = p.report || q.report;
+    const tags = (p.concepts || []).map(c => S.names[c]).filter(Boolean);
+    box.className = 'ans';
+    box.innerHTML = '<h4>評卷參考</h4><div class="box">' + md(p.answer) + '</div>' +
+      (rep ? '<h4>考試報告</h4><div class="rep">' + md(rep) + '</div>' : '') +
+      '<h4>自評</h4><div class="rate" role="group" aria-label="自評">' +
+      RATES.map(([c, t]) => '<button class="' + c + '" data-r="' + c + '" aria-pressed="' + (S.rate[k] === c) + '">' + t + '</button>').join('') + '</div>' +
+      (tags.length ? '<div class="tags">概念：' + tags.map(esc).join('、') + '</div>' : '');
+    box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+      S.rate[k] = S.rate[k] === b.dataset.r ? undefined : b.dataset.r;
+      renderAns(); renderChips(q);
+    });
+  }
+
+  function loadQ(i, pi) {
+    S.qi = i; S.pi = pi || 0;
+    const q = S.qs[i];
+    renderHead(q); renderStem(q); renderPart();
+    scrollTo(0, 0);
+  }
+
+  $('prevQ').onclick = () => loadQ(S.qi - 1);
+  $('nextQ').onclick = () => loadQ(S.qi + 1);
+  $('prevP').onclick = () => { S.pi--; renderPart(); };
+  $('nextP').onclick = () => {
+    if (S.pi < S.qs[S.qi].parts.length - 1) { S.pi++; renderPart(); }
+    else if (S.qi < S.qs.length - 1) loadQ(S.qi + 1);
+  };
+  $('fab').onclick = () => setDrawer('half');
+  $('closeBtn').onclick = () => { setDrawer('closed'); $('fab').focus(); };
+  $('sizeBtn').onclick = () => setDrawer(body.dataset.d === 'full' ? 'half' : 'full');
+  $('grip').onclick = () => setDrawer(body.dataset.d === 'full' ? 'half' : 'full');
+  $('pinBtn').onclick = () => {
+    const p = body.dataset.pin !== 'true';
+    body.dataset.pin = p;
+    $('pinBtn').setAttribute('aria-pressed', p);
+    $('pinBtn').textContent = p ? '釘住' : '浮動';
+  };
+  // drag the grip on phones: up = full, down = half / closed
+  let y0 = null;
+  $('grip').addEventListener('pointerdown', e => { y0 = e.clientY; });
+  addEventListener('pointerup', e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0; y0 = null;
+    if (Math.abs(dy) < 30) return;
+    const st = body.dataset.d;
+    setDrawer(dy < 0 ? 'full' : st === 'full' ? 'half' : 'closed');
+  });
+  const closeZoom = () => { $('zoom').classList.remove('on'); };
+  $('zoomX').onclick = closeZoom;
+  $('zoom').onclick = e => { if (e.target.id === 'zoom') closeZoom(); };
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if ($('zoom').classList.contains('on')) closeZoom(); else if (!wide()) setDrawer('closed'); }
+  });
+
+  fetch('sample.json').then(r => r.json()).then(d => {
+    S.qs = [d.main, d.short];
+    S.book = d.book; S.prog = d.progress; S.names = d.conceptNames || {};
+    if (wide()) setDrawer('half');
+    loadQ(0);
+  }).catch(() => { $('part').textContent = '載入題目失敗，請重新整理。'; });
+}
+</script>
+</body>
+</html>

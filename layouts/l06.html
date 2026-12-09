@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷屆試題：對照批改</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="marked.min.js"></script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mute:#5d6470;--line:#e2e0d8;--acc:#1f6f5c;--acc-soft:#e3f1ec;--you:#f1f3f7;--warn:#9a5b00;--warn-soft:#fbf1df;--bad:#a33a3a;--ok:#1f7a45;color-scheme:light}
+:root[data-theme=dark]{--bg:#16181b;--card:#1f2226;--ink:#e8e8e6;--mute:#a2a8b2;--line:#33373d;--acc:#5cc2a4;--acc-soft:#1c3530;--you:#262a30;--warn:#e7b35a;--warn-soft:#33291a;--bad:#e07a7a;--ok:#6fd39a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16181b;--card:#1f2226;--ink:#e8e8e6;--mute:#a2a8b2;--line:#33373d;--acc:#5cc2a4;--acc-soft:#1c3530;--you:#262a30;--warn:#e7b35a;--warn-soft:#33291a;--bad:#e07a7a;--ok:#6fd39a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:hidden}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qtabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.qtabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.qtab{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;white-space:nowrap;font-size:15px}
+.qtab[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] .qtab[aria-current=true]{color:#0d1a16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qtab[aria-current=true]{color:#0d1a16}}
+.total{font-size:15px;color:var(--mute);white-space:nowrap}
+.total b{color:var(--ink);font-size:18px}
+.chips{max-width:1120px;margin:auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chip{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;line-height:1.1;padding:2px 6px}
+.chip small{display:block;font-size:11px;color:var(--mute)}
+.chip.done{border-color:var(--acc);background:var(--acc-soft)}
+main{max-width:1120px;margin:auto;padding:20px 16px 80px}
+.col{max-width:760px;margin:0 auto}
+.meta{color:var(--mute);font-size:15px;margin:0 0 4px}
+h1{font-size:24px;margin:0 0 14px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.md :first-child{margin-top:0}.md :last-child{margin-bottom:0}
+.md p{margin:.5em 0}
+.md blockquote{margin:.6em 0;padding:.4em 14px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:.8em 0}
+.md table{border-collapse:collapse;font-size:16px;min-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.md th{background:var(--you)}
+.fig{margin:12px 0;text-align:center}
+.fig img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+details.desc{font-size:15px;color:var(--mute)}
+details.desc summary{cursor:pointer;min-height:44px;padding-top:10px}
+.part{scroll-margin-top:130px;margin:0 auto 22px;max-width:760px;transition:max-width .25s}
+.part.rev{max-width:1120px}
+.phead{display:flex;gap:10px;align-items:baseline}
+.plabel{flex:none;font-weight:700;color:var(--acc);font-size:18px}
+.ptext{flex:1}
+.pmarks{flex:none;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:0 8px;white-space:nowrap}
+textarea{width:100%;min-height:120px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--you);resize:vertical;line-height:1.7;font-size:17px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;font-weight:500}
+:root[data-theme=dark] .btn{color:#0d1a16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0d1a16}}
+.btn.ghost{background:transparent;color:var(--acc)}
+.actions{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.pane{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.pane h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.pane.you{background:var(--you);display:flex;flex-direction:column}
+.pane.you textarea{margin:0;background:var(--card);min-height:160px;flex:1}
+.pane.ms{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc);font-size:17px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer;min-height:44px}
+.chk:hover{background:var(--acc-soft)}
+.chk input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc);cursor:pointer}
+.chk.l1{margin-left:28px}
+.chk .v{flex:none;font-size:13px;color:var(--mute);margin-left:auto;padding-top:3px}
+.chk.on span:first-of-type{color:var(--ok)}
+.note{font-size:15px;color:var(--mute);margin:6px 0}
+.note.md strong{color:var(--ink)}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.rate .lbl{font-size:15px;color:var(--mute)}
+.rbtn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.rbtn[aria-pressed=true]{border-color:currentColor;font-weight:700}
+.rbtn.r0[aria-pressed=true]{color:var(--ok);background:var(--acc-soft)}
+.rbtn.r1[aria-pressed=true]{color:var(--warn);background:var(--warn-soft)}
+.rbtn.r2[aria-pressed=true]{color:var(--bad)}
+.rep{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--warn-soft);border-left:4px solid var(--warn);font-size:16px}
+.rep b{color:var(--warn);font-size:14px;display:block}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.theme{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer}
+@media (max-width:720px){
+ body{font-size:16px}
+ .cmp{grid-template-columns:1fr;gap:12px}
+ .card{padding:14px;border-radius:12px}
+ main{padding:14px 12px 70px}
+ h1{font-size:20px}
+ .top-in{padding:6px 12px}.chips{padding:0 12px 6px}
+ .qtabs{flex-basis:100%;order:1}.total{order:2;flex:1}.theme{order:3}
+ .chip{min-width:46px}
+ .chk.l1{margin-left:18px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><div class="qtabs" id="qtabs"></div><span class="total" id="total"></span><button class="theme" id="theme" aria-label="切換深淺色">◐</button></div><nav class="chips" id="chips" aria-label="分題"></nav></div>
+<main id="main"><p class="col">載入中…</p></main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mdEsc = s => esc(s).replace(/^(\s*)&gt;/gm,'$1>');
+const md = s => marked.parse(mdEsc(s)).replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');
+let D, qs = [], cur = 0;
+const st = {}; // key qid|label -> {ans, rev, chk:Set, rate}
+const S = (q,p) => st[q.id+'|'+p.label] ||= {ans:'', rev:false, chk:new Set(), rate:null};
+
+// split marking scheme into notes (rendered) and checkable bullet points
+function parseAns(txt){
+  const out = []; let buf = [];
+  const flush = () => { if (buf.join('').trim()) out.push({t:'note', s:buf.join('\n')}); buf = []; };
+  for (const line of txt.split('\n')){
+    const m = line.match(/^(\s*)[-*]\s+(.*)$/);
+    if (m){ flush(); const v = m[2].match(/（(\d+)分）/); out.push({t:'pt', lvl:m[1].length>=2?1:0, s:m[2], v:v?+v[1]:1}); }
+    else buf.push(line);
+  }
+  flush(); return out;
+}
+function scoreOf(q,p){
+  const s = S(q,p), items = parseAns(p.answer).filter(x=>x.t==='pt');
+  let n = 0; s.chk.forEach(i => n += items[i] ? items[i].v : 0);
+  return Math.min(n, p.marks);
+}
+function totals(q){
+  let got = 0, rev = 0;
+  q.parts.forEach(p => { if (S(q,p).rev){ rev++; got += scoreOf(q,p); } });
+  return {got, rev};
+}
+function renderTop(){
+  $('#qtabs').innerHTML = qs.map((q,i)=>`<button class="qtab" data-q="${i}" aria-current="${i===cur}">${esc(q.year+' '+q.paper+' 第'+q.number+'題')}</button>`).join('');
+  const q = qs[cur], t = totals(q);
+  $('#total').innerHTML = `自評 <b>${t.got}</b> / ${q.total_marks} 分`;
+  $('#chips').innerHTML = q.parts.map(p=>{const s=S(q,p);return `<button class="chip${s.rev?' done':''}" data-go="${p.label}" aria-label="第 ${p.label} 部分">(${esc(p.label)})<small>${s.rev?scoreOf(q,p)+'/'+p.marks:p.marks+'分'}</small></button>`;}).join('');
+}
+function partHTML(q,p,i){
+  const s = S(q,p), items = parseAns(p.answer);
+  const head = `<div class="phead"><span class="plabel">(${esc(p.label)})</span><div class="ptext">${esc(p.text)}</div><span class="pmarks">${p.marks} 分</span></div>`;
+  const next = i < q.parts.length-1 ? `<button class="btn ghost" data-go="${q.parts[i+1].label}">下一部分 (${esc(q.parts[i+1].label)}) ↓</button>`
+    : (cur < qs.length-1 ? `<button class="btn ghost" data-q="${cur+1}">下一題 →</button>` : `<button class="btn ghost" data-q="0">返第一題</button>`);
+  if (!s.rev) return `<section class="part card" id="p-${p.label}">${head}
+    <textarea data-a="${p.label}" placeholder="喺度寫你的答案…" aria-label="(${esc(p.label)}) 你的答案">${esc(s.ans)}</textarea>
+    <div class="actions"><button class="btn" data-rev="${p.label}">睇答案</button><span class="note">睇完再對照評卷參考自己批改</span></div></section>`;
+  let k = -1;
+  const list = items.map(x => {
+    if (x.t==='note') return `<div class="note md">${md(x.s)}</div>`;
+    k++; const on = s.chk.has(k);
+    return `<label class="chk l${x.lvl}${on?' on':''}"><input type="checkbox" data-c="${p.label}" data-i="${k}"${on?' checked':''}><span>${esc(x.s.replace(/（\d+分）/,''))}</span><span class="v">${x.v} 分</span></label>`;
+  }).join('');
+  const sc = scoreOf(q,p);
+  const sug = sc>=p.marks?0:sc>0?1:2;
+  const rate = ['啱晒','部分啱','唔識'].map((r,j)=>`<button class="rbtn r${j}" data-r="${p.label}" data-j="${j}" aria-pressed="${s.rate===j}">${r}${s.rate===null&&j===sug?' ·建議':''}</button>`).join('');
+  return `<section class="part card rev" id="p-${p.label}">${head}
+    <div class="cmp">
+      <div class="pane you"><h3><span>你的答案</span></h3><textarea data-a="${p.label}" aria-label="(${esc(p.label)}) 你的答案" placeholder="（未有作答）">${esc(s.ans)}</textarea></div>
+      <div class="pane ms"><h3><span>評卷參考 · 剔低你有寫到的</span><span class="score" id="sc-${p.label}">${sc} / ${p.marks}</span></h3>${list}</div>
+    </div>
+    ${p.report?`<div class="rep"><b>考試報告</b>${esc(p.report).replace(/\n+/g,'<br>')}</div>`:''}
+    <div class="rate"><span class="lbl">自我評估：</span>${rate}</div>
+    <div class="foot"><button class="btn ghost" data-hide="${p.label}">收起答案</button>${next}</div></section>`;
+}
+function render(){
+  const q = qs[cur];
+  const fig = (q.figures||[]).map(f=>`<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.desc)}"></figure>`).join('');
+  let stem = q.stem;
+  // the chart image is shown, so fold its text description away
+  const desc = (q.figures||[]).length ? stem.match(/\n\n縱軸：[\s\S]*?(?=\n\n註：|\n\n\*\*表)/) : null;
+  if (desc) stem = stem.replace(desc[0], '\n\n@@FIG@@');
+  let stemHTML = md(stem);
+  if (desc) stemHTML = stemHTML.replace(/<p>@@FIG@@<\/p>/, fig + `<details class="desc"><summary>圖表文字描述</summary>${md(desc[0].trim())}</details>`);
+  else stemHTML += fig;
+  $('#main').innerHTML = `<div class="col"><p class="meta">${esc(q.year+' '+q.paper+' · '+q.section)} · 共 ${q.total_marks} 分</p>
+    <h1>第 ${q.number} 題</h1><div class="card md">${stemHTML}</div></div>
+    ${q.parts.map((p,i)=>partHTML(q,p,i)).join('')}`;
+  renderTop();
+}
+function rerenderPart(label){
+  const q = qs[cur], i = q.parts.findIndex(p=>p.label===label);
+  const el = document.getElementById('p-'+label);
+  el.outerHTML = partHTML(q, q.parts[i], i);
+  renderTop();
+  return document.getElementById('p-'+label);
+}
+const go = l => document.getElementById('p-'+l)?.scrollIntoView({behavior:'smooth', block:'start'});
+
+document.addEventListener('input', e => {
+  const a = e.target.dataset.a; if (!a) return;
+  const q = qs[cur]; S(q, q.parts.find(p=>p.label===a)).ans = e.target.value;
+});
+document.addEventListener('change', e => {
+  const c = e.target.dataset.c; if (!c) return;
+  const q = qs[cur], p = q.parts.find(x=>x.label===c), s = S(q,p), i = +e.target.dataset.i;
+  e.target.checked ? s.chk.add(i) : s.chk.delete(i);
+  const el = rerenderPart(c);
+  el.querySelector(`[data-c="${c}"][data-i="${i}"]`)?.focus();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset, q = qs[cur];
+  if (d.q !== undefined){ cur = +d.q; render(); scrollTo({top:0}); }
+  else if (d.go) go(d.go);
+  else if (d.rev || d.hide){
+    const l = d.rev || d.hide; S(q, q.parts.find(p=>p.label===l)).rev = !!d.rev;
+    rerenderPart(l).querySelector(d.rev ? '.chk input, textarea' : 'textarea')?.focus({preventScroll:true});
+  }
+  else if (d.r){
+    const s = S(q, q.parts.find(p=>p.label===d.r)), j = +d.j;
+    s.rate = s.rate===j ? null : j;
+    rerenderPart(d.r).querySelector(`[data-r="${d.r}"][data-j="${j}"]`)?.focus({preventScroll:true});
+  }
+  else if (b.id==='theme'){
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  }
+});
+fetch('sample.json').then(r=>r.json()).then(d=>{ D = d; qs = [d.main, d.short]; render(); })
+  .catch(()=>{ $('#main').innerHTML = '<p class="col">載入唔到題目資料。</p>'; });
+}
+</script>
+</body>
+</html>

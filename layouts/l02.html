@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歷屆試題｜真試卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<script src="marked.min.js"></script>
+<style>
+:root {
+  --desk: #c9cbcf; --paper: #fffdf8; --ink: #1d1d1f; --mute: #6b6b70; --rule: #b9c3d6;
+  --line: #d4d4d8; --red: #c8211b; --red-bg: #fff1ef; --bar: #2b2d31; --bar-ink: #f4f4f5;
+  --accent: #1d4ed8; --shadow: 0 2px 4px rgba(0,0,0,.12), 0 12px 32px rgba(0,0,0,.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --desk: #17181a; --paper: #24252a; --ink: #e8e8ea; --mute: #a0a0a8; --rule: #3c4456;
+    --line: #3a3b41; --red: #ff7a70; --red-bg: #3a2422; --bar: #0d0e10; --bar-ink: #e8e8ea;
+    --accent: #8fb0ff; --shadow: 0 2px 6px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme=dark] {
+  --desk: #17181a; --paper: #24252a; --ink: #e8e8ea; --mute: #a0a0a8; --rule: #3c4456;
+  --line: #3a3b41; --red: #ff7a70; --red-bg: #3a2422; --bar: #0d0e10; --bar-ink: #e8e8ea;
+  --accent: #8fb0ff; --shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; }
+body { background: var(--desk); color: var(--ink); font: 17px/1.75 "Noto Serif TC", "Songti TC", serif; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bar); color: var(--bar-ink);
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-family: system-ui, sans-serif; font-size: 16px; }
+.bar select { background: transparent; border: 1px solid #555; border-radius: 8px; min-height: 44px; padding: 0 10px; max-width: 46vw; }
+.bar select option { color: #111; }
+.bar .sp { flex: 1; }
+.timer { font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; font-size: 18px; }
+.tb { white-space: nowrap; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #555; background: transparent; cursor: pointer; }
+.tb.go { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+:root[data-theme=dark] .tb.go { color: #1a0d0c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .tb.go { color: #1a0d0c; } }
+
+.desk { padding: 32px 16px 64px; }
+.paper { max-width: 1060px; margin: 0 auto; background: var(--paper); box-shadow: var(--shadow); padding: 48px 0 56px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink);
+  margin: 0 280px 28px 72px; padding-bottom: 8px; font-size: 15px; color: var(--mute); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.head b { color: var(--ink); font-size: 17px; }
+.score { font-family: "LXGW WenKai TC", cursive; color: var(--red); font-size: 28px; line-height: 1; border: 2px solid var(--red);
+  border-radius: 50%; padding: 10px 14px; transform: rotate(-6deg); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 280px; }
+.qn { text-align: center; font-weight: 700; font-size: 19px; }
+.body { min-width: 0; }
+.stem p { margin: 0 0 12px; }
+.stem blockquote { margin: 0 0 14px; padding: 10px 16px; border: 1px solid var(--line); }
+.stem blockquote p { margin: 0; }
+.stem table { border-collapse: collapse; margin: 8px 0 16px; width: 100%; max-width: 560px; font-size: 16px; }
+.stem th, .stem td { border: 1px solid var(--ink); padding: 4px 10px; text-align: left; vertical-align: top; }
+.tw { overflow-x: auto; }
+figure { margin: 6px 0 14px; }
+figure img { display: block; width: 100%; max-width: 540px; height: auto; border: 1px solid var(--line); background: #fff; }
+details.desc { font-size: 15px; color: var(--mute); margin-bottom: 12px; }
+details.desc summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.part { margin-top: 28px; }
+.ptxt { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 0 8px; }
+.ptxt .mk { white-space: nowrap; align-self: end; }
+.lines { display: block; width: calc(100% - 2.4em); margin: 8px 0 0 2.4em; border: 0; resize: none; background: transparent; color: var(--ink);
+  font: 17px/36px "Noto Serif TC", serif; padding: 0 4px; overflow: hidden;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 35px, var(--rule) 35px 36px); background-attachment: local; }
+.lines:focus-visible { outline-offset: 4px; }
+.lines[readonly] { color: var(--mute); }
+.mark { padding: 0 20px 0 24px; border-left: 1px dashed var(--line); font-family: "LXGW WenKai TC", "Kaiti TC", cursive; color: var(--red); font-size: 17px; line-height: 1.6; }
+.mark[hidden] { display: none; }
+.mark .ms p, .mark .ms ul { margin: 0 0 6px; }
+.mark .ms ul { padding-left: 1.1em; }
+.mark .ms strong { font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; }
+.mark .ck { font-size: 26px; line-height: 1; margin-bottom: 4px; }
+.mark details { margin: 8px 0; color: var(--ink); opacity: .85; font-family: system-ui, sans-serif; font-size: 15px; }
+.mark summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--red); font-family: "LXGW WenKai TC", cursive; font-size: 16px; }
+.mark .tags { font-size: 14px; color: var(--mute); font-family: system-ui, sans-serif; margin: 6px 0; }
+.rate { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.rate button { min-height: 44px; padding: 0 10px; border: 1.5px solid var(--red); border-radius: 22px; background: transparent; color: var(--red);
+  cursor: pointer; font-family: "LXGW WenKai TC", cursive; font-size: 16px; }
+.rate button[aria-pressed=true] { background: var(--red); color: var(--paper); }
+.end { text-align: center; margin: 40px 280px 0 72px; color: var(--mute); }
+.end .tb { border-color: var(--ink); color: var(--ink); margin: 8px 4px; }
+
+@media (max-width: 860px) {
+  .desk { padding: 0 0 48px; }
+  .paper { padding: 24px 0 40px; box-shadow: none; }
+  .row { grid-template-columns: 40px minmax(0, 1fr); padding-right: 14px; }
+  .qn { font-size: 17px; }
+  .mark { grid-column: 2; border-left: 0; border-top: 1px dashed var(--red); background: var(--red-bg); margin: 12px 0 0; padding: 10px 14px; border-radius: 0 0 8px 8px; }
+  .head { margin: 0 14px 20px 14px; flex-wrap: wrap; }
+  .end { margin: 32px 14px 0; }
+  .ptxt { grid-template-columns: 2em minmax(0, 1fr) auto; }
+  .lines { width: calc(100% - 2em); margin-left: 2em; }
+  .bar { padding: 6px 10px; gap: 6px; }
+  .bar .lbl { display: none; }
+  .bar select { flex: 1 1 auto; min-width: 0; max-width: none; padding: 0 6px; font-size: 15px; }
+  .bar .sp { display: none; }
+  .timer { min-width: 3.4em; font-size: 16px; }
+  .tb { padding: 0 10px; }
+  .score { font-size: 22px; padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <select id="pick" aria-label="選擇題目"></select>
+  <span class="sp"></span>
+  <span class="timer" id="clock" aria-live="off">00:00</span>
+  <button class="tb" id="tbtn" aria-label="開始計時">▶<span class="lbl"> 計時</span></button>
+  <button class="tb go" id="submit">交卷<span class="lbl">睇答案</span></button>
+</div>
+<main class="desk" id="desk"><div class="paper" id="paper">載入中…</div></main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/^(\s*)&gt;/gm, '$1>');
+  const md = s => marked.parse(esc(s));
+  const txt = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const RATES = [['full', '啱晒', 1], ['part', '部分啱', .5], ['none', '唔識', 0]];
+  let data, qs = [], cur = 0, names = {};
+  const state = {};   // id -> {ans:{}, rate:{}, done:false, secs:0}
+  let ticking = null;
+
+  const st = q => state[q.id] ||= { ans: {}, rate: {}, done: false, secs: 0 };
+  const fmt = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+
+  function grow(t) { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight, +t.dataset.min) + 'px'; }
+
+  function score(q) {
+    const s = st(q); let got = 0, rated = 0;
+    q.parts.forEach(p => { const r = RATES.find(x => x[0] === s.rate[p.label]); if (r) { got += p.marks * r[2]; rated++; } });
+    return { got, rated };
+  }
+
+  function render() {
+    const q = qs[cur], s = st(q), paper = $('#paper');
+    $('#desk').classList.toggle('done', s.done);
+    const sc = score(q);
+    let h = `<div class="head"><div><b>${txt(q.year)} 香港中學文憑考試　健康管理與社會關懷　${txt(q.paper)}</b><br>${txt(q.section)}</div>`;
+    h += s.done ? `<div class="score" aria-label="自評得分">${sc.got}<small> / ${q.total_marks}</small></div>` : `<div>本題共 ${q.total_marks} 分</div>`;
+    h += `</div><div class="row"><div class="qn">${txt(q.number)}.</div><div class="body stem">${md(q.stem)}</div><div></div></div>`;
+    q.parts.forEach(p => {
+      const lines = Math.max(3, p.marks * 2 + 1);
+      h += `<div class="row part" id="p-${p.label}"><div></div><div class="body">
+        <div class="ptxt"><span>(${txt(p.label)})</span><span>${txt(p.text)}</span><span class="mk">(${p.marks} 分)</span></div>
+        <textarea class="lines" data-l="${txt(p.label)}" data-min="${lines * 36}" rows="${lines}" aria-label="第 (${txt(p.label)}) 部答案" ${s.done ? 'readonly' : ''}>${txt(s.ans[p.label] || '')}</textarea>
+      </div>`;
+      h += `<aside class="mark" ${s.done ? '' : 'hidden'} aria-label="(${txt(p.label)}) 評卷參考">`;
+      if (s.done) {
+        const r = RATES.find(x => x[0] === s.rate[p.label]);
+        h += `<div class="ck">${r ? (r[2] === 1 ? '✓' : r[2] ? '½' : '✗') + ` <small>${p.marks * r[2]}/${p.marks}</small>` : ''}</div>`;
+        h += `<div class="ms">${md(p.answer)}</div>`;
+        if (p.report) h += `<details><summary>考試報告</summary>${md(p.report)}</details>`;
+        const tags = (p.concepts || []).map(c => names[c]).filter(Boolean);
+        if (tags.length) h += `<div class="tags">考點：${tags.map(txt).join('、')}</div>`;
+        h += `<div class="rate" role="group" aria-label="自評">` + RATES.map(([k, l]) =>
+          `<button data-l="${txt(p.label)}" data-r="${k}" aria-pressed="${s.rate[p.label] === k}">${l}</button>`).join('') + `</div>`;
+      }
+      h += `</aside></div>`;
+    });
+    const next = qs[(cur + 1) % qs.length];
+    h += `<div class="end">— 試題完 —<br>`;
+    if (s.done) h += `<span>已自評 ${sc.rated} / ${q.parts.length} 部</span><br><button class="tb" id="redo">重新作答</button>`;
+    h += `<button class="tb" id="next">下一題：${txt(next.year)} ${txt(next.paper)} 第 ${txt(next.number)} 題 →</button></div>`;
+    paper.innerHTML = h;
+
+    // figure: put image after the 圖1 caption, fold the text description
+    const cap = [...paper.querySelectorAll('.stem p')].find(e => e.textContent.includes('見圖像'));
+    if (cap && q.figures && q.figures[0]) {
+      const f = document.createElement('figure');
+      f.innerHTML = `<img src="${txt(q.figures[0].src)}" alt="${txt(q.figures[0].desc || '圖1')}">`;
+      cap.after(f);
+      const d = f.nextElementSibling;
+      if (d && d.tagName === 'P' && d.textContent.startsWith('縱軸')) {
+        const det = document.createElement('details'); det.className = 'desc';
+        det.innerHTML = '<summary>圖表文字描述</summary>'; d.replaceWith(det); det.append(d);
+      }
+    }
+    paper.querySelectorAll('.stem table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.before(w); w.append(t); });
+    paper.querySelectorAll('textarea').forEach(grow);
+    $('#submit').innerHTML = s.done ? '已交卷' : '交卷<span class="lbl">睇答案</span>';
+    $('#submit').disabled = s.done;
+    $('#submit').style.opacity = s.done ? .55 : 1;
+    $('#pick').value = cur;
+  }
+
+  function stopClock() { clearInterval(ticking); ticking = null; $('#tbtn').innerHTML = '▶<span class="lbl"> 計時</span>'; $('#tbtn').setAttribute('aria-label', '開始計時'); }
+  function startClock() {
+    const q = qs[cur];
+    ticking = setInterval(() => { st(q).secs++; $('#clock').textContent = fmt(st(q).secs); }, 1000);
+    $('#tbtn').innerHTML = '❚❚<span class="lbl"> 暫停</span>'; $('#tbtn').setAttribute('aria-label', '暫停計時');
+  }
+  function go(i) { stopClock(); cur = i; $('#clock').textContent = fmt(st(qs[cur]).secs); render(); window.scrollTo(0, 0); }
+
+  $('#tbtn').onclick = () => ticking ? stopClock() : startClock();
+  $('#pick').onchange = e => go(+e.target.value);
+  $('#submit').onclick = () => {
+    const q = qs[cur]; st(q).done = true; stopClock(); render();
+    const first = document.querySelector('.mark'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  $('#paper').addEventListener('input', e => {
+    if (e.target.matches('textarea')) { st(qs[cur]).ans[e.target.dataset.l] = e.target.value; grow(e.target); }
+  });
+  $('#paper').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = st(qs[cur]);
+    if (b.dataset.r) {
+      const l = b.dataset.l; s.rate[l] = s.rate[l] === b.dataset.r ? undefined : b.dataset.r;
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+      const nb = document.querySelector(`.rate button[data-l="${l}"][data-r="${b.dataset.r}"]`); if (nb) nb.focus({ preventScroll: true });
+    } else if (b.id === 'redo') { s.done = false; s.rate = {}; render(); }
+    else if (b.id === 'next') go((cur + 1) % qs.length);
+  });
+  window.addEventListener('resize', () => document.querySelectorAll('#paper textarea').forEach(grow));
+
+  fetch('sample.json').then(r => r.json()).then(d => {
+    data = d; names = d.conceptNames || {}; qs = [d.main, d.short];
+    $('#pick').innerHTML = qs.map((q, i) => `<option value="${i}">${txt(q.year)} ${txt(q.paper)} 第 ${txt(q.number)} 題（${q.total_marks} 分）</option>`).join('');
+    render();
+  }).catch(() => { $('#paper').textContent = '未能載入試題。'; });
+}
+</script>
+</body>
+</html>
