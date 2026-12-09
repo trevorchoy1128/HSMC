@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>主題冊 1 歷屆試題練習</title>
-<meta name="claude:search" content="A practice page for HKDSE Health Management and Social Care past-paper questions, grouped by concept points from booklet 1. Students pick a concept, read each question, type an answer in a lined box, then reveal the marking scheme and examiners' comments and rate themselves. Looks like an exam answer booklet with red-pen marking notes; progress is kept in the browser.">
+<title>HMSC 歷屆試題練習</title>
+<meta name="claude:search" content="A practice page for HKDSE Health Management and Social Care past-paper questions, grouped by the 19 topic booklets and their concept points. Students pick a concept, read each question, type an answer in a lined box, then reveal the marking scheme and examiners' comments and rate themselves. Looks like an exam answer booklet with red-pen marking notes; progress is kept in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,14 @@ section.sec .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
 .bar i{display:block;height:100%}
 .bar .g{background:var(--ok)}.bar .m{background:var(--mid)}.bar .r{background:var(--red)}
 .empty{color:var(--mute);font-size:14px;padding:10px 4px;border-top:1px dashed var(--rule)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;padding:8px 0 10px}
+.book{display:grid;gap:6px;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;align-content:start}
+.book:hover{border-color:var(--navy)}
+.book .no{font:700 22px/1 "Noto Serif TC",serif;color:var(--navy)}
+.book .nm{font-weight:500;line-height:1.35}
+.book .cm{text-align:left}
+h2.grp{font:700 21px/1.3 "Noto Serif TC",serif;margin:26px 0 4px;color:var(--navy)}
+.grp+p{color:var(--mute);font-size:14px;margin:0 0 6px}
 footer{color:var(--mute);font-size:13px;padding:28px 0 40px}
 /* practice */
 .pbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -94,7 +102,7 @@ textarea{width:100%;min-height:150px;font:17px/32px "Noto Sans TC",sans-serif;pa
 </head>
 <body>
 <div id="app"><div class="wrap" style="padding:40px 16px">載入緊題目…</div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="marked.min.js"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -107,41 +115,63 @@ const md=s=>{s=esc(s).replace(/&gt;/g,'>');try{return window.marked?marked.parse
 const wrapTables=h=>h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');
 const pk=(q,p)=>q.id+'|'+p.label;
 let filt={paper:'',from:''};
-let cur=null;
-const qsFor=cid=>D.questions.filter(q=>(cid==null||q.parts.some(p=>p.concepts.includes(cid)))&&(!filt.paper||q.paper===filt.paper)&&(!filt.from||q.year>=+filt.from)).sort((a,b)=>b.year-a.year||a.paper.localeCompare(b.paper)||a.number-b.number);
-const partsFor=(cid)=>{let ps=[];for(const q of qsFor(cid))for(const p of q.parts)if(cid==null||p.concepts.includes(cid))ps.push(pk(q,p));return ps};
+let cur=null,book=null;
+const cmap={};
+const bookOf=cid=>(cmap[cid]||{}).b;
+const qsFor=(cid,bk)=>D.questions.filter(q=>(cid==null&&!bk||q.parts.some(p=>cid!=null?p.concepts.includes(cid):p.concepts.some(x=>bookOf(x)===bk)))&&(!filt.paper||q.paper===filt.paper)&&(!filt.from||q.year>=+filt.from)).sort((a,b)=>b.year-a.year||a.paper.localeCompare(b.paper)||a.number-b.number);
+const partsFor=(cid,bk)=>{let ps=[];for(const q of qsFor(cid,bk))for(const p of q.parts)if(cid!=null?p.concepts.includes(cid):(!bk||p.concepts.some(x=>bookOf(x)===bk)))ps.push(pk(q,p));return ps};
 const tally=keys=>{let g=0,m=0,r=0;for(const k of keys){const v=S.r[k];if(v===2)g++;else if(v===1)m++;else if(v===0)r++}return{g,m,r,n:keys.length}};
 const barHTML=t=>t.n?`<span class="bar"><i class="g" style="width:${t.g/t.n*100}%"></i><i class="m" style="width:${t.m/t.n*100}%"></i><i class="r" style="width:${t.r/t.n*100}%"></i></span>`:'';
+const filtersHTML=()=>{const years=[...new Set(D.questions.map(q=>q.year))].sort();return `<div class="filters"><label for="fp">卷別</label><select id="fp"><option value="">全部</option><option${filt.paper==='卷一'?' selected':''}>卷一</option><option${filt.paper==='卷二'?' selected':''}>卷二</option></select>
+  <label for="fy">年份由</label><select id="fy"><option value="">${years[0]}</option>${years.slice(1).map(y=>`<option${+filt.from===y?' selected':''}>${y}</option>`).join('')}</select></div>`};
+const bindCommon=(again,bk)=>{
+  document.getElementById('fp').onchange=e=>{filt.paper=e.target.value;again()};
+  document.getElementById('fy').onchange=e=>{filt.from=e.target.value;again()};
+  document.getElementById('rand').onclick=()=>{const q=[...qsFor(null,bk)].sort(()=>Math.random()-.5).slice(0,10);if(q.length)start({title:'隨機 10 題',cid:null,bk,qs:q})};
+  document.getElementById('redo').onclick=()=>{const q=qsFor(null,bk).filter(q=>q.parts.some(p=>S.r[pk(q,p)]===0||S.r[pk(q,p)]===1));if(q.length)start({title:'重做唔識嘅題',cid:null,bk,qs:q})};
+  window.scrollTo(0,0)};
+const foot=`<footer>歷屆試題、評卷參考及考試報告內容來自香港考試及評核局，只供校內學生練習。進度只儲喺呢部機。</footer>`;
 function home(){
-  const all=tally(partsFor(null));
-  const done=all.g+all.m+all.r;
-  const years=[...new Set(D.questions.map(q=>q.year))].sort();
-  const secHTML=D.sections.map(s=>{
-    const num=s.split(' ')[0];const [t,sub]=s.replace(/^\S+\s/,'').split('（');
-    const cs=D.concepts.filter(c=>c.sec.split(/[ (（]/)[0]===num||c.sec.startsWith(num));
-    const items=cs.map(c=>{const qn=qsFor(c.id).length;const t=tally(partsFor(c.id));const dn=t.g+t.m+t.r;
-      return qn?`<li><a href="#c${c.id}"><span class="cn">${esc(c.name)}</span><span class="cm">${qn} 題${dn?` · 做咗 ${dn}/${t.n}`:''}</span>${barHTML(t)}</a></li>`:''}).join('');
-    return `<section class="sec"><h2>${esc(num)} ${esc(t)}</h2>${sub?`<p class="sub">${esc(sub.replace(/）$/,''))}</p>`:''}<ul class="clist">${items||'<li class="empty">呢節未有概念點考過</li>'}</ul></section>`}).join('');
-  app.innerHTML=`<header class="top"><div class="wrap"><p class="kicker">健康管理與社會關懷 · 歷屆試題練習</p><h1>${esc(D.book)} ${esc(D.title)}</h1>
-  <p class="lede">揀一個概念點開始。每題先自己作答，再睇評卷參考同考試報告，然後評吓自己。</p>
+  book=null;
+  const all=tally(partsFor(null,null));const done=all.g+all.m+all.r;
+  const card=b=>{const n=qsFor(null,b.id).length;const t=tally(partsFor(null,b.id));const dn=t.g+t.m+t.r;
+    return `<a class="book" href="#b${b.id}"><span class="no">${esc(b.id)}</span><span class="nm">${esc(b.title)}</span><span class="cm">${n} 題${dn?` · 做咗 ${dn}/${t.n}`:''}</span>${barHTML(t)}</a>`};
+  const req=D.books.filter(b=>!/^15/.test(b.id)),ele=D.books.filter(b=>/^15/.test(b.id));
+  app.innerHTML=`<header class="top"><div class="wrap"><p class="kicker">健康管理與社會關懷</p><h1>HMSC 歷屆試題練習</h1>
+  <p class="lede">2012 至 2025 年歷屆試題，按主題冊同概念點分類。每題先自己作答，再睇評卷參考同考試報告，然後評吓自己。</p>
   <div class="tools"><button class="solid" id="rand">隨機 10 題</button><button id="redo">重做唔識嘅題（${all.r+all.m}）</button></div>
   <div class="sum"><div><b>${D.questions.length}</b>題歷屆試題</div><div><b>${D.concepts.length}</b>個概念點</div><div><b>${done}/${all.n}</b>分題做咗</div></div></div></header>
-  <div class="wrap"><div class="filters"><label for="fp">卷別</label><select id="fp"><option value="">全部</option><option>卷一</option><option>卷二</option></select>
-  <label for="fy">年份由</label><select id="fy"><option value="">2012</option>${years.slice(1).map(y=>`<option${+filt.from===y?' selected':''}>${y}</option>`).join('')}</select></div>
-  ${secHTML}<footer>歷屆試題、評卷參考及考試報告內容來自香港考試及評核局，只供校內學生練習。進度只儲喺呢部機。</footer></div>`;
-  document.getElementById('fp').value=filt.paper;
-  document.getElementById('fp').onchange=e=>{filt.paper=e.target.value;home()};
-  document.getElementById('fy').onchange=e=>{filt.from=e.target.value;home()};
-  document.getElementById('rand').onclick=()=>{const q=[...qsFor(null)].sort(()=>Math.random()-.5).slice(0,10);start({title:'隨機 10 題',cid:null,qs:q})};
-  document.getElementById('redo').onclick=()=>{const q=qsFor(null).filter(q=>q.parts.some(p=>S.r[pk(q,p)]===0||S.r[pk(q,p)]===1));if(!q.length)return;start({title:'重做唔識嘅題',cid:null,qs:q})};
-  window.scrollTo(0,0);
+  <div class="wrap">${filtersHTML()}<h2 class="grp">必修部分</h2><p>主題冊 1 至 14</p><div class="books">${req.map(card).join('')}</div>
+  <h2 class="grp">選修部分</h2><p>主題冊 15A 至 15E</p><div class="books">${ele.map(card).join('')}</div>${foot}</div>`;
+  bindCommon(home,null);
+}
+function bookPage(bk){
+  book=bk;const B=D.books.find(b=>b.id===bk);
+  const all=tally(partsFor(null,bk));const done=all.g+all.m+all.r;
+  const cs0=D.concepts.filter(c=>c.b===bk);
+  const secHTML=B.sections.map(s=>{
+    const num=s.split(/\s/)[0];const rest=s.replace(/^\S+\s*/,'');const i=rest.indexOf('（');const t=i>0?rest.slice(0,i):rest;const sub=i>0?rest.slice(i+1).replace(/）$/,''):'';
+    const cs=cs0.filter(c=>c._shown!==bk&&c.sec.startsWith(num)&&!/^[0-9]/.test(c.sec.slice(num.length)));
+    cs.forEach(c=>c._shown=bk);
+    return {num,t,sub,cs}});
+  const left=cs0.filter(c=>c._shown!==bk);
+  if(left.length)secHTML.push({num:'',t:'其他概念點',sub:'',cs:left});
+  const html=secHTML.map(({num,t,sub,cs})=>{
+    const items=cs.map(c=>{const qn=qsFor(c.id).length;const t2=tally(partsFor(c.id));const dn=t2.g+t2.m+t2.r;
+      return qn?`<li><a href="#c${c.id}"><span class="cn">${esc(c.name)}</span><span class="cm">${qn} 題${dn?` · 做咗 ${dn}/${t2.n}`:''}</span>${barHTML(t2)}</a></li>`:''}).join('');
+    return `<section class="sec"><h2>${esc(num)} ${esc(t)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}<ul class="clist">${items||'<li class="empty">按而家嘅篩選，呢節冇題目</li>'}</ul></section>`}).join('');
+  app.innerHTML=`<header class="top"><div class="wrap"><p class="kicker"><a href="#" style="color:inherit">← 全部主題冊</a></p><h1>主題冊 ${esc(B.id)} ${esc(B.title)}</h1>
+  <div class="tools"><button class="solid" id="rand">隨機 10 題</button><button id="redo">重做唔識嘅題（${all.r+all.m}）</button></div>
+  <div class="sum"><div><b>${qsFor(null,bk).length}</b>題歷屆試題</div><div><b>${cs0.length}</b>個概念點</div><div><b>${done}/${all.n}</b>分題做咗</div></div></div></header>
+  <div class="wrap">${filtersHTML()}${html}${foot}</div>`;
+  bindCommon(()=>bookPage(bk),bk);
 }
 function start(c){cur=Object.assign({i:0,open:{}},c);practice()}
 function practice(){
   const {qs,i,cid}=cur;const q=qs[i];
-  if(!q){location.hash='';return}
+  if(!q){location.hash=cur.bk?'b'+cur.bk:'';return}
   const c=cid!=null?D.concepts.find(x=>x.id===cid):null;
-  const cname=id=>{const x=D.concepts.find(y=>y.id===id);return x?x.name:null};
+  const cname=id=>{const x=cmap[id];return x?x.name:null};
   const parts=q.parts.map((p,j)=>{const k=pk(q,p);const rel=cid==null||p.concepts.includes(cid);const op=cur.open[k];const v=S.r[k];
     const chips=p.concepts.map(cname).filter(Boolean).map((n,ix)=>`<span class="chip${p.concepts[ix]===cid?' on':''}">${esc(n)}</span>`).join('');
     return `<div class="part${rel?'':' other'}"><div class="ph"><b>${p.label?'('+esc(p.label)+')':'題目'}</b><span class="mk">${p.marks!=null?esc(p.marks)+' 分':''}</span></div>
@@ -156,19 +186,20 @@ function practice(){
   ${q.report?`<p class="qrep">考試報告：${esc(q.report)}</p>`:''}
   ${q.stem?`<div class="paper">${wrapTables(md(q.stem))}</div>`:''}${figs}${parts}
   <div class="nav"><button id="prev" ${i===0?'disabled':''}>← 上一題</button><button id="next" class="solid" style="background:var(--navy);color:var(--bg);border-color:var(--navy)">${i===qs.length-1?'完成':'下一題 →'}</button></div></div>`;
-  document.getElementById('back').onclick=()=>{location.hash=''};
+  document.getElementById('back').onclick=()=>{location.hash=cur.bk?'b'+cur.bk:(cur.cid!=null?'b'+bookOf(cur.cid):'')};
   document.getElementById('prev').onclick=()=>{cur.i--;practice();window.scrollTo(0,0)};
-  document.getElementById('next').onclick=()=>{if(cur.i<qs.length-1){cur.i++;practice();window.scrollTo(0,0)}else location.hash=''};
+  document.getElementById('next').onclick=()=>{if(cur.i<qs.length-1){cur.i++;practice();window.scrollTo(0,0)}else location.hash=cur.bk?'b'+cur.bk:(cur.cid!=null?'b'+bookOf(cur.cid):'')};
   app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.d[t.dataset.k]=t.value;save()});
   app.querySelectorAll('.show').forEach(b=>b.onclick=()=>{const k=b.dataset.k;cur.open[k]=!cur.open[k];const y=window.scrollY;practice();window.scrollTo(0,y)});
   app.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{S.r[b.dataset.k]=+b.dataset.v;save();const y=window.scrollY;practice();window.scrollTo(0,y)});
 }
 function route(){
-  const h=location.hash.slice(1);const m=h.match(/^c(\d+)$/);
-  if(m){const cid=+m[1];const c=D.concepts.find(x=>x.id===cid);if(c){start({title:c.name,cid,qs:qsFor(cid)});window.scrollTo(0,0);return}}
+  const h=decodeURIComponent(location.hash.slice(1));let m;
+  if((m=h.match(/^c(\d+)$/))){const cid=+m[1];const c=cmap[cid];if(c){start({title:c.name,cid,qs:qsFor(cid)});window.scrollTo(0,0);return}}
+  if((m=h.match(/^b(\w+)$/))&&D.books.some(b=>b.id===m[1])){bookPage(m[1]);return}
   home();
 }
-fetch('data1.json').then(r=>r.json()).then(j=>{D=j;route();window.addEventListener('hashchange',route)}).catch(()=>{app.innerHTML='<div class="wrap" style="padding:40px 16px">載入題目失敗，請重新整理。</div>'});
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;for(const c of D.concepts)cmap[c.id]=c;route();window.addEventListener('hashchange',route)}).catch(()=>{app.innerHTML='<div class="wrap" style="padding:40px 16px">載入題目失敗，請重新整理。</div>'});
 }
 </script>
 </body>

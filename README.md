@@ -8,7 +8,7 @@ DSE 健康管理與社會關懷（HMSC）一站式教學網站：按主題做歷
 
 | 資料夾 | 內容 |
 |---|---|
-| `site/` | 練習網站（`index.html` + `data1.json`）。需經本地伺服器開，例如 `python3 -m http.server`，再開 `site/index.html` |
+| `site/` | 歷屆試題練習網站：`index.html`、`data.json`（由 `bank/bank_all.json` 同 `concepts/concepts_v3.json` 生成）、`figures/`（原卷圖表）、`marked.min.js`。本地預覽：喺 repo 根目錄行 `python3 -m http.server`，再開 `http://localhost:8000/site/` |
 | `bank/` | 題庫：每年一個 `<年份>.json`、合併版 `bank_all.json`、概念索引 `_concept_index.json`，`figures/` 係題目附圖 |
 | `concepts/` | 概念點清單（草稿 v1–v3）、`concepts_v3.json`、各主題冊概念點，`v3-batches/` 係分批處理嘅中間檔 |
 | `teaching/` | 教學頁範本同主題冊 1 樣本（`diag.css`、`diag.js`、`teaching-page-template.html`） |
