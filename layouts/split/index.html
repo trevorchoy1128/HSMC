@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMSC 左右分屏改良版</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#dedad3;--acc:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--card:#222326;--ink:#ececee;--mute:#9a9aa0;--line:#38393d;--acc:#7aa7ff}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Noto Sans HK",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:17px;margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-width:44px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+#pitch{flex:1;min-width:220px;font-size:15px}
+#pitch b{color:var(--acc)}
+.sz button{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;cursor:pointer}
+.sz button:first-child{border-radius:8px 0 0 8px}.sz button:last-child{border-radius:0 8px 8px 0}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+a.open{font-size:14px;color:var(--acc)}
+main{flex:1;display:flex;justify-content:center;overflow:auto;padding:12px}
+iframe{border:1px solid var(--line);background:var(--card);width:100%;height:100%;border-radius:6px}
+main.phone iframe{width:390px;max-width:100%;height:min(844px,100%);border-radius:28px;border-width:8px;border-color:#333}
+</style></head><body>
+<header>
+<h1>左右分屏改良版：4 個方向（揀一個，或者話我知想混合邊幾樣）</h1>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="bar"><div id="pitch"></div>
+<div class="sz"><button id="bd" aria-pressed="true">電腦</button><button id="bp" aria-pressed="false">手機</button></div>
+<a class="open" id="open" target="_blank">新分頁打開（建議全螢幕睇）</a> <a class="open" href="../">返 10 個樣板</a></div>
+</header>
+<main id="m"><iframe id="f" title="版面預覽"></iframe></main>
+<script>
+const L=[
+["精簡分屏","右邊一次淨係一分題，答題格填滿畫面；睇答案即刻喺下面／旁邊對照評卷參考。"],
+["三欄對照","撳睇答案即開第三欄：資料｜你的答案｜評卷參考，每一分喺邊一眼睇晒。"],
+["考試＋檢討","先當真考試咁一口氣答晒（答題格按分數大小），交卷後逐分題對住評卷參考自己俾分。"],
+["自訂工作區","資料分頁（資料／圖／表）一頁睇晒，一撳轉大細比例，收埋資料都可以釘住個圖對住作答。"]];
+const tabs=document.getElementById('tabs'),f=document.getElementById('f'),p=document.getElementById('pitch'),o=document.getElementById('open'),m=document.getElementById('m');
+let cur=0;
+function show(i){cur=i;const n=String(i+1).padStart(2,'0');f.src='s'+(i+1)+'.html';o.href='s'+(i+1)+'.html';
+p.innerHTML='<b>'+(i+1)+'. '+L[i][0]+'</b>：'+L[i][1];
+[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));history.replaceState(null,'','#'+(i+1))}
+L.forEach((l,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=(i+1)+' '+l[0];b.onclick=()=>show(i);tabs.appendChild(b)});
+function sz(ph){m.classList.toggle('phone',ph);bd.setAttribute('aria-pressed',!ph);bp.setAttribute('aria-pressed',ph)}
+bd.onclick=()=>sz(false);bp.onclick=()=>sz(true);
+const h=parseInt(location.hash.slice(1));show(h>=1&&h<=4?h-1:0);
+if(innerWidth<700)sz(false);
+</script></body></html>
