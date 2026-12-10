@@ -13,7 +13,8 @@ manifest = {b['id']: {'book': b['id'], 'title': b['title'], 'n': 0} for b in dat
 for src in sorted((R/'mc').glob('*.json')):
     book = src.stem
     qs = json.loads(src.read_text('utf-8'))
-    teach = json.loads((R/f'app/teach/{book}.json').read_text('utf-8'))['concepts']
+    tp = R/f'app/teach/{book}.json'
+    teach = json.loads(tp.read_text('utf-8'))['concepts'] if tp.exists() else {}
     cons = {}
     for c in data['concepts']:
         if c['b'] != book: continue
@@ -25,7 +26,12 @@ for src in sorted((R/'mc').glob('*.json')):
         if q.get('src_q'): q['src_q'] = q['src_q'].replace('()', '').strip()
         assert q['options'][q['answer']] == q['item'], q['id']
         assert q['cid'] in cons, q['id']
-    out = {'book': book, 'title': next(b['title'] for b in data['books'] if b['id'] == book),
+    bk = next(b for b in data['books'] if b['id'] == book)
+    secs = {}
+    for t in bk.get('sections', []):
+        m = re.match(r'^(\d+[A-E]?\.\d+)\s*(.*)$', t)
+        if m: secs[m.group(1)] = short(m.group(2)) or m.group(2)
+    out = {'book': book, 'title': bk['title'], 'secs': secs,
            'concepts': cons,
            'questions': [{k: q.get(k) for k in ('id','cid','item','kind','src_q','stem','q','options','answer','why','why_src','trap')} for q in qs]}
     (R/f'app/mc/{book}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',',':')), 'utf-8')
