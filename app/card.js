@@ -29,15 +29,15 @@ const det=(items,sel)=>`<div class="ixd" aria-live="polite">${items.map((x,i)=>`
 const play=lab=>`<button type="button" class="ixplay" data-play>▶ ${lab}</button>`;
 const card=(it,i)=>`<div class="dc anim${ghost(it)?' ghost':''}" data-i="${i}" style="--d:${i}" tabindex="0"><b>${nm(it)}${gtag(it)}</b>${it.point?`<p>${e(it.point)}</p>`:''}</div>`;
 const R={
-pyr:c=>{const it=c.items,n=it.length,W=520,H=330,G=6,h=(H-G*(n-1))/n,top=.22,dx=0,dy=0;
+pyr:c=>{const it=c.items,n=it.length,W=520,H=360,G=6,top=0,dx=0,dy=0,wt=i=>i===0?1.8:1,tw=Array.from({length:n},(_,i)=>wt(i)).reduce((a,b)=>a+b,0),hh=i=>(H-G*(n-1))*wt(i)/tw,yAt=i=>{let y=0;for(let j=0;j<i;j++)y+=hh(j)+G;return y};
  const wAt=y=>W*(top+(1-top)*y/H),x0=y=>(W-wAt(y))/2;
  const PC=['color-mix(in srgb,var(--acc) 38%,var(--paper))','color-mix(in srgb,var(--acc) 58%,var(--paper))','color-mix(in srgb,var(--acc) 82%,var(--paper))','var(--acc)','color-mix(in srgb,var(--acc) 72%,#071233)'];
  const uid='p'+c.id;const defs=`<linearGradient id="${uid}sh" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>`;
- const tiers=it.map((x,k)=>{const i=n-1-k,y0=i*(h+G)+3,y1=y0+h-6,a=x0(y0),b=x0(y1),col=PC[Math.round(i*(PC.length-1)/Math.max(1,n-1))],t=i<2?'var(--ink)':'#fff';
+ const tiers=it.map((x,k)=>{const i=n-1-k,y0=yAt(i)+(i?3:0),y1=yAt(i)+hh(i)-3,a=x0(y0),b=x0(y1),col=PC[Math.round(i*(PC.length-1)/Math.max(1,n-1))],t=i<2?'var(--ink)':'#fff';
   return `<g class="tier anim" data-i="${k}" style="--d:${k}" tabindex="0" role="button" aria-label="${e(x.name)}">
   <polygon class="face" points="${a},${y0} ${W-a},${y0} ${W-b},${y1} ${b},${y1}" style="fill:${col};stroke:${col}"/>
   <polygon class="edge" points="${a},${y0} ${W-a},${y0} ${W-b},${y1} ${b},${y1}"/>
-  <text x="${W/2}" y="${(y0+y1)/2}" style="fill:${t}">${e(x.name)}</text></g>`}).join('');
+  <text x="${W/2}" y="${i===0?y0+(y1-y0)*.68:(y0+y1)/2}" style="fill:${t}${i===0?';font-size:16px':''}">${e(x.name)}</text></g>`}).join('');
  return `<div class="ix" data-n="${n}"><svg class="pysvg" viewBox="-10 -14 ${W+20} ${H+40}"><defs>${defs}</defs><ellipse cx="${W/2}" cy="${H+12}" rx="${W*.44}" ry="9" class="gsh"/>${tiers}</svg>
  <div class="ixbar"><span class="ixhint">撳任何一層睇說明</span>${play('逐層播放')}</div>${det(it,0)}<p class="dnote">由下而上：基本需求必先獲得滿足，才會引發更高層次的需求</p></div>`},
 steps:c=>{let k=0;const it=c.items;return `<div class="ix"><ol class="stp">${it.map((x,i)=>{const g=ghost(x);if(!g)k++;return `<li class="anim${g?' ghost':''}" data-i="${i}" style="--d:${i}" tabindex="0"><span class="sn">${g?'':k}</span><div><b>${nm(x)}</b>${gtag(x)}${x.point?`<p>${e(x.point)}</p>`:''}</div></li>`}).join('')}</ol>
