@@ -147,8 +147,8 @@ body.side-closed .side{display:none}
 }
 .cpage{animation:lp-in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes lp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.lswitch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 8px 24px -8px rgb(0 0 0/.25);font-size:13px;color:var(--mute)}
-.lswitch a{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
+.lswitch{white-space:nowrap;max-width:calc(100vw - 16px);position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 8px 24px -8px rgb(0 0 0/.25);font-size:13px;color:var(--mute)}
+.lswitch a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
 .lswitch a[aria-current=page]{background:var(--acc);color:var(--on-c)}
 @media (prefers-reduced-motion:reduce){.cpage{animation:none}}
 
