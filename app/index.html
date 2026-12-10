@@ -134,6 +134,29 @@ body.side-closed .side{display:none}
   .pn .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
+/* ---- 概念頁：重點卡／歷屆試題 分頁 ---- */
+@media (min-width:1100px){
+  body.r-concept{height:auto;overflow:visible;display:block}
+  body.r-concept .shell{min-height:calc(100dvh - var(--top-h))}
+  body.r-concept #main{overflow:visible}
+  body.r-concept .side{position:sticky;top:var(--top-h);height:calc(100dvh - var(--top-h))}
+  body.r-concept .cpage{height:auto;display:block}
+  body.r-concept .cardpane,body.r-concept .listpane{overflow:visible;border-right:0}
+  .jump{display:inline-flex}
+}
+.cpage{animation:lp-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes lp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cpage{animation:none}}
+
+.cpage{max-width:none;margin:0;padding:0 clamp(12px,2vw,24px) 90px}
+.cpage .cardin{max-width:none}
+.ctabs{position:sticky;top:var(--top-h);z-index:4;display:flex;gap:6px;padding:12px 0 10px;background:var(--bg)}
+.ctabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;color:var(--mute)}
+.ctabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ctabs button span{font-weight:400;margin-left:6px;opacity:.8}
+.cpage .cardpane{border:1px solid var(--line);border-radius:16px;margin-top:4px}
+.cpage .listpane{padding:4px 0 0}
+.cpage .jump{display:none!important}
 </style>
 </head>
 <body class="r-home">
@@ -341,6 +364,17 @@ body.side-closed .side{display:none}
 
   fetch('data.json').then(r => r.json()).then(d => { D = d; index(); route(); })
     .catch(e => { console.error(e); main.innerHTML = '<p class="empty">載入失敗，請重新整理。</p>'; });
+}
+
+{
+function lay(cp){const card=cp.querySelector('.cardpane'),list=cp.querySelector('.listpane');if(!card||!list)return;
+ const n=(list.querySelectorAll('.entry')||[]).length;const t=document.createElement('div');t.className='ctabs';t.setAttribute('role','tablist');
+ t.innerHTML=`<button role="tab" aria-selected="true" data-t="card">重點卡</button><button role="tab" aria-selected="false" data-t="list">歷屆試題<span>${n} 條分題</span></button>`;
+ cp.prepend(t);const show=k=>{card.hidden=k!=='card';list.hidden=k!=='list';t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));scrollTo({top:0})};
+ t.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+ show(document.querySelector('.entry.flash')?'list':'card');}
+
+const m=document.getElementById('main');new MutationObserver(()=>{const cp=m.querySelector('.cpage:not([data-lay])');if(cp){cp.dataset.lay=1;setTimeout(()=>lay(cp),0)}}).observe(m,{childList:true});
 }
 </script>
 </body>
