@@ -191,7 +191,7 @@ h1{margin:0;font-size:clamp(24px,2.4vw,32px)}
         <section class="card panel cons" aria-labelledby="h-cons">
           <h2 id="h-cons">揀概念 <small>${esc('主題冊 '+d.book+' '+d.title)}</small></h2>
           <div class="selbar"><button class="btn" type="button" data-all="1">全選</button><button class="btn" type="button" data-all="0">全部取消</button><button class="btn" type="button" data-all="weak">揀我答得差嘅</button></div>
-          <div class="secs">${Object.entries(groups).map(([k,list]) => `<div class="sec"><h3>${esc(k)} ${esc(SEC[k]||'')}</h3>${list.map(([id,c]) => {
+          <div class="secs">${Object.entries(groups).map(([k,list]) => `<div class="sec"><h3>${esc(k)} ${esc((d.secs||{})[k]||SEC[k]||'')}</h3>${list.map(([id,c]) => {
             const qs = qsOf(id), a = accOf(qs.map(q => q.id)), pct = a.n ? Math.round(a.ok/a.n*100) : null;
             return `<label class="ck"><input type="checkbox" value="${id}" ${sel.has(id)?'checked':''}><span class="nm">${esc(c.name)}</span><span class="ct">${qs.length} 題${pct==null?'':` · <span class="acc ${pct>=80?'good':pct>=50?'mid':'low'}">啱 ${pct}%</span>`}</span></label>`; }).join('')}</div>`).join('')}</div>
         </section>
