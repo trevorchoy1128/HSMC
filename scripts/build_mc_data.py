@@ -19,10 +19,25 @@ for src in sorted((R/'mc').glob('*.json')):
     for c in data['concepts']:
         if c['b'] != book: continue
         items = {}
-        for k, it in enumerate((teach.get(str(c['id'])) or {}).get('items', [])):
-            items[it['name']] = {'ci': (k // 3 if c['id'] in kohl else k) % 6, 'ico': icons.get(f"{c['id']}|{it['name']}", '')}
+        tc = teach.get(str(c['id'])) or {}
+        dg = tc.get('diag') if isinstance(tc.get('diag'), dict) else {}
+        k = 0   # same rule as card.js diag(): colour = position among non-ghost items of diag.items or items
+        for it in (dg.get('items') or tc.get('items') or []):
+            if it.get('paper_only') is False: continue
+            ci = (k // 3 if c['id'] in kohl and not dg else k) % 6
+            items[it['name']] = {'ci': ci, 'ico': it.get('icon') or icons.get(f"{c['id']}|{it['name']}", '')}
+            k += 1
         cons[c['id']] = {'name': short(c['name']), 'full': c['name'], 'sec': c['sec'], 'items': items}
+    def link(cid, name):
+        its = cons[cid]['items']
+        if name in its: return name
+        n = re.sub(r'[（(].*?[)）]|《|》', '', name)
+        hit = [t for t in its if n and (n in t or re.sub(r'[（(].*?[)）]', '', t) in n)]
+        return hit[0] if len(hit) == 1 else None
     for q in qs:
+        for o in q['options']:
+            t = link(q['cid'], o)
+            if t and t != o: cons[q['cid']]['items'].setdefault(o, cons[q['cid']]['items'][t])
         if q.get('src_q'): q['src_q'] = q['src_q'].replace('()', '').strip()
         assert q['options'][q['answer']] == q['item'], q['id']
         assert q['cid'] in cons, q['id']
