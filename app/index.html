@@ -127,7 +127,9 @@ body.side-closed .side{display:none}
   .clist a{grid-template-columns:minmax(0,1fr) 4.6em}
   .clist .years{display:none}
 }
+@media (max-width:720px){.crumbs{display:none}.top .navtabs{margin-right:auto}}
 @media (max-width:560px){
+  .brand{display:none}
   .crumbs .hide-s{display:none}
   .ef{flex-direction:column;align-items:stretch}
   .ef .btn{width:100%}
@@ -163,6 +165,7 @@ body.side-closed .side{display:none}
 <header class="top">
   <button class="ib" id="navbtn" type="button" aria-label="目錄" aria-controls="side" aria-expanded="true" title="收起／打開目錄">☰</button>
   <a class="brand" href="#">HMSC</a>
+  <span id="navtabs"></span>
   <nav class="crumbs" id="crumbs" aria-label="位置"></nav>
   <button class="ib" id="theme" type="button" aria-label="切換深淺色" title="切換深淺色">◐</button>
 </header>
@@ -171,6 +174,7 @@ body.side-closed .side{display:none}
   <main id="main" tabindex="-1"><p class="empty">載入中…</p></main>
 </div>
 <div class="scrim" id="scrim" hidden></div>
+<script src="notebook.js"></script>
 <script src="card.js"></script>
 <script src="marked.min.js"></script>
 <script>
@@ -183,6 +187,7 @@ body.side-closed .side{display:none}
   const YEARS = Array.from({length:14}, (_,i) => 2012+i);
   const LS = 'hmsc-app-v1';
   const main = $('#main'), side = $('#side'), body = document.body;
+  $('#navtabs').outerHTML = HMBook.navHTML('cards');
   let D, C = {}, Q = {}, B = {}, SECS = {}, ORDER = [], S = {};
 
   const conceptHref = id => '#c'+id;
@@ -286,7 +291,7 @@ body.side-closed .side{display:none}
       ${ctx ? `<p class="ctx clamp">${esc(ctx)}</p>` : ''}
       <div class="ptext clamp">${md(p.text)}</div>
       <button class="more" type="button" hidden aria-expanded="false">展開全文</button>
-      <div class="ef"><div class="chips">${chips}</div><a class="btn primary" href="${esc(practiceHref(q.id,p.label,cid))}" aria-label="做全條：${esc(q.year+' '+q.paper+' 第 '+q.number+' 題')}，由 ${esc(plabel(q,p))} 開始">做全條 →</a></div></li>`;
+      <div class="ef"><div class="chips">${chips}</div>${HMBook.btn('pp:'+q.id+'|'+i, null, {compact:true})}<a class="btn primary" href="${esc(practiceHref(q.id,p.label,cid))}" aria-label="做全條：${esc(q.year+' '+q.paper+' 第 '+q.number+' 題')}，由 ${esc(plabel(q,p))} 開始">做全條 →</a></div></li>`;
   }
   function renderConcept(id){
     const c = C[id], b = B[c.b];
@@ -308,6 +313,7 @@ body.side-closed .side{display:none}
           ${yearStrip(ys,'',true)}<div class="ylab" aria-hidden="true"><span>2012</span><span>2025</span></div></header>
         ${xs.length ? `<ol class="entries">${xs.map(x => entryHTML(x,id)).join('')}</ol>` : '<p class="card empty">呢個概念暫時未有歷屆試題考過。</p>'}
       </aside></div>`;
+    if (MCB.has(c.b)) main.querySelector('.pn')?.insertAdjacentHTML('afterbegin', `<a class="btn mcgo" href="mc.html?c=${id}">${HMBook.ico('mc')}MC 操練呢個概念</a>`);
     const el = $('#cardbody');
     const h = {esc, conceptHref, practiceHref, data:D};
     try { if (window.HMCard && HMCard.has(id)) HMCard.render(el, id, h); else fallbackCard(el, c); }
@@ -362,6 +368,8 @@ body.side-closed .side{display:none}
     r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('hmsc-theme', r.dataset.theme); } catch(e){}
   };
 
+  let MCB = new Set();
+  fetch('mc/index.json').then(r => r.json()).then(x => { MCB = new Set(x.filter(b => b.n).map(b => b.book)); if (body.classList.contains('r-concept')) route(); }).catch(() => {});
   fetch('data.json').then(r => r.json()).then(d => { D = d; index(); route(); })
     .catch(e => { console.error(e); main.innerHTML = '<p class="empty">載入失敗，請重新整理。</p>'; });
 }

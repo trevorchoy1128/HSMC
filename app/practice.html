@@ -146,6 +146,7 @@ textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--a
   .hint{display:none}
   body:not(.nostem) .peek{display:inline-flex}
   .acts .btn{padding:0 11px}
+  .bk-p .bk-t{display:none}
   kbd{display:none}
   .rate{padding:4px 8px}.rate .hm-score small{display:none}
   .pchip{padding:0 8px 0 6px;gap:4px}
@@ -178,7 +179,7 @@ textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--a
   </section>
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-label="放大圖表"><img alt=""></div>
-<script src="marked.min.js"></script><script src="marks.js"></script>
+<script src="marked.min.js"></script><script src="marks.js"></script><script src="notebook.js"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -288,6 +289,7 @@ textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--a
         <button class="btn peek" type="button" data-act="peek">睇資料</button>
         <button class="btn" type="button" data-act="prev" ${i===0?'disabled':''} aria-label="上一分題">‹ 上</button>
         ${nextBtn}
+        ${window.HMBook ? HMBook.btn('pp:'+q.id+'|'+i, null, {compact:true, cls:'bk-p'}) : ''}
         <span class="hint">←/→ 轉分題 · Ctrl+Enter 睇答案 · 撳評卷參考嘅紅色分數自己俾分</span>
       </footer>`;
     if (s.open) wireScorer(p,s);

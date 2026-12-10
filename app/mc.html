@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC 操練｜HMSC</title>
+<script>try{var t=localStorage.getItem('hmsc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* mc.html — MC 操練 (情境認概念).  Setup → one question per screen → result.
+   ≥1000px: question | feedback side by side.  <1000px: feedback under the options. */
+.top{position:sticky;top:0;z-index:6}
+.top .grow{flex:1}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,2.4vw,32px) clamp(12px,2.6vw,36px) 64px}
+h1{margin:0;font-size:clamp(24px,2.4vw,32px)}
+.lead{margin:4px 0 0;color:var(--mute);max-width:46em}
+.note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--acc-soft);color:var(--ink);font-size:14px;line-height:1.55;max-width:60em}
+.note b{color:var(--acc)}
+
+/* setup */
+.setup{display:grid;gap:16px;margin-top:20px;grid-template-columns:minmax(0,1fr)}
+.panel{padding:14px 16px 16px}
+.panel h2{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.panel h2 small{font:400 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mute)}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.bkb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:52px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:left}
+.bkb b{font:700 14px/1.2 var(--serif);white-space:nowrap}
+.bkb small{font-size:12px;color:var(--mute);white-space:nowrap}
+.bkb[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.bkb[aria-pressed=true] b{color:var(--acc)}
+.bkb:disabled{opacity:.45;cursor:default}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:4px 20px}
+.sec h3{margin:10px 2px 4px;font:700 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mute)}
+.ck{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.ck .nm{flex:1;line-height:1.35}
+.ck .ct{font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ck .acc{display:inline-block;min-width:3.6em;text-align:right}
+.ck .acc.good{color:var(--ok)}.ck .acc.mid{color:var(--part)}.ck .acc.low{color:var(--no)}
+.selbar{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 4px}
+.selbar .btn{min-height:40px;font-size:14px;padding:0 12px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;min-width:64px;padding:0 14px;border:0;background:var(--paper);font-size:15px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.opt{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.go{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.go .btn.primary{min-height:52px;padding:0 26px;font-size:17px}
+.go .muted{font-size:14px}
+
+/* quiz */
+.qwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar i.ok{background:var(--ok)}.bar i.no{background:var(--no)}
+.prog .pos{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog .btn{min-height:40px;font-size:14px}
+.qcard{padding:clamp(16px,2vw,26px)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:700;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.tag.adapt{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--acc-soft)}
+.stem{margin:0;font:500 clamp(18px,1.55vw,21px)/1.75 var(--serif)}
+.ask{margin:12px 0 0;font-size:clamp(16px,1.3vw,18px);font-weight:700;line-height:1.6}
+.choices{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.choice{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);text-align:left;font-size:17px;line-height:1.4}
+.choice .lt{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--mute)}
+.choice .tx{flex:1}
+.choice .mk{flex:none;font-weight:700;font-size:14px}
+@media (hover:hover){.choices:not(.done) .choice:hover{border-color:var(--acc);background:var(--acc-soft)}.choices:not(.done) .choice:hover .lt{border-color:var(--acc);color:var(--acc)}}
+.choices.done .choice{cursor:default}
+.choice.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.choice.right .lt{background:var(--ok);border-color:var(--ok);color:var(--on-c)}
+.choice.right .mk{color:var(--ok)}
+.choice.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 9%,var(--paper))}
+.choice.wrong .lt{background:var(--no);border-color:var(--no);color:var(--on-c)}
+.choice.wrong .mk{color:var(--no)}
+.choices.done .choice:not(.right):not(.wrong){opacity:.6}
+.kh{margin:10px 2px 0;font-size:12.5px;color:var(--mute)}
+
+.fb{padding:clamp(16px,2vw,24px)}
+.fb.wait{background:none;border:1.5px dashed var(--line);color:var(--mute);display:grid;place-items:center;text-align:center;min-height:160px;font-size:15px}
+.verdict{margin:0;font:700 22px/1.3 var(--serif);display:flex;align-items:center;gap:10px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.verdict .vi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--on-c);font:700 18px/1 "Noto Sans TC",sans-serif;flex:none}
+.verdict.ok .vi{background:var(--ok)}.verdict.no .vi{background:var(--no)}
+.ansl{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.item{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--c,var(--acc));color:var(--co,var(--on-c));font-weight:700;font-size:17px}
+.item svg{width:24px;height:24px;flex:none}
+.item.plain{padding-left:14px}
+.why{margin:14px 0 0;padding:12px 14px;background:var(--ans);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:16px;line-height:1.7}
+.why .src{display:block;margin-top:4px;font-size:12.5px;color:var(--mute)}
+.trap{margin:10px 0 0;font-size:15px;line-height:1.65;color:var(--ink)}
+.trap b{color:var(--mute);font-size:13px;letter-spacing:.04em;margin-right:4px}
+.cleared{margin:10px 0 0;font-size:14px;color:var(--ok)}
+.fbacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.fbacts .nx{margin-left:auto;min-height:48px;padding:0 22px;font-size:16px}
+.fbacts .lnk{max-width:100%;overflow:hidden}
+.fbacts .lnk span{overflow:hidden;text-overflow:ellipsis}
+
+/* result */
+.res{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+.big{font:700 clamp(44px,6vw,64px)/1 var(--serif);margin:6px 0 2px}
+.big small{font-size:.45em;color:var(--mute);margin-left:6px}
+.rows{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 120px 4em;gap:12px;align-items:center;min-height:40px}
+.rows a{color:var(--ink);text-decoration:none}
+.rows .mbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rows .mbar i{display:block;height:100%;background:var(--ok)}
+.rows .n{text-align:right;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.wl li{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.wl p{margin:0;font-size:15px;line-height:1.6}
+.wl .a{margin-top:4px;font-size:14px;color:var(--mute)}
+.wl .a b{color:var(--ok)}
+.empty{padding:24px;color:var(--mute)}
+
+@media (min-width:1000px){
+  .setup{grid-template-columns:minmax(0,1fr) 340px}
+  .setup .cons{grid-row:1/span 4}
+  .setup .go{position:sticky;top:calc(var(--top-h) + 12px);bottom:auto;align-self:start;background:none;padding:0;flex-direction:column;align-items:stretch}
+  .setup .go .muted{text-align:center}
+  .qwrap{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}
+  .fb{position:sticky;top:calc(var(--top-h) + 16px)}
+  .res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .brand{display:none}
+  .choice{font-size:16px;min-height:52px}
+  .fbacts .nx{width:100%;margin-left:0}
+  .rows li{grid-template-columns:minmax(0,1fr) 4em}
+  .rows .mbar{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">HMSC</a>
+  <span id="nav"></span>
+  <span class="grow"></span>
+  <button class="ib" id="theme" type="button" aria-label="切換深淺色" title="切換深淺色">◐</button>
+</header>
+<main class="wrap" id="main" tabindex="-1"><p class="empty">載入中…</p></main>
+<script src="notebook.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const main = $('#main');
+  const LSS = 'hmsc-mc-v1', LSP = 'hmsc-mc-prefs', SSR = 'hmsc-mc-run';
+  const U = new URLSearchParams(location.search);
+  const LET = 'ABCD';
+  let M = [], BOOK = {}, cur = null, ST = {}, P = {}, R = null;
+  const ld = (k,d) => { try { return JSON.parse(localStorage.getItem(k)||'null') ?? d; } catch(e) { return d; } };
+  const sv = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const saveRun = () => { try { R ? sessionStorage.setItem(SSR, JSON.stringify(R)) : sessionStorage.removeItem(SSR); } catch(e){} };
+  ST = ld(LSS, {}); P = ld(LSP, {});
+  $('#nav').outerHTML = HMBook.navHTML('mc');
+
+  const Q = id => cur && cur.byId[id];
+  const svg = p => p ? `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>` : '';
+  const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const secKey = s => (String(s).match(/^\d+[A-E]?\.\d+/)||[s])[0];
+  const SEC = {'1.1':'生理成長和發展','1.2':'人的需要','1.3':'個人成長理論','1.4':'自我概念和人際關係','1.5':'影響自我概念和人際關係的因素','1.6':'影響個人發展的生活事件','1.7':'對生活事件的不同反應'};
+
+  async function loadBook(b){
+    if (BOOK[b]) return BOOK[b];
+    const d = await fetch('mc/'+b+'.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    d.byId = {}; d.questions.forEach(q => d.byId[q.id] = q);
+    return BOOK[b] = d;
+  }
+  const accOf = ids => { let n = 0, ok = 0, seen = 0; ids.forEach(id => { const s = ST[id]; if (s) { seen++; n += s.n; ok += s.ok; } }); return {n, ok, seen}; };
+
+  /* ---------- setup ---------- */
+  function renderSetup(){
+    document.title = 'MC 操練｜HMSC';
+    const d = cur, cs = d.concepts;
+    const sel = new Set((P.sel && P.book===d.book ? P.sel : Object.keys(cs)).map(String));
+    const qsOf = cid => d.questions.filter(q => String(q.cid)===String(cid));
+    const groups = {};
+    Object.entries(cs).forEach(([id,c]) => (groups[secKey(c.sec)] ??= []).push([id,c]));
+    const n0 = P.n ?? 20;
+    main.innerHTML = `<h1>MC 操練</h1>
+      <p class="lead">讀一段情境，揀出佢反映緊邊個概念、階段或類型。答完即刻睇解釋，答錯嘅題目會自動放入錯題簿。</p>
+      <p class="note"><span aria-hidden="true">ⓘ</span><span>呢度係<b>練習題</b>，唔係歷屆試題原題：按歷屆試題嘅情境寫法編寫，答案同解釋只用評卷參考嘅字眼。標住「歷屆試題改編」嘅題目改編自該年試題。</span></p>
+      <div class="setup">
+        <section class="card panel cons" aria-labelledby="h-cons">
+          <h2 id="h-cons">揀概念 <small>${esc('主題冊 '+d.book+' '+d.title)}</small></h2>
+          <div class="selbar"><button class="btn" type="button" data-all="1">全選</button><button class="btn" type="button" data-all="0">全部取消</button><button class="btn" type="button" data-all="weak">揀我答得差嘅</button></div>
+          <div class="secs">${Object.entries(groups).map(([k,list]) => `<div class="sec"><h3>${esc(k)} ${esc(SEC[k]||'')}</h3>${list.map(([id,c]) => {
+            const qs = qsOf(id), a = accOf(qs.map(q => q.id)), pct = a.n ? Math.round(a.ok/a.n*100) : null;
+            return `<label class="ck"><input type="checkbox" value="${id}" ${sel.has(id)?'checked':''}><span class="nm">${esc(c.name)}</span><span class="ct">${qs.length} 題${pct==null?'':` · <span class="acc ${pct>=80?'good':pct>=50?'mid':'low'}">啱 ${pct}%</span>`}</span></label>`; }).join('')}</div>`).join('')}</div>
+        </section>
+        <section class="card panel" aria-labelledby="h-bk">
+          <h2 id="h-bk">主題冊</h2>
+          <div class="bks" role="group" aria-label="主題冊">${IDX.filter(b => b.n).map(b => `<button type="button" class="bkb" data-book="${esc(b.book)}" aria-pressed="${b.book===d.book}" ${b.n?'':'disabled'} title="${esc(b.title)}"><b>主題冊 ${esc(b.book)}</b><small>${b.n} 題</small></button>`).join('')}</div>
+          ${IDX.some(b => !b.n) ? `<p class="muted small" style="margin:10px 0 0">其他主題冊嘅 MC 即將加入。</p>` : ''}
+        </section>
+        <section class="card panel" aria-labelledby="h-n">
+          <h2 id="h-n">題數</h2>
+          <div class="seg" role="group" aria-label="題數">${[10,20,0].map(n => `<button type="button" data-n="${n}" aria-pressed="${n===n0}">${n||'全部'}</button>`).join('')}</div>
+          <div class="opts" style="margin-top:12px"><label class="opt"><input type="checkbox" id="fresh" ${P.fresh!==false?'checked':''}>先出未做過同答錯過嘅題目</label></div>
+        </section>
+      <div class="go"><button class="btn primary" type="button" id="start">開始操練</button><span class="muted" id="cnt"></span></div>
+      </div>`;
+    const upd = () => {
+      const ids = [...main.querySelectorAll('.ck input:checked')].map(i => i.value);
+      const pool = d.questions.filter(q => ids.includes(String(q.cid))).length;
+      const n = +main.querySelector('.seg [aria-pressed=true]').dataset.n;
+      const take = n ? Math.min(n, pool) : pool;
+      $('#start').disabled = !take; $('#start').textContent = take ? `開始操練（${take} 題）` : '開始操練';
+      $('#cnt').textContent = pool ? `已揀 ${ids.length} 個概念，共 ${pool} 題` : '最少揀一個概念';
+      P = {...P, book:d.book, sel:ids, n, fresh:$('#fresh').checked}; sv(LSP, P);
+    };
+    main.onchange = upd;
+    main.onclick = e => {
+      const a = e.target.closest('[data-all]');
+      if (a) { main.querySelectorAll('.ck input').forEach(i => { if (a.dataset.all==='weak') { const s = accOf(qsOf(i.value).map(q => q.id)); i.checked = !s.n || s.ok/s.n < .8; } else i.checked = a.dataset.all==='1'; }); upd(); return; }
+      const nb = e.target.closest('[data-n]');
+      if (nb) { main.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', b===nb)); upd(); return; }
+      const bb = e.target.closest('[data-book]');
+      if (bb && !bb.disabled) { loadBook(bb.dataset.book).then(x => { cur = x; renderSetup(); }); return; }
+      if (e.target.closest('#start')) {
+        const ids = new Set([...main.querySelectorAll('.ck input:checked')].map(i => i.value));
+        let pool = shuffle(d.questions.filter(q => ids.has(String(q.cid))));
+        if (P.fresh) { const rank = q => { const s = ST[q.id]; return !s ? 0 : !s.last ? 1 : 2; }; pool.sort((a,b) => rank(a)-rank(b)); }
+        const n = P.n || pool.length;
+        start(pool.slice(0, n).map(q => q.id), 'set');
+      }
+    };
+    upd();
+  }
+
+  /* ---------- quiz ---------- */
+  function start(ids, mode){
+    R = {book:cur.book, ids:shuffle(ids), i:0, res:{}, ord:{}, mode};
+    if (mode === 'set') R.ids = ids;      // already ordered (fresh first, then random)
+    R.ids.forEach(id => R.ord[id] = shuffle(Q(id).options.map((_,k) => k)));
+    saveRun(); location.hash = 'run'; renderRun();
+  }
+  function renderRun(){
+    if (!R || R.i >= R.ids.length) return renderResult();
+    const id = R.ids[R.i], q = Q(id), ans = R.res[id], done = ans != null;
+    const n = R.ids.length, ok = Object.values(R.res).filter(x => x.ok).length;
+    document.title = `MC 操練 ${R.i+1}/${n}｜HMSC`;
+    const ord = R.ord[id];
+    const c = cur.concepts[q.cid], it = c.items[q.item];
+    main.innerHTML = `<div class="prog"><span class="pos">第 ${R.i+1} / ${n} 題 · 啱 ${ok}</span>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Object.keys(R.res).length}" aria-label="進度">${R.ids.map(x => R.res[x] ? `<i class="${R.res[x].ok?'ok':'no'}" style="width:${100/n}%"></i>` : '').join('')}</div>
+        <button class="btn" type="button" id="quit">結束</button></div>
+      <div class="qwrap">
+        <article class="card qcard" aria-labelledby="ask">
+          <div class="tags">${q.kind==='改編' ? `<span class="tag adapt">歷屆試題改編 · ${esc(q.src_q)}</span>` : '<span class="tag">練習題</span>'}${done ? `<span class="tag">${esc(c.name)}</span>` : ''}</div>
+          <p class="stem">${esc(q.stem)}</p>
+          <p class="ask" id="ask">${esc(q.q)}</p>
+          <ol class="choices${done?' done':''}" aria-label="選項">${ord.map((k,j) => {
+            const cls = done ? (k===q.answer ? ' right' : k===ans.pick ? ' wrong' : '') : '';
+            const mk = done ? (k===q.answer ? '✓ 正確答案' : k===ans.pick ? '✗ 你揀' : '') : '';
+            return `<li><button type="button" class="choice${cls}" data-k="${k}" ${done?'aria-disabled="true"':''}><span class="lt">${LET[j]}</span><span class="tx">${esc(q.options[k])}</span>${mk?`<span class="mk">${mk}</span>`:''}</button></li>`; }).join('')}</ol>
+          ${done ? '' : `<p class="kh">撳選項作答${matchMedia('(hover:hover)').matches ? `，或者用鍵盤 A–${LET[ord.length-1]}／1–${ord.length}` : ''}</p>`}
+        </article>
+        ${done ? fbHTML(q, ans, c, it) : `<aside class="card fb wait" aria-live="polite">揀咗答案之後，解釋會喺呢度出現。</aside>`}
+      </div>`;
+    if (done && !matchMedia('(min-width:1000px)').matches && R._just) main.querySelector('.fb').scrollIntoView({block:'nearest', behavior:'smooth'});
+    R._just = false;
+  }
+  function fbHTML(q, ans, c, it){
+    const chip = it ? `<span class="item rb${it.ci}">${svg(it.ico)}${esc(q.item)}</span>` : `<span class="item plain">${esc(q.item)}</span>`;
+    return `<aside class="card fb" aria-live="polite">
+      <p class="verdict ${ans.ok?'ok':'no'}"><span class="vi" aria-hidden="true">${ans.ok?'✓':'✗'}</span>${ans.ok?'答啱！':'答錯'}</p>
+      ${ans.cleared ? '<p class="cleared">已經答啱，呢題已移出錯題簿。</p>' : !ans.ok ? '<p class="cleared" style="color:var(--mute)">已自動放入錯題簿。</p>' : ''}
+      <p class="ansl">正確答案</p>${chip}
+      <p class="why">${esc(q.why)}<span class="src">評卷參考字眼：${esc(q.why_src)}</span></p>
+      ${q.trap ? `<p class="trap"><b>易混淆</b>${esc(q.trap)}</p>` : ''}
+      <div class="fbacts">
+        <a class="btn lnk" href="index.html#c${q.cid}" title="${esc(c.full)}">睇重點卡：<span>${esc(c.name)}</span></a>
+        ${HMBook.btn('mc:'+q.id, null, {compact:true})}
+        <button class="btn primary nx" type="button" id="next">${R.i+1 < R.ids.length ? '下一題 →' : '睇結果 →'}<kbd>Enter</kbd></button>
+      </div></aside>`;
+  }
+  function pick(k){
+    const id = R.ids[R.i], q = Q(id); if (R.res[id]) return;
+    const ok = k === q.answer, r = {pick:k, ok};
+    const s = ST[id] ||= {n:0, ok:0}; s.n++; if (ok) s.ok++; s.last = ok; s.t = Date.now(); sv(LSS, ST);
+    const bk = HMBook.get('mc:'+id);
+    if (!ok) HMBook.set('mc:'+id, {k:'mc', id, wrong:true, n:((bk&&bk.n)||0)+1});
+    else if (bk && bk.wrong && R.mode==='wrong') { HMBook.set('mc:'+id, {wrong:false}); r.cleared = true; }
+    R.res[id] = r; R._just = true; saveRun(); renderRun();
+    main.querySelector('#next')?.focus({preventScroll:true});
+  }
+  function next(){ R.i++; saveRun(); renderRun(); scrollTo({top:0}); }
+
+  /* ---------- result ---------- */
+  function renderResult(){
+    if (!R) { location.hash = ''; return; }
+    const ids = R.ids, ok = ids.filter(id => R.res[id]?.ok), wrong = ids.filter(id => R.res[id] && !R.res[id].ok), n = Object.keys(R.res).length;
+    document.title = 'MC 操練結果｜HMSC';
+    const byC = {}; ids.filter(id => R.res[id]).forEach(id => { const q = Q(id), b = byC[q.cid] ||= {n:0, ok:0}; b.n++; if (R.res[id].ok) b.ok++; });
+    main.innerHTML = `<h1>操練結果</h1>
+      <div class="res">
+        <section class="card panel"><h2>得分</h2><p class="big">${ok.length}<small>/ ${n} 題</small></p>
+          <ul class="rows">${Object.entries(byC).sort((a,b) => a[1].ok/a[1].n - b[1].ok/b[1].n).map(([cid,b]) => `<li><a href="index.html#c${cid}">${esc(cur.concepts[cid].name)}</a><span class="mbar"><i style="width:${b.ok/b.n*100}%"></i></span><span class="n">${b.ok} / ${b.n}</span></li>`).join('')}</ul>
+          <div class="fbacts">${wrong.length ? `<button class="btn primary" type="button" id="redo">再做答錯嘅 ${wrong.length} 題</button>` : ''}<button class="btn" type="button" id="again">再嚟一次</button><a class="btn" href="review.html">去錯題簿</a></div>
+        </section>
+        <section class="card panel"><h2>答錯嘅題目 <small>${wrong.length ? '已放入錯題簿' : '全部答啱，好嘢！'}</small></h2>
+          ${wrong.length ? `<ol class="wl">${wrong.map(id => { const q = Q(id); return `<li><p>${esc(q.stem)}</p><p class="a">正確答案：<b>${esc(q.item)}</b> · 你揀：${esc(q.options[R.res[id].pick])}</p></li>`; }).join('')}</ol>` : '<p class="muted">冇答錯嘅題目。</p>'}
+        </section>
+      </div>`;
+    main.onclick = e => {
+      if (e.target.closest('#redo')) start(wrong, 'redo');
+      else if (e.target.closest('#again')) { R = null; saveRun(); location.hash = ''; }
+    };
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', e => {
+    if (location.hash !== '#run' || !R) return;
+    const c = e.target.closest('.choice');
+    if (c && !c.hasAttribute('aria-disabled')) return pick(+c.dataset.k);
+    if (e.target.closest('#next')) return next();
+    if (e.target.closest('#quit')) { R.i = R.ids.length; saveRun(); renderResult(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (location.hash !== '#run' || !R || R.i >= R.ids.length || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest('input,textarea,.bk-menu')) return;
+    const id = R.ids[R.i];
+    if (!R.res[id]) { const j = 'abcd'.indexOf(e.key.toLowerCase()) >= 0 ? 'abcd'.indexOf(e.key.toLowerCase()) : '1234'.indexOf(e.key);
+      if (j >= 0 && j < R.ord[id].length) { e.preventDefault(); pick(R.ord[id][j]); } }
+    else if (e.key === 'Enter' && !e.target.closest('a,button:not(#next)')) { e.preventDefault(); next(); }
+  });
+
+  function route(){
+    main.onclick = null; main.onchange = null;
+    if (location.hash === '#run') {
+      if (!R) { try { R = JSON.parse(sessionStorage.getItem(SSR)||'null'); } catch(e){} }
+      if (R && BOOK[R.book]) { cur = BOOK[R.book]; return renderRun(); }
+      if (R) return loadBook(R.book).then(x => { cur = x; renderRun(); });
+      location.hash = ''; return;
+    }
+    R = null; saveRun(); renderSetup();
+  }
+  addEventListener('hashchange', route);
+
+  $('#theme').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('hmsc-theme', r.dataset.theme); } catch(e){}
+  };
+
+  let IDX = [];
+  fetch('mc/index.json').then(r => r.json()).then(async idx => {
+    IDX = idx;
+    // ?set=wrong|star : practise the MC questions in 錯題簿／重溫簿.  ?c=<conceptId> : practise one concept.
+    const set = U.get('set'), c = U.get('c');
+    const first = (IDX.find(b => b.book===P.book && b.n) || IDX.find(b => b.n)).book;
+    if (set) {
+      const keys = Object.entries(HMBook.all()).filter(([k,v]) => k.startsWith('mc:') && (set==='star' ? v.star : v.wrong)).map(([k]) => k.slice(3));
+      const bk = (keys[0]||'').match(/^m(\w+?)-/); cur = await loadBook(bk ? bk[1] : first);
+      history.replaceState(null, '', 'mc.html');
+      const ids = keys.filter(id => cur.byId[id]);
+      if (ids.length) return start(ids, set==='star' ? 'star' : 'wrong');
+    } else if (c != null) {
+      for (const b of IDX.filter(b => b.n)) { const d = await loadBook(b.book); if (d.concepts[c]) { cur = d; break; } }
+      history.replaceState(null, '', 'mc.html');
+      if (cur) { const ids = cur.questions.filter(q => String(q.cid)===String(c)).map(q => q.id); P = {...P, book:cur.book, sel:[String(c)]}; sv(LSP, P); if (ids.length) return start(shuffle(ids), 'concept'); }
+    }
+    if (!cur) cur = await loadBook(location.hash==='#run' && (()=>{ try { return JSON.parse(sessionStorage.getItem(SSR)||'null').book; } catch(e) { return null; } })() || first);
+    route();
+  }).catch(e => { console.error(e); main.innerHTML = '<p class="empty">載入失敗，請重新整理。</p>'; });
+}
+</script>
+</body>
+</html>

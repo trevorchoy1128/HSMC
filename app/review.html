@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>錯題簿／重溫簿｜HMSC</title>
+<script>try{var t=localStorage.getItem('hmsc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* review.html — 錯題簿／重溫簿: one list, two books (錯題 / 重溫) as filters. Saved on this device only (notebook.js). */
+.top{position:sticky;top:0;z-index:6}
+.top .grow{flex:1}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,2.4vw,32px) clamp(12px,2.6vw,36px) 64px}
+h1{margin:0;font-size:clamp(24px,2.4vw,32px)}
+.lead{margin:4px 0 0;color:var(--mute);max-width:52em}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 12px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;font-size:15px;white-space:nowrap}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.seg .n{font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.seg .bk-ico{width:17px;height:17px}
+.seg [data-f=wrong] .bk-ico{color:var(--no)}.seg [data-f=star] .bk-ico{color:var(--acc)}
+.seg [aria-pressed=true] .bk-ico{color:inherit}
+.drill{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));align-items:start}
+.ent{padding:12px 16px 12px;display:flex;flex-direction:column;gap:6px}
+.eh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:700;border:1px solid var(--line);color:var(--mute);background:var(--bg);white-space:nowrap}
+.tag .bk-ico{width:14px;height:14px}
+.tag.w{color:var(--no);border-color:color-mix(in srgb,var(--no) 40%,var(--line));background:color-mix(in srgb,var(--no) 7%,var(--paper))}
+.tag.s{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--acc-soft)}
+.tag.ty{color:var(--ink)}
+.eh .when{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.ctx{margin:0;font-size:13.5px;color:var(--mute);--lines:2}
+.qt{margin:0;font-size:16px;line-height:1.65;--lines:4}
+.qt p{margin:0 0 .25em}.qt ul,.qt ol{margin:.2em 0;padding-left:1.3em}
+.ask{margin:0;font-weight:700;font-size:15.5px;line-height:1.55}
+.ent.open .clamp{-webkit-line-clamp:unset;display:block}
+.more{align-self:flex-start;border:0;background:none;color:var(--acc);font-size:13px;min-height:32px;padding:0 2px}
+details.ans{border-top:1px solid var(--line);padding-top:6px}
+details.ans summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--acc);font-size:14.5px;font-weight:500}
+.item{display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;padding:5px 12px 5px 7px;border-radius:999px;background:var(--c,var(--acc));color:var(--co,var(--on-c));font-weight:700;font-size:15.5px}
+.item svg{width:22px;height:22px}
+.item.plain{padding-left:12px}
+.why{margin:8px 0 0;padding:10px 12px;background:var(--ans);border-left:4px solid var(--red);border-radius:0 8px 8px 0;font-size:15px;line-height:1.7}
+.why .src{display:block;font-size:12.5px;color:var(--mute)}
+.ef{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ef .chips{flex:1}
+.ef .btn{flex:none}
+.empty{padding:28px 22px;color:var(--mute);line-height:1.8}
+.empty b{color:var(--ink)}
+.empty .bk-ico{width:18px;height:18px;vertical-align:-3px}
+@media (max-width:560px){
+  .brand{display:none}
+  .seg button{padding:0 10px;font-size:14px}
+  .ef .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">HMSC</a>
+  <span id="nav"></span>
+  <span class="grow"></span>
+  <button class="ib" id="theme" type="button" aria-label="切換深淺色" title="切換深淺色">◐</button>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <h1>錯題簿／重溫簿</h1>
+  <p class="lead">MC 答錯嘅題目會自動放入錯題簿；喺任何 MC 或歷屆試題分題撳「加入簿」，就可以自己放入錯題簿或者重溫簿。紀錄只儲喺呢部機。</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="邊本" id="fbook"></div>
+    <div class="seg" role="group" aria-label="題目類型" id="ftype"></div>
+  </div>
+  <div class="drill" id="drill"></div>
+  <div id="out"><p class="empty">載入中…</p></div>
+</main>
+<script src="marked.min.js"></script>
+<script src="notebook.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const md = s => { const t = esc(s).replace(/^(\s*)&gt;/gm,'$1>'); try { return window.marked ? marked.parse(t,{breaks:true}) : '<p>'+t.replace(/\n/g,'<br>')+'</p>'; } catch(e) { return '<p>'+t+'</p>'; } };
+  const plain = s => String(s ?? '').replace(/\|/g,' ').replace(/[*_>#`]|^-{3,}$/gm,'').replace(/\s+/g,' ').trim();
+  const short = n => String(n).split('（')[0].trim() || n;
+  const svg = p => p ? `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>` : '';
+  const ico = HMBook.ico;
+  $('#nav').outerHTML = HMBook.navHTML('book');
+  const F = {book:'all', type:'all'};
+  try { Object.assign(F, JSON.parse(sessionStorage.getItem('hmsc-review-f')||'{}')); } catch(e){}
+  let D = null, Q = {}, C = {}, MC = {}, MCC = {};
+
+  const when = t => { const d = new Date(t), now = new Date(), days = Math.floor((now - d)/864e5);
+    return days < 1 && d.getDate()===now.getDate() ? '今日加入' : days < 2 ? '琴日加入' : days < 7 ? `${days} 日前加入` : `${d.getMonth()+1} 月 ${d.getDate()} 日加入`; };
+  const practiceHref = (qid, label) => 'practice.html?q='+encodeURIComponent(qid)+(label?'&p='+encodeURIComponent(label):'');
+
+  function entries(){
+    return Object.entries(HMBook.all()).map(([k,v]) => ({...v, ...HMBook.parseKey(k), key:k})).filter(e => e.k && (e.k==='mc' ? MC[e.id] : Q[e.id] && Q[e.id].parts[e.i]))
+      .sort((a,b) => (b.t||0) - (a.t||0));
+  }
+  function render(){
+    const all = entries();
+    const nB = f => all.filter(e => (F.type==='all' || e.k===F.type) && (f==='all' || e[f])).length;
+    const nT = f => all.filter(e => (F.book==='all' || e[F.book]) && (f==='all' || e.k===f)).length;
+    $('#fbook').innerHTML = [['all','全部',''],['wrong','錯題簿','wrong'],['star','重溫簿','star']].map(([f,t,i]) => `<button type="button" data-f="${f}" aria-pressed="${F.book===f}">${i?ico(i):''}${t}<span class="n">${nB(f)}</span></button>`).join('');
+    $('#ftype').innerHTML = [['all','全部類型'],['mc','MC 操練'],['pp','歷屆試題']].map(([f,t]) => `<button type="button" data-t="${f}" aria-pressed="${F.type===f}">${t}<span class="n">${nT(f)}</span></button>`).join('');
+    const nw = all.filter(e => e.k==='mc' && e.wrong).length, ns = all.filter(e => e.k==='mc' && e.star).length;
+    $('#drill').innerHTML = (nw ? `<a class="btn primary" href="mc.html?set=wrong">再做錯題簿嘅 MC（${nw} 題）</a>` : '') + (ns ? `<a class="btn" href="mc.html?set=star">做重溫簿嘅 MC（${ns} 題）</a>` : '');
+    const list = all.filter(e => (F.book==='all' || e[F.book]) && (F.type==='all' || e.k===F.type));
+    if (!all.length) { $('#out').innerHTML = `<div class="card empty"><b>本簿仲係空嘅。</b><br>・去 <a href="mc.html">MC 操練</a>：答錯嘅題目會自動放入錯題簿。<br>・喺重點卡嘅「歷屆試題」分頁或者做題頁，撳 ${ico('book')}「加入簿」，揀放入錯題簿或重溫簿。</div>`; return; }
+    if (!list.length) { $('#out').innerHTML = '<div class="card empty">呢個篩選冇題目。</div>'; return; }
+    $('#out').innerHTML = `<ol class="list">${list.map(e => e.k==='mc' ? mcHTML(e) : ppHTML(e)).join('')}</ol>`;
+    $('#out').querySelectorAll('.ent').forEach(li => { const cl = [...li.querySelectorAll('.clamp')]; if (cl.some(t => t.scrollHeight > t.clientHeight + 2)) { const m = li.querySelector('.more'); if (m) m.hidden = false; } });
+  }
+  const tags = e => `${e.wrong ? `<span class="tag w">${ico('wrong')}錯題${e.n>1?` · 錯咗 ${e.n} 次`:''}</span>` : ''}${e.star ? `<span class="tag s">${ico('star')}重溫</span>` : ''}`;
+  function mcHTML(e){
+    const q = MC[e.id], c = MCC[q.book].concepts[q.cid], it = c.items[q.item];
+    const chip = it ? `<span class="item rb${it.ci}">${svg(it.ico)}${esc(q.item)}</span>` : `<span class="item plain">${esc(q.item)}</span>`;
+    return `<li class="card ent">
+      <div class="eh"><span class="tag ty">MC · 主題冊 ${esc(q.book)}</span>${q.kind==='改編'?`<span class="tag">歷屆試題改編 · ${esc(q.src_q)}</span>`:''}${tags(e)}<span class="when">${when(e.t)}</span></div>
+      <p class="qt">${esc(q.stem)}</p><p class="ask">${esc(q.q)}</p>
+      <details class="ans"><summary>睇答案</summary>${chip}<p class="why">${esc(q.why)}<span class="src">評卷參考字眼：${esc(q.why_src)}</span></p></details>
+      <div class="ef"><div class="chips"><a class="chip" href="index.html#c${q.cid}" title="${esc(c.full)}"><span>${esc(c.name)}</span></a></div>${HMBook.btn(e.key, null, {compact:true})}</div></li>`;
+  }
+  function ppHTML(e){
+    const q = Q[e.id], p = q.parts[e.i], lab = q.number + (p.label ? '('+p.label+')' : '');
+    const chips = (p.concepts||[]).filter(id => C[id]).map(id => `<a class="chip" href="index.html#c${id}" title="${esc(C[id].name)}"><span>${esc(short(C[id].name))}</span></a>`).join('');
+    return `<li class="card ent">
+      <div class="eh"><span class="tag ty">歷屆試題 · ${esc(q.year+' '+q.paper+' '+lab)} · ${p.marks} 分</span>${tags(e)}<span class="when">${when(e.t)}</span></div>
+      ${plain(q.stem) ? `<p class="ctx clamp">${esc(plain(q.stem))}</p>` : ''}
+      <div class="qt clamp">${md(p.text)}</div>
+      <button class="more" type="button" hidden aria-expanded="false">展開全文</button>
+      <div class="ef"><div class="chips">${chips}</div>${HMBook.btn('pp:'+e.id+'|'+e.i, null, {compact:true})}<a class="btn primary" href="${esc(practiceHref(q.id, p.label))}">做全條 →</a></div></li>`;
+  }
+
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('#fbook [data-f]'), t = ev.target.closest('#ftype [data-t]');
+    if (b) F.book = b.dataset.f; if (t) F.type = t.dataset.t;
+    if (b || t) { try { sessionStorage.setItem('hmsc-review-f', JSON.stringify(F)); } catch(e){} render(); return; }
+    const m = ev.target.closest('.more');
+    if (m) { const li = m.closest('.ent'), o = li.classList.toggle('open'); m.textContent = o ? '收起' : '展開全文'; m.setAttribute('aria-expanded', o); }
+  });
+  // re-draw the list (tags, counts) after any change, also from another tab
+  HMBook.onChange(render);
+
+  $('#theme').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('hmsc-theme', r.dataset.theme); } catch(e){}
+  };
+
+  (async () => {
+    const keys = Object.keys(HMBook.all());
+    const needPP = keys.some(k => k.startsWith('pp:'));
+    const books = [...new Set(keys.filter(k => k.startsWith('mc:')).map(k => (k.match(/^mc:m(\w+?)-/)||[])[1]).filter(Boolean))];
+    const [d] = await Promise.all([
+      needPP ? fetch('data.json').then(r => r.json()) : null,
+      ...books.map(b => fetch('mc/'+b+'.json').then(r => r.ok ? r.json() : null).then(x => { if (!x) return; MCC[b] = x; x.questions.forEach(q => MC[q.id] = {...q, book:b}); }))
+    ]);
+    if (d) { D = d; d.questions.forEach(q => Q[q.id] = q); d.concepts.forEach(c => C[c.id] = c); }
+    render();
+  })().catch(e => { console.error(e); $('#out').innerHTML = '<p class="empty">載入失敗，請重新整理。</p>'; });
+}
+</script>
+</body>
+</html>
