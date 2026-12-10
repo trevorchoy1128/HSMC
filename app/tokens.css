@@ -109,3 +109,40 @@ a.chip:hover>span{border-color:var(--acc);color:var(--acc)}
   --d4:light-dark(#7c3aed,#c4b5fd);
   --d5:light-dark(#be185d,#f9a8d4);
 }
+
+/* ---- 12. Page tabs in the top bar (主題冊 / MC 操練 / 錯題簿; notebook.js navHTML) ---- */
+.navtabs{display:flex;align-items:center;gap:2px;flex:none;padding:3px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.navtab{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:9px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.navtab .bk-ico{width:18px;height:18px;flex:none}
+.navtab[aria-current=page]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.navn{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:var(--on-c);font-size:12px;font-weight:700;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+@media (hover:hover){.navtab:not([aria-current]):hover{color:var(--ink);background:color-mix(in srgb,var(--paper) 60%,transparent)}}
+@media (max-width:720px){.navtab{padding:0 9px;gap:4px;font-size:13.5px}}
+@media (max-width:520px){.navtab .bk-ico{display:none}.navtab{padding:0 8px;min-height:38px}.navn{min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 5px}}
+
+/* ---- 13. 加入錯題簿／重溫簿 button + menu (notebook.js) ---- */
+.bk-ico{width:18px;height:18px;flex:none}
+.bk-btn{gap:6px}
+.bk-btn[data-bk-s=wrong],.bk-btn[data-bk-s=both]{color:var(--no);border-color:color-mix(in srgb,var(--no) 45%,var(--line))}
+.bk-btn[data-bk-s=star]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.bk-menu{position:fixed;z-index:30;width:min(280px,calc(100vw - 16px));padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px rgb(0 0 0 / .28)}
+.bk-mh{margin:4px 8px 6px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.bk-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 10px;border:0;border-radius:8px;background:none;text-align:left}
+.bk-menu button span{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.bk-menu button small{color:var(--mute);font-size:12.5px}
+.bk-menu button .bk-ico{width:22px;height:22px;color:var(--mute)}
+.bk-menu button[data-bk-tog=wrong][aria-checked=true] .bk-ico{color:var(--no)}
+.bk-menu button[data-bk-tog=star][aria-checked=true] .bk-ico{color:var(--acc)}
+.bk-menu i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.bk-menu [aria-checked=true] i{background:var(--acc);border-color:var(--acc)}
+.bk-menu [aria-checked=true] i::after{content:"";width:6px;height:11px;border:solid var(--on-c);border-width:0 2.5px 2.5px 0;transform:translate(0,-1px) rotate(45deg)}
+@media (hover:hover){.bk-menu button:hover{background:var(--bg)}}
+
+/* ---- 14. 一層一色 rainbow (same item = same colour as on its 重點卡; card.js uses the same values) ---- */
+:root{--h0:#e53935;--h1:#f57c00;--h2:#fbc02d;--h3:#2e9e4f;--h4:#1e7be0;--h5:#8e24aa}
+.rb0{--c:var(--h0);--co:#fff;--ct:light-dark(#c62828,#ff8a80)}
+.rb1{--c:var(--h1);--co:#fff;--ct:light-dark(#d84315,#ffab70)}
+.rb2{--c:var(--h2);--co:#1f1a00;--ct:light-dark(#8d6e00,#ffe066)}
+.rb3{--c:var(--h3);--co:#fff;--ct:light-dark(#1b7a3a,#7ee29b)}
+.rb4{--c:var(--h4);--co:#fff;--ct:light-dark(#1559b8,#8cc4ff)}
+.rb5{--c:var(--h5);--co:#fff;--ct:light-dark(#7b1fa2,#e0a3f5)}
