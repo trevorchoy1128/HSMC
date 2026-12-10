@@ -152,7 +152,8 @@ body.side-closed .side{display:none}
 .lswitch a[aria-current=page]{background:var(--acc);color:var(--on-c)}
 @media (prefers-reduced-motion:reduce){.cpage{animation:none}}
 
-.cpage{max-width:960px;margin:0 auto;padding:0 clamp(12px,2vw,24px) 100px}
+.cpage{max-width:none;margin:0;padding:0 clamp(12px,2vw,24px) 100px}
+.cpage .cardin{max-width:none}
 .cpage .cardpane{border:1px solid var(--line);border-radius:16px;margin-top:clamp(12px,2vw,24px)}
 .cpage .listpane{position:fixed!important;top:var(--top-h);right:0;bottom:0;width:min(560px,100vw);background:var(--bg);z-index:12;overflow:auto!important;border-left:1px solid var(--line);box-shadow:-20px 0 40px -20px rgb(0 0 0/.3);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 body.dr-open .cpage .listpane{transform:none}

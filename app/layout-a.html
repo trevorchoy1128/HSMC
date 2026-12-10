@@ -152,7 +152,8 @@ body.side-closed .side{display:none}
 .lswitch a[aria-current=page]{background:var(--acc);color:var(--on-c)}
 @media (prefers-reduced-motion:reduce){.cpage{animation:none}}
 
-.cpage{max-width:920px;margin:0 auto;padding:0 clamp(12px,2vw,24px) 90px}
+.cpage{max-width:none;margin:0;padding:0 clamp(12px,2vw,24px) 90px}
+.cpage .cardin{max-width:none}
 .ctabs{position:sticky;top:var(--top-h);z-index:4;display:flex;gap:6px;padding:12px 0 10px;background:var(--bg)}
 .ctabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;color:var(--mute)}
 .ctabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
