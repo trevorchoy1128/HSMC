@@ -316,7 +316,7 @@ body.side-closed .side{display:none}
     if (MCB.has(c.b)) main.querySelector('.pn')?.insertAdjacentHTML('afterbegin', `<a class="btn mcgo" href="mc.html?c=${id}">${HMBook.ico('mc')}MC 操練呢個概念</a>`);
     const el = $('#cardbody');
     const h = {esc, conceptHref, practiceHref, data:D};
-    try { if (window.HMCard && HMCard.has(id)) HMCard.render(el, id, h); else fallbackCard(el, c); }
+    try { if (window.HMCard && HMCard.has(id)) Promise.resolve(HMCard.render(el, id, h)).then(ok => { if (!ok) fallbackCard(el, c); }, () => fallbackCard(el, c)); else fallbackCard(el, c); }
     catch(e) { console.error(e); fallbackCard(el, c); }
     // show 「展開全文」 only where the clamp actually hides text
     main.querySelectorAll('.entry').forEach(li => { const t = li.querySelector('.ptext'), cx = li.querySelector('.ctx');
