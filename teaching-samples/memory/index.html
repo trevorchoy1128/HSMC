@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMSC 顏色＋記憶圖像：10 個樣本</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#16181d;--mute:#5f6670;--line:#e3e5e8;--acc:#16181d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Noto Sans HK",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:16px;margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+#pitch{flex:1;min-width:220px;font-size:15px}
+.sz button{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;cursor:pointer}
+.sz button:first-child{border-radius:8px 0 0 8px}.sz button:last-child{border-radius:0 8px 8px 0}
+.sz button[aria-pressed=true]{background:var(--ink);color:#fff}
+a.open{font-size:14px;color:#1d4ed8}
+main{flex:1;display:flex;justify-content:center;overflow:auto;padding:0}
+iframe{border:0;background:var(--card);width:100%;height:100%}
+main.phone{padding:12px}main.phone iframe{width:390px;max-width:100%;height:min(844px,100%);border-radius:28px;border:8px solid #333}
+</style></head><body>
+<header>
+<h1>同一張「馬斯洛」重點卡，10 種用顏色同圖象幫記憶嘅方法（揀一個，或者話我知想混合邊幾個）</h1>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="bar"><div id="pitch"></div>
+<div class="sz"><button id="bd" aria-pressed="true">電腦</button><button id="bp" aria-pressed="false">手機</button></div>
+<a class="open" id="open" target="_blank">新分頁打開</a></div>
+</header>
+<main id="m"><iframe id="f" title="樣本預覽"></iframe></main>
+<script>
+const L=[["螢光筆", "全部灰階，只有得分字眼用黃色螢光筆標出；情境線索藍底線；常見錯誤紅框。眼睛一掃就淨係見要寫嘅字。"], ["交通燈", "綠＝要寫嘅得分字眼，橙＝題目情境入面嘅線索，紅＝常見錯誤。三隻色意思全站固定。"], ["一層一色", "每一層有自己嘅顏色，同一層喺措施、情境答案出現都係同一隻色，睇色就知係邊層需求。"], ["暖到冷", "由下而上由暖色變冷色，對應評卷參考「每層的需求會愈少源於生物需求，愈多源於社交需求」，色溫就係個意思。"], ["遮住自測", "先只見圖象，層次名稱遮住。自己諗完先撳「？」揭開，措施對應都一樣。撳有意思：係考自己。"], ["情境標色", "情境入面嘅線索字同答案用同一隻層次色連埋一齊：「失去工作」「無家可歸」同「安全需求」同色，學生學識由線索搵層次。"], ["口訣字頭", "每層用一個大字頭：由下而上「生・安・愛・尊・自」，配圖象一齊記，考試時先寫字頭再補全名。"], ["改卷筆", "似答題簿：內容藍色原子筆，得分字眼綠筆加〔1分〕，常見錯誤紅筆。顏色就係老師改卷嘅顏色。"], ["夜讀深色", "深色底，三隻光色：青＝得分字眼，琥珀＝情境線索，粉紅＝常見錯誤。夜晚溫書唔刺眼，重點仲突出。"], ["雙色", "全頁得兩隻色：藍＝要背，紅＝要避。其餘一律黑白，最簡潔。"]];
+const tabs=document.getElementById('tabs'),f=document.getElementById('f'),pitch=document.getElementById('pitch'),open=document.getElementById('open');
+const go=i=>{const u='s'+String(i+1).padStart(2,'0')+'.html';f.src=u;open.href=u;pitch.innerHTML='<b>'+(i+1)+'. '+L[i][0]+'</b>：'+L[i][1];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));history.replaceState(null,'','#'+(i+1))};
+L.forEach((x,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=(i+1)+' '+x[0];b.onclick=()=>go(i);tabs.appendChild(b)});
+const sz=p=>{document.getElementById('m').classList.toggle('phone',p);document.getElementById('bd').setAttribute('aria-pressed',!p);document.getElementById('bp').setAttribute('aria-pressed',p)};
+document.getElementById('bd').onclick=()=>sz(false);document.getElementById('bp').onclick=()=>sz(true);
+go(Math.max(0,Math.min(L.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script></body></html>
